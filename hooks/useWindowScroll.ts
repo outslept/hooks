@@ -87,7 +87,7 @@ export function useWindowScroll(options: UseWindowScrollOptions = {}): UseWindow
     }
 
     if (typeof xOrOptions === "number") {
-      window.scrollTo(xOrOptions, y ?? position.y);
+      window.scrollTo(xOrOptions, y ?? window.scrollY);
     } else {
       window.scrollTo(xOrOptions);
     }
