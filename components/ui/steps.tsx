@@ -241,7 +241,7 @@ export const Step = React.forwardRef<HTMLDivElement, StepProps>(function Step(
       ref={forwardedRef}
       data-slot="step"
       data-status={status}
-      aria-hidden={isPending || undefined}
+      inert={isPending || undefined}
       className={cn(
         "grid transition-[grid-template-rows,opacity] duration-220 ease-out motion-reduce:transition-none",
         isPending

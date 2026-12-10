@@ -125,6 +125,9 @@ export function HookInstallationCli({
       data-slot="hook-installation-cli"
       className="not-prose flex h-11 w-full items-center overflow-hidden rounded-xl border border-border-subtle bg-code text-foreground shadow-control"
     >
+      <span role="status" className="sr-only">
+        {copied ? "Copied to clipboard" : ""}
+      </span>
       <div className="flex min-w-0 flex-1 items-center gap-2.5 pl-2.5 pr-1">
         <button
           type="button"

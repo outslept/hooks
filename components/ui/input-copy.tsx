@@ -152,7 +152,7 @@ export const InputCopy = React.forwardRef<HTMLDivElement, InputCopyProps>(functi
 
       {variant === "icon" && (
         <span
-          role="tooltip"
+          aria-hidden="true"
           className={cn(
             "pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 origin-bottom rounded-md bg-primary px-2 py-0.5 text-2xs font-medium whitespace-nowrap text-primary-foreground shadow-sm",
             "scale-95 opacity-0 transition-[opacity,transform] duration-125 ease-out",
@@ -175,9 +175,13 @@ export const InputCopy = React.forwardRef<HTMLDivElement, InputCopyProps>(functi
       className={cn("not-prose flex w-full flex-col gap-1.5", className)}
       {...props}
     >
+      <span role="status" className="sr-only">
+        {copied ? "Copied to clipboard" : ""}
+      </span>
       {label && (
         <label
           htmlFor={id}
+          id={`${id}-label`}
           className={cn(
             "font-medium text-foreground/85 select-none",
             size === "compact" ? "text-xs" : "text-ui",
@@ -213,6 +217,9 @@ export const InputCopy = React.forwardRef<HTMLDivElement, InputCopyProps>(functi
         {children ? (
           <div
             id={id}
+            role="group"
+            aria-label={label ? undefined : "Copyable value"}
+            aria-labelledby={label ? `${id}-label` : undefined}
             tabIndex={disabled ? -1 : 0}
             className={cn(
               "scroll-fade-x flex h-full w-full min-w-0 flex-1 items-center overflow-x-auto whitespace-nowrap font-mono outline-none select-all",
