@@ -29,7 +29,7 @@ Pass an array of section IDs or CSS selectors and compare `activeId` against eac
 
 ```tsx
 const sections = ["introduction", "installation", "usage", "api"];
-const activeId = useScrollSpy(sections, { offset: 80 });
+const activeId = useScrollSpy(sections);
 
 return (
   <nav aria-label="On this page">
@@ -62,6 +62,6 @@ const activeId = useScrollSpy(["#step-1", "#step-2", "#step-3"], {
 
 ### `UseScrollSpyOptions`
 
-Configuration options for intersection root, margins, and header offset.
+Configuration options for the intersection root, margins, and thresholds.
 
 <AutoTypeTable path="./hooks/useScrollSpy.ts" name="UseScrollSpyOptions" />
