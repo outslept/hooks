@@ -2,7 +2,7 @@ import { useLatest } from "@/hooks/useLatest";
 import { describe, expect, it } from "vitest";
 import { renderHook } from "vitest-browser-react";
 
-(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
+Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
 describe("useLatest", () => {
   it("preserves ref object identity while updating .current on rerender", async () => {

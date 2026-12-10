@@ -49,7 +49,7 @@ export default function UseFocusTrapDemo() {
             }
           }}
           onBlurCapture={(e) => {
-            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            if (!e.currentTarget.contains(e.relatedTarget)) {
               setFocusedSlot("none");
             }
           }}

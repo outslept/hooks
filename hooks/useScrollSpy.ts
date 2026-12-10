@@ -90,7 +90,7 @@ export function useScrollSpy(
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          const id = (entry.target as HTMLElement).id;
+          const id = entry.target.id;
           if (!id) {
             continue;
           }

@@ -51,10 +51,7 @@ export interface UseAsyncTaskReturn<TArgs extends Array<unknown>, TResult> {
 
 function isAbortException(error: unknown): boolean {
   return (
-    typeof error === "object" &&
-    error !== null &&
-    "name" in error &&
-    (error as { name: unknown }).name === "AbortError"
+    typeof error === "object" && error !== null && "name" in error && error.name === "AbortError"
   );
 }
 

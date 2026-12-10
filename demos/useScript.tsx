@@ -33,11 +33,21 @@ const SOURCE_OPTIONS: Array<{ label: string; value: SourceKey }> = SOURCES.map((
   value: item.key,
 }));
 
+interface ConfettiOptions {
+  particleCount: number;
+  spread: number;
+  origin: { y: number };
+  disableForReducedMotion: boolean;
+}
+
+declare global {
+  interface Window {
+    confetti?: (options: ConfettiOptions) => void;
+  }
+}
+
 const fireConfetti = () => {
-  const win = window as unknown as {
-    confetti?: (opts: Record<string, unknown>) => void;
-  };
-  win.confetti?.({
+  window.confetti?.({
     particleCount: 65,
     spread: 60,
     origin: { y: 0.65 },

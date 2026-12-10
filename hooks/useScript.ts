@@ -57,6 +57,7 @@ function resolveScriptStatus(src: string | null, shouldPreventLoad: boolean): Sc
   }
   const existing = findExistingScript(src);
   if (existing) {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- data-status is only written by this hook
     const attrStatus = existing.getAttribute("data-status") as ScriptStatus | null;
     return attrStatus ?? "ready";
   }
@@ -140,6 +141,7 @@ export function useScript(src: string | null, options: UseScriptOptions = {}): S
       scriptStatusCache.set(src, "loading");
       document.body.append(script);
     } else {
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- data-status is only written by this hook
       const existingAttrStatus = script.getAttribute("data-status") as ScriptStatus | null;
       const resolvedStatus = existingAttrStatus ?? scriptStatusCache.get(src) ?? "ready";
       script.setAttribute("data-status", resolvedStatus);

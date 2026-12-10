@@ -41,6 +41,7 @@ export function useControllableState<T>(
   useEffect(() => {
     if (typeof process !== "undefined" && process.env?.NODE_ENV !== "production") {
       if (wasControlledRef.current !== isControlled) {
+        // oxlint-disable-next-line no-console -- development-only warning about switching between controlled and uncontrolled
         console.warn(
           `Warning: useControllableState switched from ${
             wasControlledRef.current ? "controlled" : "uncontrolled"
@@ -69,6 +70,7 @@ export function useControllableState<T>(
     (nextAction: SetStateAction<T>) => {
       const prev = valueRef.current;
       const next =
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- typeof cannot exclude T from being a function, so the updater branch needs the assertion
         typeof nextAction === "function" ? (nextAction as (prevState: T) => T)(prev) : nextAction;
 
       if (shouldUpdateRef.current(prev, next)) {

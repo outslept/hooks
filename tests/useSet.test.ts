@@ -2,7 +2,7 @@ import { useSet } from "@/hooks/useSet";
 import { describe, expect, it } from "vitest";
 import { renderHook } from "vitest-browser-react";
 
-(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
+Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
 describe("useSet", () => {
   it("manages values, preserves reference on no-ops, and resets to initial iterable", async () => {

@@ -3,7 +3,7 @@ import type React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 
-(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
+Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
 function createDataTransfer(files: Array<File>): DataTransfer {
   const dt = new DataTransfer();

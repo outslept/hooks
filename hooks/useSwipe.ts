@@ -107,6 +107,7 @@ export function useSwipe(
     }
 
     const handlePointerDown = (rawEvent: Event) => {
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the listener is registered for pointer events only
       const event = rawEvent as PointerEvent;
       if (activePointerIdRef.current !== null) {
         return;

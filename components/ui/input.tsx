@@ -63,10 +63,12 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
         return;
       }
 
+      /* oxlint-disable typescript/unbound-method -- the native setter is invoked through call() with the input as this */
       const nativeInputValueSetter = Object.getOwnPropertyDescriptor(
         window.HTMLInputElement.prototype,
         "value",
       )?.set;
+      /* oxlint-enable typescript/unbound-method */
 
       if (direction === "up") {
         input.stepUp();

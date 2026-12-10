@@ -16,8 +16,8 @@ export interface HighlightedCodeProps extends Omit<CodeBlockProps, "children" | 
   lang: string;
 }
 
-export async function HighlightedCode({ code, lang, ...props }: HighlightedCodeProps) {
-  const hast = await highlighter.codeToHast(code, { lang });
+export function HighlightedCode({ code, lang, ...props }: HighlightedCodeProps) {
+  const hast = highlighter.codeToHast(code, { lang });
 
   return (
     <CodeBlock code={code} lang={lang} {...props}>

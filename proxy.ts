@@ -6,10 +6,12 @@ import { docsContentRoute, docsRoute } from "@/lib/shared";
 // A root docs route would otherwise yield "//*path", which never matches.
 const docsBase = docsRoute === "/" ? "" : docsRoute;
 
+// oxlint-disable-next-line typescript/unbound-method -- rewritePath returns standalone closures; destructuring is the documented usage
 const { rewrite: rewriteDocsMp } = rewritePath(
   `${docsBase}/*path`,
   `${docsContentRoute}/*path/content.md`,
 );
+// oxlint-disable-next-line typescript/unbound-method -- rewritePath returns standalone closures; destructuring is the documented usage
 const { rewrite: rewriteSuffixMd } = rewritePath(
   `${docsBase}/*path.md`,
   `${docsContentRoute}/*path/content.md`,

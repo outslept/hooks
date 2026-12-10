@@ -131,11 +131,13 @@ function partitionFiles(
   multiple: boolean,
 ): { accepted: Array<File>; rejected: Array<File> } {
   if (!fileList || fileList.length === 0) {
+    // oxlint-disable-next-line quality/no-known-value-widening -- the annotated return type is the contract of this helper
     return { accepted: [], rejected: [] };
   }
 
   const allFiles = Array.from(fileList);
   if (!multiple && allFiles.length > 1) {
+    // oxlint-disable-next-line quality/no-known-value-widening -- the annotated return type is the contract of this helper
     return { accepted: [], rejected: allFiles };
   }
 
@@ -150,6 +152,7 @@ function partitionFiles(
     }
   }
 
+  // oxlint-disable-next-line quality/no-known-value-widening -- the annotated return type is the contract of this helper
   return { accepted, rejected };
 }
 
@@ -180,12 +183,8 @@ export function useDropZone(
     !("addEventListener" in target) &&
     !("nodeType" in target);
 
-  const resolvedTarget = isFirstArgOptions
-    ? undefined
-    : (target as EventListenerTarget<HTMLElement> | undefined);
-  const resolvedOptions: UseDropZoneOptions = isFirstArgOptions
-    ? (target as UseDropZoneOptions)
-    : (options ?? {});
+  const resolvedTarget = isFirstArgOptions ? undefined : target;
+  const resolvedOptions: UseDropZoneOptions = isFirstArgOptions ? target : (options ?? {});
 
   const {
     accept,
@@ -362,18 +361,22 @@ export function useDropZone(
     ): DropZoneRootProps => ({
       ...userProps,
       onDragEnter: (event: ReactDragEvent<HTMLElement>) => {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- getRootProps is generic over the root element; the handler receives the same event object
         userProps.onDragEnter?.(event as ReactDragEvent<T>);
         handleDragEnter(event);
       },
       onDragOver: (event: ReactDragEvent<HTMLElement>) => {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- getRootProps is generic over the root element; the handler receives the same event object
         userProps.onDragOver?.(event as ReactDragEvent<T>);
         handleDragOver(event);
       },
       onDragLeave: (event: ReactDragEvent<HTMLElement>) => {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- getRootProps is generic over the root element; the handler receives the same event object
         userProps.onDragLeave?.(event as ReactDragEvent<T>);
         handleDragLeave(event);
       },
       onDrop: (event: ReactDragEvent<HTMLElement>) => {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- getRootProps is generic over the root element; the handler receives the same event object
         userProps.onDrop?.(event as ReactDragEvent<T>);
         handleDrop(event);
       },

@@ -32,6 +32,7 @@ interface CustomStorageEventDetail {
 }
 
 function resolveInitial<T>(initialValue: T | (() => T)): T {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- typeof cannot exclude T from being a function, so the updater branch needs the assertion
   return typeof initialValue === "function" ? (initialValue as () => T)() : initialValue;
 }
 
@@ -78,6 +79,7 @@ export function useWebStorage<T>(
       if (raw === null) {
         return fallback;
       }
+      // oxlint-disable-next-line typescript/no-unsafe-return -- the default deserializer is JSON.parse, which returns any; T describes the stored shape
       return deserializerRef.current(raw);
     } catch (error) {
       onErrorRef.current?.(error);
@@ -100,6 +102,7 @@ export function useWebStorage<T>(
       if (raw === null) {
         return fallback;
       }
+      // oxlint-disable-next-line typescript/no-unsafe-return -- the default deserializer is JSON.parse, which returns any; T describes the stored shape
       return deserializer(raw);
     } catch (error) {
       onError?.(error);
@@ -118,6 +121,7 @@ export function useWebStorage<T>(
     try {
       const currentValue = isHydrated ? storedValue : readValue();
       const nextValue =
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- typeof cannot exclude T from being a function, so the updater branch needs the assertion
         typeof value === "function" ? (value as (prevState: T) => T)(currentValue) : value;
 
       setStoredValue(nextValue);
@@ -188,6 +192,7 @@ export function useWebStorage<T>(
       }
 
       try {
+        // oxlint-disable-next-line typescript/no-unsafe-argument -- the default deserializer is JSON.parse, which returns any; T describes the stored shape
         setStoredValue(deserializerRef.current(event.newValue));
       } catch (error) {
         onErrorRef.current?.(error);
@@ -195,6 +200,7 @@ export function useWebStorage<T>(
     };
 
     const handleCustomEvent = (event: Event) => {
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the listener is registered for the custom event dispatched by this module
       const customEvent = event as CustomEvent<CustomStorageEventDetail>;
       const detail = customEvent.detail;
       if (!detail || detail.storageArea !== storage || detail.key !== key) {
@@ -207,6 +213,7 @@ export function useWebStorage<T>(
       }
 
       try {
+        // oxlint-disable-next-line typescript/no-unsafe-argument -- the default deserializer is JSON.parse, which returns any; T describes the stored shape
         setStoredValue(deserializerRef.current(detail.newValue));
       } catch (error) {
         onErrorRef.current?.(error);

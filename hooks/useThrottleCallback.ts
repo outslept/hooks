@@ -62,6 +62,7 @@ export function useThrottleCallback<T extends (...args: Array<never>) => unknown
       lastArgsRef.current = null;
       lastInvokeTimeRef.current = time;
       if (args !== null) {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- fn is a generic function type, so its result cannot be tied to ReturnType<T> by the compiler
         resultRef.current = fnRef.current(...args) as ReturnType<T>;
       }
       return resultRef.current;

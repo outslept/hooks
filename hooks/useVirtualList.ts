@@ -94,6 +94,7 @@ export function useVirtualList<T>(
     }
     let lastScrollTop = container.scrollTop;
     let lastViewportHeight = container.clientHeight;
+    // oxlint-disable-next-line react/set-state-in-effect -- initial measurement of a node that only exists after mount
     setScrollTop(lastScrollTop);
     setViewportHeight(lastViewportHeight);
 
@@ -179,7 +180,7 @@ export function useVirtualList<T>(
     for (let i = startIndex; i <= endIndex; i += 1) {
       result.push({
         index: i,
-        data: items[i] as T,
+        data: items[i],
         offsetTop: offsets[i] ?? 0,
         height: heights[i] ?? 0,
       });

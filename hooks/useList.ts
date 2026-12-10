@@ -39,7 +39,7 @@ export function useList<T>(
   initialValue: Array<T> | (() => Array<T>) = [],
 ): [Array<T>, UseListActions<T>] {
   const resolveInitial = (): Array<T> =>
-    typeof initialValue === "function" ? (initialValue as () => Array<T>)() : initialValue;
+    typeof initialValue === "function" ? initialValue() : initialValue;
 
   const [list, setList] = useState<Array<T>>(() => [...resolveInitial()]);
 

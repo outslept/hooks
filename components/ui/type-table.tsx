@@ -143,7 +143,7 @@ function TypeRow({ name, field }: { name: string; field: TypeNode }) {
                 <span className="hidden group-data-[panel-open]/trigger:inline">−</span>
               </span>
               <span>
-                {hasParameters ? `parameters (${field.parameters!.length})` : "signature"}
+                {hasParameters ? `parameters (${field.parameters?.length ?? 0})` : "signature"}
               </span>
             </BaseCollapsible.Trigger>
             <BaseCollapsible.Panel
@@ -176,7 +176,7 @@ function TypeRow({ name, field }: { name: string; field: TypeNode }) {
                     <div className="flex flex-col gap-1.5">
                       <span className={LABEL}>parameters</span>
                       <div className="flex flex-col gap-1.5">
-                        {field.parameters!.map((param) => (
+                        {field.parameters?.map((param) => (
                           <div
                             key={param.name}
                             className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs"

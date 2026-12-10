@@ -70,6 +70,7 @@ export function useSelection<T, TKey = T>(
   options: UseSelectionOptions<T, TKey> = {},
 ): UseSelectionReturn<T, TKey> {
   const {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion, quality/no-chained-type-assertions -- the default key is the item itself, which is valid when TKey defaults to T
     getKey = (item: T) => item as unknown as TKey,
     multiple = true,
     value,

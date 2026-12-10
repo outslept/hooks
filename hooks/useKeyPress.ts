@@ -18,6 +18,7 @@ function matchesKeyFilter(filter: KeyPressFilter, event: KeyboardEvent): boolean
   }
 
   const list = Array.isArray(filter) ? filter : [filter];
+  // oxlint-disable-next-line typescript/no-unsafe-argument -- Array.isArray narrows the readonly array union to any[]
   return list.some((hotkey) => matchesHotkey(hotkey, event));
 }
 

@@ -73,6 +73,7 @@ export function useFileDialog(options: UseFileDialogOptions = {}): UseFileDialog
       input.type = "file";
 
       input.onchange = (event: Event) => {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the handler is attached to the input created above, so its target is that input
         const target = event.target as HTMLInputElement;
         const selectedFiles = target.files;
         setFiles(selectedFiles);

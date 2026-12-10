@@ -42,7 +42,7 @@ function syncNavigatorConnection(profileId: ProfileId, saveDataOverride: boolean
     return;
   }
 
-  delete (window.navigator as { connection?: unknown }).connection;
+  Reflect.deleteProperty(window.navigator, "connection");
 
   const nativeConn = (
     window.navigator as Navigator & {
@@ -92,7 +92,7 @@ export default function UseNetworkInformationDemo() {
   useEffect(() => {
     return () => {
       if (typeof window !== "undefined") {
-        delete (window.navigator as { connection?: unknown }).connection;
+        Reflect.deleteProperty(window.navigator, "connection");
         window.dispatchEvent(new Event(window.navigator.onLine ? "online" : "offline"));
       }
     };

@@ -50,6 +50,7 @@ export function useHistoryState<T>(
 
   const [history, setHistory] = useState<HistorySnapshot<T>>(() => {
     const resolved =
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- typeof cannot exclude T from being a function, so the updater branch needs the assertion
       typeof initialPresent === "function" ? (initialPresent as () => T)() : initialPresent;
     return {
       past: [],
@@ -65,7 +66,8 @@ export function useHistoryState<T>(
       setHistory((curr) => {
         const resolvedNext =
           typeof nextState === "function"
-            ? (nextState as (prevPresent: T) => T)(curr.present)
+            ? // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- typeof cannot exclude T from being a function, so the updater branch needs the assertion
+              (nextState as (prevPresent: T) => T)(curr.present)
             : nextState;
 
         if (Object.is(resolvedNext, curr.present)) {
@@ -88,6 +90,7 @@ export function useHistoryState<T>(
       if (curr.past.length === 0) {
         return curr;
       }
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- past is non-empty here, but at() returns T | undefined
       const previous = curr.past.at(-1) as T;
       const newPast = curr.past.slice(0, curr.past.length - 1);
       return {
@@ -103,7 +106,7 @@ export function useHistoryState<T>(
       if (curr.future.length === 0) {
         return curr;
       }
-      const next = curr.future[0] as T;
+      const next = curr.future[0];
       const newFuture = curr.future.slice(1);
       const nextPast = [...curr.past, curr.present].slice(-safeCapacity);
       return {
@@ -123,6 +126,7 @@ export function useHistoryState<T>(
   }, []);
 
   const reset = useCallback((...args: [newInitialValue?: T]) => {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the optional tuple element is T whenever an argument was passed
     const resolvedResetValue = args.length > 0 ? (args[0] as T) : initialValueRef.current;
     initialValueRef.current = resolvedResetValue;
     setHistory({

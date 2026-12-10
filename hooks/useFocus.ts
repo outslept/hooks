@@ -107,7 +107,9 @@ export function useFocus<T extends HTMLElement = HTMLElement>(
           if (!element.matches(":focus-visible")) {
             return;
           }
-        } catch {}
+        } catch {
+          // Engines without :focus-visible throw on the selector; treat the focus as visible.
+        }
       }
       setIsFocused(true);
       onFocusRef.current?.(event);

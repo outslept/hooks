@@ -158,13 +158,14 @@ export function useFullscreen(
       return;
     }
 
-    const element = resolveTargetElement(target, document.documentElement) as VendorElement | null;
+    const element = resolveTargetElement<VendorElement>(target, document.documentElement);
     if (!element) {
       return;
     }
 
     try {
       const requestFn =
+        // oxlint-disable-next-line typescript/unbound-method -- method lookup across vendor prefixes; the chosen function is called on the same target afterwards
         element.requestFullscreen ??
         element.webkitRequestFullscreen ??
         element.mozRequestFullScreen ??
@@ -196,6 +197,7 @@ export function useFullscreen(
     const doc = document as VendorDocument;
     try {
       const exitFn =
+        // oxlint-disable-next-line typescript/unbound-method -- method lookup across vendor prefixes; the chosen function is called on the same target afterwards
         doc.exitFullscreen ??
         doc.webkitExitFullscreen ??
         doc.mozCancelFullScreen ??

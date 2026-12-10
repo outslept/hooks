@@ -1,5 +1,4 @@
 import { useControllableState } from "@/hooks/useControllableState";
-import type { UseControllableStateOptions } from "@/hooks/useControllableState";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

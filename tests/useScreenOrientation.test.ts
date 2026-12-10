@@ -2,7 +2,7 @@ import { useScreenOrientation } from "@/hooks/useScreenOrientation";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 
-(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
+Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
 describe("useScreenOrientation", () => {
   const originalOrientation = Object.getOwnPropertyDescriptor(window.screen, "orientation");
@@ -21,7 +21,7 @@ describe("useScreenOrientation", () => {
     let unlockedCount = 0;
 
     const fakeOrientation = Object.assign(new EventTarget(), {
-      type: "landscape-primary" as OrientationType,
+      type: "landscape-primary",
       angle: 90,
       lock: async (mode: string) => {
         lockedModes.push(mode);

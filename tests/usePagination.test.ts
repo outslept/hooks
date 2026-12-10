@@ -3,7 +3,7 @@ import type { UsePaginationOptions } from "@/hooks/usePagination";
 import { describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 
-(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
+Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
 describe("usePagination", () => {
   it("computes ranges, single-page gap bridges, ellipses, indices, and navigation actions", async () => {

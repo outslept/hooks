@@ -44,7 +44,7 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
 );
 Tabs.displayName = "Tabs";
 
-export interface TabsListProps extends React.ComponentPropsWithoutRef<typeof BaseTabs.List> {}
+export type TabsListProps = React.ComponentPropsWithoutRef<typeof BaseTabs.List>;
 
 const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
   ({ className, children, ...props }, ref) => {

@@ -2,7 +2,7 @@ import { useUpdateEffect } from "@/hooks/useUpdateEffect";
 import { describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 
-(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
+Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
 describe("useUpdateEffect", () => {
   it("skips mount, runs on dep change, and cleans up before next run and unmount", async () => {

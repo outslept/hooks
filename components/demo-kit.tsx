@@ -195,6 +195,7 @@ export function DemoMeter({ value = 0, marker, fillRef, className }: DemoMeterPr
   );
 }
 
+// oxlint-disable-next-line quality/no-known-value-widening -- indexed by the runtime number of stats
 const STAT_COLUMNS: Record<number, string> = {
   1: "grid-cols-1",
   2: "grid-cols-2",

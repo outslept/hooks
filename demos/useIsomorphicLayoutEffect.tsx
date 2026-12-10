@@ -50,6 +50,7 @@ export default function UseIsomorphicLayoutEffectDemo() {
   }, [text, size]);
 
   const cyclePreset = () => {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- indexOf on a literal tuple only accepts its element type
     const currentIdx = PRESETS.indexOf(text as (typeof PRESETS)[number]);
     const nextIdx = (currentIdx + 1) % PRESETS.length;
     setText(PRESETS[nextIdx]);

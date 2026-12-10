@@ -2,7 +2,7 @@ import { useUnmount } from "@/hooks/useUnmount";
 import { describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 
-(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
+Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
 describe("useUnmount", () => {
   it("invokes only the latest callback on unmount", async () => {

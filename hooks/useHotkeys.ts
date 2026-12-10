@@ -30,6 +30,7 @@ interface ParsedHotkey {
   key: string | null;
 }
 
+// oxlint-disable-next-line quality/no-known-value-widening -- looked up by user-provided key names
 const KEY_ALIASES: Record<string, string> = {
   esc: "escape",
   return: "enter",
@@ -210,7 +211,7 @@ export function useHotkeys(
   } = options;
 
   const callbackRef = useLatest(callback);
-  const keysString = Array.isArray(keys) ? keys.join(",") : (keys as string);
+  const keysString = typeof keys === "string" ? keys : keys.join(",");
 
   useEffect(() => {
     if (!enabled || typeof window === "undefined") {
@@ -235,6 +236,7 @@ export function useHotkeys(
     const isMac = isMacPlatform();
 
     const handleKeyEvent = (rawEvent: Event) => {
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the listener is registered for keyboard events only
       const keyboardEvent = rawEvent as KeyboardEvent;
 
       if (!enableOnFormTags && isEditableElement(keyboardEvent.target)) {

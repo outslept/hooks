@@ -72,6 +72,7 @@ function resolveManualFiles(
   const fallbackTitle = `hooks/${kebabToCamel(name)}.ts`;
 
   if (explicitCode) {
+    // oxlint-disable-next-line quality/no-known-value-widening -- the annotated return type is the contract of this helper
     return { mainFile: { title: fallbackTitle, code: explicitCode.trim() }, dependencyFiles: [] };
   }
 
@@ -79,12 +80,14 @@ function resolveManualFiles(
   const root = items.at(-1);
   const mainFile = root ? toManualFiles([root])[0] : undefined;
   if (!root || !mainFile) {
+    // oxlint-disable-next-line quality/no-known-value-widening -- the annotated return type is the contract of this helper
     return {
       mainFile: { title: fallbackTitle, code: `// Could not resolve "${name}" in the registry` },
       dependencyFiles: [],
     };
   }
 
+  // oxlint-disable-next-line quality/no-known-value-widening -- the annotated return type is the contract of this helper
   return { mainFile, dependencyFiles: toManualFiles(items.slice(0, -1)) };
 }
 

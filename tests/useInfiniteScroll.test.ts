@@ -3,7 +3,7 @@ import type { UseInfiniteScrollOptions } from "@/hooks/useInfiniteScroll";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { renderHook } from "vitest-browser-react";
 
-(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
+Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
 describe("useInfiniteScroll", () => {
   let rootEl: HTMLDivElement;

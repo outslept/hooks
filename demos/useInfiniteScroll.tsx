@@ -30,7 +30,9 @@ export default function UseInfiniteScrollDemo() {
   const hasMore = items.length < MAX_ITEMS;
 
   const appendNextPage = async () => {
-    await new Promise((resolve) => setTimeout(resolve, 450));
+    await new Promise((resolve) => {
+      setTimeout(resolve, 450);
+    });
     setItems((prev) =>
       prev.length >= MAX_ITEMS ? prev : [...prev, ...createPage(prev.length, PAGE_SIZE)],
     );

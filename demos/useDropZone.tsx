@@ -42,6 +42,7 @@ export default function UseDropZoneDemo() {
     const dt = new DataTransfer();
     const content = new Uint8Array(sizeBytes);
     dt.items.add(new File([content], name, { type }));
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion, quality/no-chained-type-assertions -- minimal DragEvent double: the demo only needs preventDefault, stopPropagation and dataTransfer
     rootProps.onDrop({
       preventDefault() {},
       stopPropagation() {},

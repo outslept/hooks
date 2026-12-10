@@ -41,36 +41,49 @@ export default defineConfig({
   },
   overrides: [
     {
-      files: ["scripts/**"],
-      rules: { "no-console": "off" },
+      // oxlint type information reports these assertions as redundant, but tsc rejects the code without them.
+      files: ["tests/useHover.test.ts", "tests/useInterval.test.ts"],
+      rules: { "typescript/no-unnecessary-type-assertion": "off" },
     },
     {
-      // These fail on the existing code. Re-enable one rule per commit and delete it from this list.
-      files: ["**/*"],
+      // Tests build partial DOM and React event doubles on purpose.
+      files: ["tests/**"],
       rules: {
-        "@nkzw/no-instanceof": "off",
-        "@nkzw/require-use-effect-arguments": "off",
-        "import/no-namespace": "off",
-        "no-console": "off",
-        "no-empty": "off",
-        "no-promise-executor-return": "off",
-        "no-unused-vars": "off",
-        "quality/no-chained-type-assertions": "off",
-        "quality/no-conditional-empty-object-spread": "off",
-        "quality/no-known-value-widening": "off",
-        "quality/no-unknown-returns": "off",
-        "quality/no-unsafe-dictionary-type": "off",
-        "react/set-state-in-effect": "off",
-        "typescript/await-thenable": "off",
-        "typescript/no-empty-object-type": "off",
-        "typescript/no-misused-promises": "off",
-        "typescript/no-non-null-assertion": "off",
-        "typescript/no-unnecessary-type-assertion": "off",
-        "typescript/no-unsafe-argument": "off",
-        "typescript/no-unsafe-return": "off",
         "typescript/no-unsafe-type-assertion": "off",
-        "typescript/unbound-method": "off",
+        "quality/no-chained-type-assertions": "off",
+        "quality/no-known-value-widening": "off",
       },
+    },
+    {
+      // These wrappers accept any function, so their constraint has to return the top type.
+      files: [
+        "hooks/useDebounceCallback.ts",
+        "hooks/useEventCallback.ts",
+        "hooks/useRafCallback.ts",
+        "hooks/useThrottleCallback.ts",
+      ],
+      rules: { "quality/no-unknown-returns": "off" },
+    },
+    {
+      // instanceof is the standard DOM narrowing in the hooks; the alternatives lose the type.
+      files: ["hooks/**"],
+      rules: { "@nkzw/no-instanceof": "off" },
+    },
+    {
+      // Async handlers in JSX attributes are fine; promises in other void positions stay reported.
+      files: ["**/*.tsx"],
+      rules: {
+        "typescript/no-misused-promises": ["error", { checksVoidReturn: { attributes: false } }],
+      },
+    },
+    {
+      // import * as React is the shadcn component convention; other namespaces stay banned.
+      files: ["**/*"],
+      rules: { "import/no-namespace": ["error", { ignore: ["react"] }] },
+    },
+    {
+      files: ["scripts/**"],
+      rules: { "no-console": "off" },
     },
   ],
 });

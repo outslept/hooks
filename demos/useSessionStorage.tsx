@@ -54,6 +54,7 @@ export default function UseSessionStorageDemo() {
   );
 
   const handleCycleCoupon = () => {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- indexOf on a literal tuple only accepts its element type
     const currentIndex = COUPON_PRESETS.indexOf(draft.coupon as (typeof COUPON_PRESETS)[number]);
     const nextCoupon = COUPON_PRESETS[(currentIndex + 1) % COUPON_PRESETS.length];
     setDraft((prev) => ({ ...prev, coupon: nextCoupon }));

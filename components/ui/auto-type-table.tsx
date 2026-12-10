@@ -1,13 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createGenerator } from "fumadocs-typescript";
-import type {
-  DocEntry,
-  GeneratedDoc,
-  GenerateOptions,
-  Generator,
-  RawTag,
-} from "fumadocs-typescript";
+import type { DocEntry, GenerateOptions, Generator, RawTag } from "fumadocs-typescript";
 import { TypeTable } from "@/components/ui/type-table";
 import type { ParameterNode, TypeNode } from "@/components/ui/type-table";
 import "server-only";
@@ -201,6 +195,7 @@ function summarizeType(rawType: string): {
     const summary = `${generics}(${shortParams}) => ${shortReturn}`;
 
     if (summary.length < normalized.length) {
+      // oxlint-disable-next-line quality/no-known-value-widening -- the annotated return type is the contract of this helper
       return { displayType: summary, fullType: rawType };
     }
   }
@@ -211,6 +206,7 @@ function summarizeType(rawType: string): {
       .map((s) => s.trim())
       .filter(Boolean);
     if (unionParts.length > 3) {
+      // oxlint-disable-next-line quality/no-known-value-widening -- the annotated return type is the contract of this helper
       return {
         displayType: `${unionParts.slice(0, 3).join(" | ")} | ...`,
         fullType: rawType,
@@ -218,6 +214,7 @@ function summarizeType(rawType: string): {
     }
   }
 
+  // oxlint-disable-next-line quality/no-known-value-widening -- the annotated return type is the contract of this helper
   return { displayType: rawType };
 }
 
@@ -230,6 +227,7 @@ function extractDefaultAndCleanDescription(
   let defaultValue = explicitTag ? stripBackticks(explicitTag) : undefined;
 
   if (!description) {
+    // oxlint-disable-next-line quality/no-known-value-widening -- the annotated return type is the contract of this helper
     return { description: undefined, defaultValue };
   }
 
@@ -245,6 +243,7 @@ function extractDefaultAndCleanDescription(
     description = description.replace(inlineDefaultRegex, "").trim();
   }
 
+  // oxlint-disable-next-line quality/no-known-value-widening -- the annotated return type is the contract of this helper
   return {
     description: description || undefined,
     defaultValue,
@@ -262,9 +261,7 @@ function isInputInterface(interfaceName?: string): boolean {
 }
 
 function mapDocEntryToTypeNode(entry: DocEntry, interfaceName?: string): TypeNode {
-  const { map: tags, params: jsdocParams } = parseTags(
-    entry.tags as Array<RawTag> | Record<string, string> | undefined,
-  );
+  const { map: tags, params: jsdocParams } = parseTags(entry.tags);
 
   const { description, defaultValue } = extractDefaultAndCleanDescription(entry.description, tags);
 
@@ -306,14 +303,14 @@ export async function AutoTypeTable({
 }: AutoTypeTableProps) {
   const resolvedPath = resolveSourcePath(filePath);
 
-  const output = (await generator.generateDocumentation(
+  const output = await generator.generateDocumentation(
     {
       path: resolvedPath,
       content: type,
     },
     name,
     options,
-  )) as Array<GeneratedDoc>;
+  );
 
   const showInterfaceTitle = !name && output.length > 1;
 

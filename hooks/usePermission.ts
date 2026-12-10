@@ -15,6 +15,7 @@ export interface ExtendedPermissionDescriptor {
   /** Name of the browser permission to query */
   name: ExtendedPermissionName;
   /** Additional descriptor properties required by specific permissions (e.g., `userVisibleOnly`, `sysex`) */
+  // oxlint-disable-next-line quality/no-unsafe-dictionary-type -- permission descriptors carry browser-specific members
   [key: string]: unknown;
 }
 
@@ -80,8 +81,10 @@ export function usePermission(
     const currentPermission = permissionRef.current;
     const descriptor: PermissionDescriptor =
       typeof currentPermission === "string"
-        ? ({ name: currentPermission } as PermissionDescriptor)
-        : (currentPermission as unknown as PermissionDescriptor);
+        ? // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- PermissionName does not list every name a browser accepts
+          ({ name: currentPermission } as PermissionDescriptor)
+        : // oxlint-disable-next-line typescript/no-unsafe-type-assertion, quality/no-chained-type-assertions -- custom descriptors are forwarded to permissions.query untouched
+          (currentPermission as unknown as PermissionDescriptor);
 
     navigator.permissions
       .query(descriptor)

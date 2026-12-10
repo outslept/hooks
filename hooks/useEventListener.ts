@@ -101,16 +101,29 @@ export function useEventListener(
     };
 
     // Rebuilt from primitives so an inline options object does not resubscribe on every render.
-    const listenerOptions: boolean | AddEventListenerOptions | undefined = isBooleanOptions
-      ? capture
-      : capture !== undefined || once !== undefined || passive !== undefined || signal !== undefined
-        ? {
-            ...(capture !== undefined ? { capture } : {}),
-            ...(once !== undefined ? { once } : {}),
-            ...(passive !== undefined ? { passive } : {}),
-            ...(signal !== undefined ? { signal } : {}),
-          }
-        : undefined;
+    let listenerOptions: boolean | AddEventListenerOptions | undefined;
+    if (isBooleanOptions) {
+      listenerOptions = capture;
+    } else if (
+      capture !== undefined ||
+      once !== undefined ||
+      passive !== undefined ||
+      signal !== undefined
+    ) {
+      listenerOptions = {};
+      if (capture !== undefined) {
+        listenerOptions.capture = capture;
+      }
+      if (once !== undefined) {
+        listenerOptions.once = once;
+      }
+      if (passive !== undefined) {
+        listenerOptions.passive = passive;
+      }
+      if (signal !== undefined) {
+        listenerOptions.signal = signal;
+      }
+    }
 
     targetElement.addEventListener(eventName, listener, listenerOptions);
 

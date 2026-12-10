@@ -76,15 +76,28 @@ export function useMutationObserver(
       callbackRef.current(mutations, obs);
     });
 
-    const init: MutationObserverInit = {
-      ...(resolvedAttributes !== undefined ? { attributes: resolvedAttributes } : {}),
-      ...(currentAttributeFilter !== undefined ? { attributeFilter: currentAttributeFilter } : {}),
-      ...(attributeOldValue !== undefined ? { attributeOldValue } : {}),
-      ...(resolvedCharacterData !== undefined ? { characterData: resolvedCharacterData } : {}),
-      ...(characterDataOldValue !== undefined ? { characterDataOldValue } : {}),
-      ...(childList !== undefined ? { childList } : {}),
-      ...(subtree !== undefined ? { subtree } : {}),
-    };
+    const init: MutationObserverInit = {};
+    if (resolvedAttributes !== undefined) {
+      init.attributes = resolvedAttributes;
+    }
+    if (currentAttributeFilter !== undefined) {
+      init.attributeFilter = currentAttributeFilter;
+    }
+    if (attributeOldValue !== undefined) {
+      init.attributeOldValue = attributeOldValue;
+    }
+    if (resolvedCharacterData !== undefined) {
+      init.characterData = resolvedCharacterData;
+    }
+    if (characterDataOldValue !== undefined) {
+      init.characterDataOldValue = characterDataOldValue;
+    }
+    if (childList !== undefined) {
+      init.childList = childList;
+    }
+    if (subtree !== undefined) {
+      init.subtree = subtree;
+    }
 
     observer.observe(targetNode, init);
 

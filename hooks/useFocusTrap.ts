@@ -124,8 +124,10 @@ export function useFocusTrap(
         return;
       }
 
-      const firstElement = focusable[0] as HTMLElement;
+      const firstElement = focusable[0];
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- focusable is known to be non-empty at this point
       const lastElement = focusable.at(-1) as HTMLElement;
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- only compared against the focusable HTMLElements
       const activeElement = document.activeElement as HTMLElement | null;
 
       if (event.shiftKey) {
@@ -153,7 +155,9 @@ export function useFocusTrap(
       if (restoreFocus && previousActiveElementRef.current) {
         try {
           previousActiveElementRef.current.focus();
-        } catch {}
+        } catch {
+          // Restoring focus is best effort: the previous element may have been removed.
+        }
       }
     };
   }, [target, enabled, restoreFocus, initialFocusRef, onEscapeRef]);

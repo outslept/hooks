@@ -49,6 +49,7 @@ function extractHookMetadata(
   const match = content.match(hookJsdocRegex);
 
   if (!match?.[1]) {
+    // oxlint-disable-next-line quality/no-known-value-widening -- the annotated return type is the contract of this helper
     return { description: `React hook ${hookName}.` };
   }
 
@@ -74,8 +75,10 @@ function extractHookMetadata(
 
   const description = descriptionParts.join(" ").trim() || `React hook ${hookName}.`;
 
+  // oxlint-disable-next-line quality/no-known-value-widening -- the annotated return type is the contract of this helper
   return {
     description,
+    // oxlint-disable-next-line quality/no-conditional-empty-object-spread -- omits the key instead of writing undefined into the object
     ...(categories.length > 0 ? { categories } : {}),
   };
 }
@@ -121,7 +124,9 @@ function buildRegistryItems(): Array<RegistryItem> {
       type: "registry:hook",
       title: hookName,
       description,
+      // oxlint-disable-next-line quality/no-conditional-empty-object-spread -- omits the key instead of writing undefined into the object
       ...(categories ? { categories } : {}),
+      // oxlint-disable-next-line quality/no-conditional-empty-object-spread -- omits the key instead of writing undefined into the object
       ...(registryDependencies.length > 0 ? { registryDependencies } : {}),
       files: [
         {
@@ -146,6 +151,7 @@ function buildRegistryItems(): Array<RegistryItem> {
       title: "DOM Target Utilities",
       description:
         "Utilities (resolveTargetElement, isRefObject) for resolving DOM elements and React refs.",
+      // oxlint-disable-next-line quality/no-conditional-empty-object-spread -- omits the key instead of writing undefined into the object
       ...(registryDependencies.length > 0 ? { registryDependencies } : {}),
       files: [
         {

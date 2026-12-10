@@ -2,7 +2,7 @@ import { useList } from "@/hooks/useList";
 import { describe, expect, it } from "vitest";
 import { renderHook } from "vitest-browser-react";
 
-(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
+Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
 describe("useList", () => {
   it("defaults to an empty array and supports direct set action", async () => {

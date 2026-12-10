@@ -1,5 +1,5 @@
 import { useCallback, useRef } from "react";
-import type { Ref, RefCallback, RefObject } from "react";
+import type { Ref, RefCallback } from "react";
 import { useIsomorphicLayoutEffect } from "./useIsomorphicLayoutEffect";
 
 export type PossibleRef<T> = Ref<T> | undefined | null;
@@ -9,7 +9,7 @@ export function assignRef<T>(ref: PossibleRef<T>, value: T | null): (() => void)
     return ref(value);
   }
   if (ref !== null && ref !== undefined && typeof ref === "object") {
-    (ref as RefObject<T | null>).current = value;
+    ref.current = value;
   }
 }
 
@@ -20,8 +20,10 @@ function attachRefWithCleanup<T>(
   if (typeof ref === "function") {
     const result = ref(node);
     if (typeof result === "function") {
+      // oxlint-disable-next-line quality/no-known-value-widening -- the annotated return type is the contract of this helper
       return { cleanup: result, hasExplicitCleanup: true };
     }
+    // oxlint-disable-next-line quality/no-known-value-widening -- the annotated return type is the contract of this helper
     return {
       cleanup: () => {
         ref(null);
@@ -31,15 +33,17 @@ function attachRefWithCleanup<T>(
   }
 
   if (ref !== null && ref !== undefined && typeof ref === "object") {
-    (ref as RefObject<T | null>).current = node;
+    ref.current = node;
+    // oxlint-disable-next-line quality/no-known-value-widening -- the annotated return type is the contract of this helper
     return {
       cleanup: () => {
-        (ref as RefObject<T | null>).current = null;
+        ref.current = null;
       },
       hasExplicitCleanup: false,
     };
   }
 
+  // oxlint-disable-next-line quality/no-known-value-widening -- the annotated return type is the contract of this helper
   return { cleanup: () => {}, hasExplicitCleanup: false };
 }
 

@@ -18,12 +18,12 @@ function useStepsContext() {
   return React.useContext(StepsContext);
 }
 
-function isComponentType(icon: unknown): icon is IconComponent {
+function isComponentType(icon: IconComponent | React.ReactNode): icon is IconComponent {
   if (typeof icon === "function") {
     return true;
   }
   if (typeof icon === "object" && icon !== null && "$$typeof" in icon) {
-    const typeofSymbol = (icon as { $$typeof?: symbol }).$$typeof;
+    const typeofSymbol = icon.$$typeof;
     return (
       typeofSymbol === Symbol.for("react.forward_ref") || typeofSymbol === Symbol.for("react.memo")
     );

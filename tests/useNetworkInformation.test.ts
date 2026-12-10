@@ -2,7 +2,7 @@ import { useNetworkInformation } from "@/hooks/useNetworkInformation";
 import { afterEach, describe, expect, it } from "vitest";
 import { renderHook } from "vitest-browser-react";
 
-(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
+Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
 describe("useNetworkInformation", () => {
   const originalConnection = Object.getOwnPropertyDescriptor(navigator, "connection");
@@ -29,10 +29,10 @@ describe("useNetworkInformation", () => {
     const fakeConnection = Object.assign(new EventTarget(), {
       downlink: 10,
       downlinkMax: 100,
-      effectiveType: "4g" as "4g" | "3g",
+      effectiveType: "4g",
       rtt: 50,
       saveData: false,
-      type: "wifi" as "wifi" | "cellular",
+      type: "wifi",
     });
     Object.defineProperty(navigator, "connection", {
       value: fakeConnection,

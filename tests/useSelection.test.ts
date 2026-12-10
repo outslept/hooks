@@ -3,7 +3,7 @@ import type { UseSelectionOptions } from "@/hooks/useSelection";
 import { describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 
-(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
+Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
 const ITEMS = [{ id: "a" }, { id: "b" }, { id: "c" }, { id: "d" }];
 

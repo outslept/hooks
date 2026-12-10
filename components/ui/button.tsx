@@ -86,16 +86,14 @@ function renderIconSlot(icon: IconProp | undefined) {
   if (!icon) {
     return null;
   }
-  if (React.isValidElement(icon)) {
-    return React.cloneElement(
-      icon as React.ReactElement<{ "aria-hidden"?: boolean | "true" | "false" }>,
-      { "aria-hidden": true },
-    );
+  if (React.isValidElement<{ "aria-hidden"?: boolean | "true" | "false" }>(icon)) {
+    return React.cloneElement(icon, { "aria-hidden": true });
   }
   if (
     typeof icon === "function" ||
     (typeof icon === "object" && icon !== null && "$$typeof" in icon)
   ) {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the typeof and $$typeof checks above identify a component, which TS cannot express
     const Icon = icon as IconComponent;
     return <Icon aria-hidden="true" />;
   }
@@ -160,8 +158,8 @@ export const Button = React.forwardRef<HTMLElement, ButtonProps>(function Button
     (asChild && React.isValidElement(children) ? (children as React.ReactElement) : undefined);
 
   const rawChildren =
-    asChild && !render && React.isValidElement(children)
-      ? (children.props as { children?: React.ReactNode }).children
+    asChild && !render && React.isValidElement<{ children?: React.ReactNode }>(children)
+      ? children.props.children
       : children;
 
   const content = (

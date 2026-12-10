@@ -20,6 +20,7 @@ function UpdateEffectStage({ onRemount }: { onRemount: () => void }) {
   // The counter is written straight to the DOM: routing it through state would add a render of
   // its own and distort the "total renders" stat this demo is comparing it against. Declared
   // after the hook so it runs after the increment within the same commit.
+  // oxlint-disable-next-line @nkzw/require-use-effect-arguments -- runs after every commit on purpose: it mirrors the latest run count into the DOM
   useEffect(() => {
     const runs = runsRef.current;
     if (runsNodeRef.current) {

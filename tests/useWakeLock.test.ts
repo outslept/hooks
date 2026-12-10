@@ -2,7 +2,7 @@ import { useWakeLock } from "@/hooks/useWakeLock";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 
-(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
+Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
 
 class FakeWakeLockSentinel extends EventTarget {
   released = false;
@@ -24,12 +24,12 @@ describe("useWakeLock", () => {
     if (originalWakeLock) {
       Object.defineProperty(navigator, "wakeLock", originalWakeLock);
     } else {
-      delete (navigator as unknown as Record<string, unknown>).wakeLock;
+      Reflect.deleteProperty(navigator, "wakeLock");
     }
     if (originalVisibility) {
       Object.defineProperty(document, "visibilityState", originalVisibility);
     } else {
-      delete (document as unknown as Record<string, unknown>).visibilityState;
+      Reflect.deleteProperty(document, "visibilityState");
     }
   });
 
@@ -60,7 +60,7 @@ describe("useWakeLock", () => {
     expect(sentinels).toHaveLength(1);
 
     await act(async () => {
-      sentinels[0]!.dispatchEvent(new Event("release"));
+      sentinels[0].dispatchEvent(new Event("release"));
     });
     expect(result.current.isLocked).toBe(false);
 
@@ -72,7 +72,7 @@ describe("useWakeLock", () => {
 
     await rerender(false);
     expect(result.current.isLocked).toBe(false);
-    expect(sentinels[1]!.releaseCalls).toBe(1);
+    expect(sentinels[1].releaseCalls).toBe(1);
   });
 
   it("captures request errors via error state and onError callback, and handles unsupported API", async () => {

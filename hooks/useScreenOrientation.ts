@@ -106,6 +106,7 @@ export function useScreenOrientation(): UseScreenOrientationReturn {
   const state = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const lock = useCallback(async (orientation: string): Promise<void> => {
+    /* oxlint-disable typescript/no-unsafe-type-assertion -- lock() is missing from the DOM typings */
     if (
       typeof screen === "undefined" ||
       !screen.orientation ||
@@ -122,6 +123,7 @@ export function useScreenOrientation(): UseScreenOrientationReturn {
         lock: (o: string) => Promise<void>;
       }
     ).lock(orientation);
+    /* oxlint-enable typescript/no-unsafe-type-assertion */
   }, []);
 
   const unlock = useCallback((): void => {

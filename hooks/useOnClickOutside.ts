@@ -55,7 +55,9 @@ export function useOnClickOutside<T extends HTMLElement = HTMLElement>(
     const currentEvents = eventsRef.current;
 
     const listener = (rawEvent: Event) => {
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the listener is registered for the configured pointer and touch events
       const event = rawEvent as ClickOutsideEvent;
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- an event target inside the document is a Node
       const eventTarget = event.target as Node | null;
       if (!eventTarget || !eventTarget.isConnected) {
         return;

@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
+// oxlint-disable-next-line quality/no-known-value-widening -- looked up by the hook slug at runtime
 export const demos: Record<string, ComponentType> = {
   useAnimationFrame: dynamic(() => import("./useAnimationFrame")),
   useAsyncTask: dynamic(() => import("./useAsyncTask")),
