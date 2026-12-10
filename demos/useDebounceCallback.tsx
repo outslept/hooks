@@ -1,19 +1,24 @@
 "use client";
-
 import { useEffect, useRef, useState } from "react";
 import { CheckCheckIcon, XIcon, ZapIcon } from "lucide-react";
-
 import { useDebounceCallback } from "@/hooks/useDebounceCallback";
+import {
+  DemoMeter,
+  DemoPanel,
+  DemoSegmented,
+  type DemoSegmentedOption,
+  DemoStats,
+  useMeterAnimation,
+} from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { cn } from "@/lib/cn";
 
 type EdgeMode = "trailing" | "leading";
 
-const EDGE_MODES: { value: EdgeMode; label: string }[] = [
-  { value: "trailing", label: "trailing" },
-  { value: "leading", label: "leading" },
+const EDGE_MODES: DemoSegmentedOption<EdgeMode>[] = [
+  { label: "trailing", value: "trailing" },
+  { label: "leading", value: "leading" },
 ];
 
 const DELAY_MS = 700;
@@ -25,10 +30,8 @@ export default function UseDebounceCallbackDemo() {
   const [lastArg, setLastArg] = useState<number | null>(null);
   const [pending, setPending] = useState(false);
   const [pulseKey, setPulseKey] = useState(0);
-
-  const barRef = useRef<HTMLDivElement>(null);
-  const animRef = useRef<Animation | null>(null);
   const syncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { fillRef, play, cancel } = useMeterAnimation();
 
   const clearSyncTimer = () => {
     if (syncTimerRef.current !== null) {
@@ -51,34 +54,11 @@ export default function UseDebounceCallbackDemo() {
     },
   );
 
+  // pulseKey restarts the bar on every call, because pending stays true while calls keep coming in.
   useEffect(() => {
-    const el = barRef.current;
-    animRef.current?.cancel();
-
-    if (!el || !pending) {
-      return;
-    }
-
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reduced) {
-      return;
-    }
-
-    animRef.current = el.animate(
-      [{ transform: "scale3d(0, 1, 1)" }, { transform: "scale3d(1, 1, 1)" }],
-      {
-        duration: DELAY_MS,
-        easing: "linear",
-      },
-    );
-
-    return () => {
-      animRef.current?.cancel();
-    };
-  }, [pending, pulseKey]);
+    if (pending) play(0, 1, DELAY_MS);
+    else cancel();
+  }, [pending, pulseKey, play, cancel]);
 
   useEffect(() => {
     return () => clearSyncTimer();
@@ -90,7 +70,6 @@ export default function UseDebounceCallbackDemo() {
     debouncedTrigger(next);
     setPending(debouncedTrigger.isPending());
     setPulseKey((k) => k + 1);
-
     clearSyncTimer();
     syncTimerRef.current = setTimeout(() => {
       setPending(debouncedTrigger.isPending());
@@ -109,109 +88,71 @@ export default function UseDebounceCallbackDemo() {
     clearSyncTimer();
   };
 
+  const handleEdgeChange = (mode: EdgeMode) => {
+    debouncedTrigger.cancel();
+    setPending(false);
+    clearSyncTimer();
+    setEdgeMode(mode);
+  };
+
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <div
-            role="group"
-            aria-label="Debounce edge mode"
-            className="flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {EDGE_MODES.map((mode) => {
-              const active = edgeMode === mode.value;
-              return (
-                <button
-                  key={mode.value}
-                  type="button"
-                  onClick={() => {
-                    debouncedTrigger.cancel();
-                    setPending(false);
-                    clearSyncTimer();
-                    setEdgeMode(mode.value);
-                  }}
-                  className={cn(
-                    "rounded-[3px] px-1.5 py-0.5 font-mono text-3xs font-medium transition-all",
-                    active
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {mode.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-2.5 rounded-md border border-border-subtle bg-subtle/35 p-3">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-baseline gap-1.5 font-mono text-xs tabular-nums">
-              <span className="text-2xs tracking-wider text-muted-foreground uppercase">
-                last arg:
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="Debounce edge mode"
+          options={EDGE_MODES}
+          value={edgeMode}
+          onChange={handleEdgeChange}
+        />
+        <DemoPanel>
+          <div className="flex flex-col gap-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-xs tabular-nums">
+                <span className="text-muted-foreground">last arg </span>
+                <span className="font-semibold text-foreground">
+                  {lastArg !== null ? `#${lastArg}` : "—"}
+                </span>
               </span>
-              <span className="font-semibold text-foreground">
-                {lastArg !== null ? `#${lastArg}` : "—"}
-              </span>
+              <Badge size="compact" variant={pending ? "warning" : "secondary"}>
+                {pending ? "pending" : "idle"}
+              </Badge>
             </div>
-
-            <Badge variant={pending ? "warning" : "default"} className="font-mono uppercase">
-              {pending ? "Pending" : "Idle"}
-            </Badge>
+            <DemoMeter value={pending ? 1 : 0} fillRef={fillRef} />
           </div>
-
-          <div className="h-1.5 w-full overflow-hidden rounded-full border border-border-subtle/60 bg-subtle">
-            <div
-              ref={barRef}
-              className="h-full w-full origin-left bg-primary"
-              style={{
-                transform: pending ? "scale3d(1, 1, 1)" : "scale3d(0, 1, 1)",
-              }}
-            />
-          </div>
-        </div>
+        </DemoPanel>
       </CardContent>
-
-      <div className="grid grid-cols-2 divide-x divide-border-subtle border-t border-border-subtle bg-subtle/20">
-        <div className="flex flex-col gap-0.5 px-3 py-2">
-          <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-            Raw Calls
-          </span>
-          <span className="font-mono text-sm font-semibold text-foreground tabular-nums">
-            {rawCount}
-          </span>
-        </div>
-        <div className="flex flex-col gap-0.5 px-3 py-2">
-          <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-            Invoked
-          </span>
-          <span className="font-mono text-sm font-semibold text-primary tabular-nums">
-            {invokedCount}
-          </span>
-        </div>
-      </div>
-
+      <DemoStats
+        items={[
+          { label: "raw calls", value: String(rawCount) },
+          { label: "invoked", value: String(invokedCount) },
+        ]}
+      />
       <CardFooter className="border-t">
         <Button
           variant="primary"
           size="compact"
+          leadingIcon={ZapIcon}
           onClick={handleTrigger}
           className="flex-1 font-mono"
         >
-          <ZapIcon />
           Trigger (+1)
         </Button>
         <Button
           variant="secondary"
           size="compact"
+          leadingIcon={CheckCheckIcon}
           onClick={handleFlush}
           disabled={!pending || edgeMode === "leading"}
         >
-          <CheckCheckIcon />
           Flush
         </Button>
-        <Button variant="tertiary" size="compact" onClick={handleCancel} disabled={!pending}>
-          <XIcon />
+        <Button
+          variant="secondary"
+          size="compact"
+          leadingIcon={XIcon}
+          onClick={handleCancel}
+          disabled={!pending}
+        >
           Cancel
         </Button>
       </CardFooter>

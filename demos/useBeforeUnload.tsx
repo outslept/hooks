@@ -1,8 +1,8 @@
 "use client";
-
 import * as React from "react";
 import { Check, RotateCcw, ShieldAlert } from "lucide-react";
 import { useBeforeUnload } from "@/hooks/useBeforeUnload";
+import { DemoLabel, DemoStats } from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -14,6 +14,7 @@ export function UseBeforeUnloadDemo() {
   const [lastCheck, setLastCheck] = React.useState<"blocked" | "allowed" | null>(null);
 
   const isDirty = draft !== savedDraft;
+
   useBeforeUnload(isDirty, "You have unsaved changes.");
 
   const testUnloadGuard = () => {
@@ -35,24 +36,13 @@ export function UseBeforeUnloadDemo() {
 
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
+      <CardContent className="flex flex-col gap-3">
         <div className="flex h-5 items-center justify-between">
-          {lastCheck ? (
-            <Badge
-              key={`${lastCheck}-${String(isDirty)}`}
-              size="compact"
-              variant={lastCheck === "blocked" ? "warning" : "code"}
-              className="animate-in fade-in zoom-in-95 font-mono uppercase duration-150 ease-snappy"
-            >
-              {lastCheck}
-            </Badge>
-          ) : (
-            <Badge size="compact" variant="secondary" className="font-mono">
-              {isDirty ? "DIRTY" : "SAVED"}
-            </Badge>
-          )}
+          <DemoLabel>draft</DemoLabel>
+          <Badge size="compact" variant={isDirty ? "warning" : "code"}>
+            {isDirty ? "unsaved" : "saved"}
+          </Badge>
         </div>
-
         <Input
           size="compact"
           value={draft}
@@ -60,31 +50,17 @@ export function UseBeforeUnloadDemo() {
             setDraft(e.target.value);
             setLastCheck(null);
           }}
-          placeholder="Edit draft to arm guard..."
+          placeholder="Edit the draft to arm the guard…"
           aria-label="Draft content"
           className="font-mono text-xs"
         />
       </CardContent>
-
-      <div className="grid grid-cols-2 divide-x divide-border-subtle border-t border-border-subtle bg-subtle/20">
-        <div className="flex flex-col items-center py-2.5">
-          <span className="text-3xs font-medium tracking-wider text-muted-foreground uppercase">
-            Listener
-          </span>
-          <span className="mt-0.5 font-mono text-xs font-medium text-foreground tabular-nums">
-            {isDirty ? "active" : "standby"}
-          </span>
-        </div>
-        <div className="flex flex-col items-center py-2.5">
-          <span className="text-3xs font-medium tracking-wider text-muted-foreground uppercase">
-            Last Dispatch
-          </span>
-          <span className="mt-0.5 font-mono text-xs font-medium text-foreground tabular-nums">
-            {lastCheck ?? "—"}
-          </span>
-        </div>
-      </div>
-
+      <DemoStats
+        items={[
+          { label: "listener", value: isDirty ? "active" : "standby" },
+          { label: "last dispatch", value: lastCheck ?? "—" },
+        ]}
+      />
       <CardFooter className="border-t">
         <Button
           size="compact"
@@ -95,18 +71,15 @@ export function UseBeforeUnloadDemo() {
         >
           Save
         </Button>
-
         <Button
           size="compact"
           variant="secondary"
           leadingIcon={RotateCcw}
           disabled={!isDirty}
           onClick={handleDiscard}
-          aria-label="Discard changes"
         >
           Discard
         </Button>
-
         <Button
           size="compact"
           variant="secondary"

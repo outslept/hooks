@@ -1,11 +1,8 @@
 "use client";
-
 import { useEffect, useRef, useState } from "react";
 import { EyeIcon, EyeOffIcon, RotateCcwIcon } from "lucide-react";
-import { cn } from "@/lib/cn";
-
 import { useDocumentVisibility } from "@/hooks/useDocumentVisibility";
-import { Badge } from "@/components/ui/badge";
+import { DemoReadout, DemoStats } from "@/components/demo-kit";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
@@ -56,6 +53,7 @@ export default function UseDocumentVisibilityDemo() {
     };
   }, []);
 
+  // Drop the own-property override on unmount so the real visibilityState shows through again.
   useEffect(() => {
     return () => {
       if (simTimerRef.current !== null) {
@@ -73,14 +71,12 @@ export default function UseDocumentVisibilityDemo() {
       restoreNativeVisibility();
       return;
     }
-
     setIsSimulating(true);
     Object.defineProperty(document, "visibilityState", {
       configurable: true,
       get: () => "hidden",
     });
     document.dispatchEvent(new Event("visibilitychange"));
-
     simTimerRef.current = setTimeout(() => {
       restoreNativeVisibility();
     }, 1200);
@@ -91,90 +87,37 @@ export default function UseDocumentVisibilityDemo() {
     setLastAwayMs(null);
   };
 
-  const isVisible = visibility === "visible";
-
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <Badge
-            variant={isVisible ? "accent" : "warning"}
-            size="compact"
-            className="font-mono uppercase"
-          >
-            {visibility}
-          </Badge>
-        </div>
-
-        <div
-          className={cn(
-            "flex items-center justify-between rounded-md border px-3.5 py-3 transition-all duration-150",
-            isVisible ? "border-border-subtle bg-subtle/35" : "border-warning/30 bg-warning/5",
-          )}
-        >
-          <div className="flex items-center gap-2.5">
-            <div
-              className={cn(
-                "flex size-7 items-center justify-center rounded-sm border transition-colors",
-                isVisible
-                  ? "border-border-subtle bg-control text-foreground"
-                  : "border-warning/30 bg-warning/10 text-warning",
-              )}
-            >
-              {isVisible ? <EyeIcon className="size-3.5" /> : <EyeOffIcon className="size-3.5" />}
-            </div>
-            <div className="flex flex-col">
-              <span className="font-mono text-xs font-semibold text-foreground">
-                {isVisible ? "Document Visible" : "Document Hidden"}
-              </span>
-              <span className="font-mono text-3xs text-muted-foreground">
-                Switch browser tab or simulate
-              </span>
-            </div>
-          </div>
-        </div>
+      <CardContent className="flex flex-col gap-3">
+        <DemoReadout live value={visibility} caption="Switch the browser tab or simulate it" />
       </CardContent>
-
-      <div className="grid grid-cols-2 divide-x divide-border-subtle border-t border-border-subtle bg-subtle/20">
-        <div className="flex flex-col gap-0.5 px-3 py-2">
-          <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-            Away Count
-          </span>
-          <span className="font-mono text-xs font-semibold text-foreground tabular-nums">
-            {awayCount}
-          </span>
-        </div>
-        <div className="flex flex-col gap-0.5 px-3 py-2">
-          <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-            Last Away Duration
-          </span>
-          <span className="font-mono text-xs font-semibold text-primary tabular-nums">
-            {lastAwayMs !== null ? `${(lastAwayMs / 1000).toFixed(1)}s` : "—"}
-          </span>
-        </div>
-      </div>
-
+      <DemoStats
+        items={[
+          { label: "away count", value: String(awayCount) },
+          {
+            label: "last away",
+            value: lastAwayMs !== null ? `${(lastAwayMs / 1000).toFixed(1)}s` : "—",
+          },
+        ]}
+      />
       <CardFooter className="border-t">
         <Button
           variant={isSimulating ? "secondary" : "primary"}
           size="compact"
+          leadingIcon={isSimulating ? EyeIcon : EyeOffIcon}
           onClick={triggerSimulatedAway}
           className="flex-1"
         >
-          {isSimulating ? (
-            <>
-              <EyeIcon />
-              Restore Visible
-            </>
-          ) : (
-            <>
-              <EyeOffIcon />
-              Simulate Away (1.2s)
-            </>
-          )}
+          {isSimulating ? "Restore visible" : "Simulate away (1.2s)"}
         </Button>
-        <Button variant="tertiary" size="compact" onClick={resetStats} disabled={awayCount === 0}>
-          <RotateCcwIcon />
+        <Button
+          variant="secondary"
+          size="compact"
+          leadingIcon={RotateCcwIcon}
+          onClick={resetStats}
+          disabled={awayCount === 0}
+        >
           Reset
         </Button>
       </CardFooter>

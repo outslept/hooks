@@ -1,59 +1,38 @@
 "use client";
-
 import * as React from "react";
 import { Check, Copy, RotateCcw } from "lucide-react";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
+import {
+  DemoLabel,
+  DemoMeter,
+  DemoPanel,
+  DemoSegmented,
+  type DemoSegmentedOption,
+  useMeterAnimation,
+} from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/cn";
 
-const RESET_OPTIONS = [
-  { value: 1500, label: "1500ms" },
-  { value: 3000, label: "3000ms" },
-] as const;
+const RESET_OPTIONS: DemoSegmentedOption<number>[] = [
+  { label: "1500ms", value: 1500 },
+  { label: "3000ms", value: 3000 },
+];
 
 export function UseCopyToClipboardDemo() {
   const [text, setText] = React.useState("npx shadcn@latest add useCopyToClipboard");
   const [resetInterval, setResetInterval] = React.useState<number>(1500);
   const [copyPulse, setCopyPulse] = React.useState(0);
 
-  const { isCopied, copiedText, copy, reset } = useCopyToClipboard({
-    resetInterval,
-  });
+  const { isCopied, copiedText, copy, reset } = useCopyToClipboard({ resetInterval });
+  const { fillRef, play, cancel } = useMeterAnimation();
 
-  const barRef = React.useRef<HTMLDivElement>(null);
-  const animRef = React.useRef<Animation | null>(null);
-
+  // copyPulse restarts the countdown when the text is copied again while still flagged as copied.
   React.useEffect(() => {
-    const el = barRef.current;
-    animRef.current?.cancel();
-
-    if (!el || !isCopied) {
-      return;
-    }
-
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reduced) {
-      return;
-    }
-
-    animRef.current = el.animate(
-      [{ transform: "scale3d(1, 1, 1)" }, { transform: "scale3d(0, 1, 1)" }],
-      {
-        duration: resetInterval,
-        easing: "linear",
-      },
-    );
-
-    return () => {
-      animRef.current?.cancel();
-    };
-  }, [isCopied, resetInterval, copyPulse]);
+    if (isCopied) play(1, 0, resetInterval);
+    else cancel();
+  }, [isCopied, resetInterval, copyPulse, play, cancel]);
 
   const handleCopy = async () => {
     await copy(text);
@@ -62,36 +41,13 @@ export function UseCopyToClipboardDemo() {
 
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between">
-          <div
-            role="group"
-            aria-label="Reset interval"
-            className="inline-flex items-center gap-0.5 rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {RESET_OPTIONS.map((option) => {
-              const selected = resetInterval === option.value;
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() => setResetInterval(option.value)}
-                  className={cn(
-                    "rounded-2xs px-1.5 py-0.5 font-mono text-3xs font-medium tabular-nums outline-none select-none",
-                    "transition-colors duration-150 ease-out",
-                    selected
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground pointer-hover:hover:text-foreground",
-                    "focus-visible:ring-1 focus-visible:ring-ring",
-                  )}
-                >
-                  {option.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="Reset interval"
+          options={RESET_OPTIONS}
+          value={resetInterval}
+          onChange={setResetInterval}
+        />
         <Input
           size="compact"
           value={text}
@@ -99,33 +55,21 @@ export function UseCopyToClipboardDemo() {
           aria-label="Text to copy"
           className="font-mono text-xs"
         />
-
-        <div className="relative flex h-11 items-center justify-between gap-2 overflow-hidden rounded-md border border-border-subtle bg-subtle/35 px-3 font-mono text-xs">
-          <div className="flex min-w-0 items-center gap-1.5">
-            <span className="shrink-0 text-2xs text-muted-foreground">buffer:</span>
-            <span className="truncate font-medium text-foreground">{copiedText ?? "null"}</span>
+        <DemoPanel>
+          <div className="flex flex-col gap-2.5">
+            <div className="flex items-center justify-between gap-2 font-mono text-xs">
+              <div className="flex min-w-0 items-center gap-1.5">
+                <DemoLabel>buffer</DemoLabel>
+                <span className="truncate font-medium text-foreground">{copiedText ?? "null"}</span>
+              </div>
+              <Badge size="compact" variant={isCopied ? "code" : "secondary"} className="shrink-0">
+                {isCopied ? "copied" : "idle"}
+              </Badge>
+            </div>
+            <DemoMeter value={isCopied ? 1 : 0} fillRef={fillRef} />
           </div>
-
-          <Badge
-            size="compact"
-            variant={isCopied ? "code" : "secondary"}
-            className="shrink-0 font-mono uppercase"
-          >
-            {isCopied ? "Copied" : "Idle"}
-          </Badge>
-
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 bg-border-subtle/50">
-            <div
-              ref={barRef}
-              className="h-full w-full origin-left bg-success"
-              style={{
-                transform: isCopied ? "scale3d(1, 1, 1)" : "scale3d(0, 1, 1)",
-              }}
-            />
-          </div>
-        </div>
+        </DemoPanel>
       </CardContent>
-
       <CardFooter className="border-t">
         <Button
           size="compact"
@@ -136,7 +80,6 @@ export function UseCopyToClipboardDemo() {
         >
           {isCopied ? "Copied!" : "Copy text"}
         </Button>
-
         <Button
           size="compact"
           variant="secondary"
