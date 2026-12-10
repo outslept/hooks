@@ -153,4 +153,63 @@ describe("useSwipe", () => {
     });
     expect(onSwipeStart).not.toHaveBeenCalled();
   });
+
+  it("ignores non-primary mouse buttons and skips directional callbacks on pointercancel", async () => {
+    const area = document.createElement("div");
+    document.body.append(area);
+    const onSwipeStart = vi.fn();
+    const onSwipeLeft = vi.fn();
+    const { result, act } = await renderHook(() =>
+      useSwipe(area, { threshold: 40, onSwipeStart, onSwipeLeft }),
+    );
+    await act(async () => {
+      area.dispatchEvent(
+        new PointerEvent("pointerdown", {
+          pointerId: 1,
+          pointerType: "mouse",
+          button: 2,
+          clientX: 200,
+          clientY: 100,
+        }),
+      );
+    });
+    expect(onSwipeStart).not.toHaveBeenCalled();
+    expect(result.current.isSwiping).toBe(false);
+    await act(async () => {
+      area.dispatchEvent(
+        new PointerEvent("pointerdown", {
+          pointerId: 2,
+          pointerType: "mouse",
+          button: 0,
+          clientX: 200,
+          clientY: 100,
+        }),
+      );
+      window.dispatchEvent(
+        new PointerEvent("pointermove", { pointerId: 2, clientX: 100, clientY: 100 }),
+      );
+      window.dispatchEvent(new PointerEvent("pointercancel", { pointerId: 2 }));
+    });
+    expect(result.current.isSwiping).toBe(false);
+    expect(onSwipeLeft).not.toHaveBeenCalled();
+  });
+  it("resets swiping state when disabled mid-gesture", async () => {
+    const area = document.createElement("div");
+    document.body.append(area);
+    const { result, rerender, act } = await renderHook(
+      (props?: UseSwipeOptions) => useSwipe(area, props),
+      { initialProps: { enabled: true } },
+    );
+    await act(async () => {
+      area.dispatchEvent(
+        new PointerEvent("pointerdown", { pointerId: 1, clientX: 100, clientY: 100 }),
+      );
+      window.dispatchEvent(
+        new PointerEvent("pointermove", { pointerId: 1, clientX: 90, clientY: 100 }),
+      );
+    });
+    expect(result.current.isSwiping).toBe(true);
+    await rerender({ enabled: false });
+    expect(result.current.isSwiping).toBe(false);
+  });
 });
