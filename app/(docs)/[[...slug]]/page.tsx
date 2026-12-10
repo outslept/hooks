@@ -14,7 +14,7 @@ import { getMDXComponents } from "@/components/mdx";
 import { Button } from "@/components/ui/button";
 import type { Metadata } from "next";
 import { createRelativeLink } from "fumadocs-ui/mdx";
-import { getPageImageUrl, getPageMarkdownUrl, gitConfig } from "@/lib/shared";
+import { appName, getPageImageUrl, getPageMarkdownUrl, gitConfig } from "@/lib/shared";
 import { source } from "@/lib/source";
 
 export default async function Page(props: PageProps<"/[[...slug]]">) {
@@ -134,11 +134,25 @@ export async function generateMetadata(props: PageProps<"/[[...slug]]">): Promis
   const page = source.getPage(params.slug);
   if (!page) notFound();
 
+  const image = getPageImageUrl(page).url;
+
   return {
     title: page.data.title,
     description: page.data.description,
+    alternates: { canonical: page.url },
     openGraph: {
-      images: getPageImageUrl(page).url,
+      type: "article",
+      url: page.url,
+      siteName: appName,
+      title: page.data.title,
+      description: page.data.description,
+      images: image,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: page.data.title,
+      description: page.data.description,
+      images: image,
     },
   };
 }
