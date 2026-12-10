@@ -80,4 +80,16 @@ describe("useKeyPress", () => {
 
     input.remove();
   });
+
+  it("releases on the key's own keyup even when modifier state changed while it was held", async () => {
+    const { result, act } = await renderHook(() => useKeyPress("a"));
+    await act(async () => {
+      window.dispatchEvent(new KeyboardEvent("keydown", { key: "a" }));
+    });
+    expect(result.current).toBe(true);
+    await act(async () => {
+      window.dispatchEvent(new KeyboardEvent("keyup", { key: "a", ctrlKey: true }));
+    });
+    expect(result.current).toBe(false);
+  });
 });

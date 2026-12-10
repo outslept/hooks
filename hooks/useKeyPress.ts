@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { useBoolean } from "./useBoolean";
 import { useEventListener } from "./useEventListener";
 import type { EventListenerTarget } from "./useEventListener";
@@ -12,11 +13,17 @@ export interface UseKeyPressOptions {
   preventDefault?: boolean;
 }
 
+interface PressedKey {
+  key: string;
+  code: string;
+}
+
+const MODIFIER_KEYS = new Set(["Meta", "Control", "Alt", "Shift"]);
+
 function matchesKeyFilter(filter: KeyPressFilter, event: KeyboardEvent): boolean {
   if (typeof filter === "function") {
     return filter(event);
   }
-
   const list = Array.isArray(filter) ? filter : [filter];
   // oxlint-disable-next-line typescript/no-unsafe-argument -- Array.isArray narrows the readonly array union to any[]
   return list.some((hotkey) => matchesHotkey(hotkey, event));
@@ -38,6 +45,7 @@ function matchesKeyFilter(filter: KeyPressFilter, event: KeyboardEvent): boolean
 export function useKeyPress(keyFilter: KeyPressFilter, options: UseKeyPressOptions = {}): boolean {
   const { target, preventDefault = false } = options;
   const { value: isPressed, setTrue, setFalse } = useBoolean(false);
+  const pressedKeyRef: { current: PressedKey | null } = useRef(null);
 
   useEventListener(
     "keydown",
@@ -45,11 +53,11 @@ export function useKeyPress(keyFilter: KeyPressFilter, options: UseKeyPressOptio
       if (!(event instanceof KeyboardEvent)) {
         return;
       }
-
       if (matchesKeyFilter(keyFilter, event)) {
         if (preventDefault) {
           event.preventDefault();
         }
+        pressedKeyRef.current = { key: event.key.toLowerCase(), code: event.code };
         setTrue();
       }
     },
@@ -62,14 +70,15 @@ export function useKeyPress(keyFilter: KeyPressFilter, options: UseKeyPressOptio
       if (!(event instanceof KeyboardEvent)) {
         return;
       }
-
-      if (
-        matchesKeyFilter(keyFilter, event) ||
-        event.key === "Meta" ||
-        event.key === "Control" ||
-        event.key === "Alt" ||
-        event.key === "Shift"
-      ) {
+      // The released key is compared on its own: modifiers may have changed while it was held,
+      // which would make the original combo stop matching and leave the state stuck.
+      const pressed = pressedKeyRef.current;
+      const isReleasedKey =
+        pressed !== null &&
+        (event.key.toLowerCase() === pressed.key ||
+          (event.code !== "" && event.code === pressed.code));
+      if (isReleasedKey || MODIFIER_KEYS.has(event.key)) {
+        pressedKeyRef.current = null;
         setFalse();
       }
     },
@@ -77,9 +86,8 @@ export function useKeyPress(keyFilter: KeyPressFilter, options: UseKeyPressOptio
   );
 
   useEventListener("blur", () => {
-    if (isPressed) {
-      setFalse();
-    }
+    pressedKeyRef.current = null;
+    setFalse();
   });
 
   return isPressed;
