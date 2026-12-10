@@ -30,7 +30,7 @@ export async function HookPreview({ name }: HookPreviewProps) {
         </HookPreviewFrame>
       </TabsContent>
       <TabsContent value="Code">
-        <div className="not-prose [&_figure]:my-0 [&_figure]:rounded-xl [&_figure]:border-border-subtle [&_figure]:bg-code [&_figure]:shadow-control">
+        <div className="not-prose [&_figure]:my-0 [&_figure]:rounded-squircle [&_figure]:border-border [&_figure]:bg-code [&_figure]:shadow-none">
           <DynamicCodeBlock lang="tsx" code={code.trim()} />
         </div>
       </TabsContent>

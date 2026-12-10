@@ -117,12 +117,12 @@ export const InputCopy = React.forwardRef<HTMLDivElement, InputCopyProps>(functi
         "focus-visible:ring-2 focus-visible:ring-ring",
         variant === "icon"
           ? [
-              "rounded-md text-muted-foreground",
+              "text-muted-foreground",
               "pointer-hover:hover:bg-accent pointer-hover:hover:text-foreground",
               size === "compact" ? "size-5" : "size-7",
             ]
           : [
-              "rounded-md bg-secondary text-secondary-foreground",
+              "bg-secondary text-secondary-foreground",
               "pointer-hover:hover:bg-accent pointer-hover:hover:text-accent-foreground",
               size === "compact" ? "h-5 gap-1 px-2 text-2xs" : "h-7 gap-1.5 px-2.5 text-xs",
             ],
@@ -154,7 +154,7 @@ export const InputCopy = React.forwardRef<HTMLDivElement, InputCopyProps>(functi
         <span
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 origin-bottom rounded-md bg-primary px-2 py-0.5 text-2xs font-medium whitespace-nowrap text-primary-foreground shadow-sm",
+            "pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 origin-bottom bg-primary px-2 py-0.5 text-2xs font-medium whitespace-nowrap text-primary-foreground",
             "scale-95 opacity-0 transition-[opacity,transform] duration-125 ease-out",
             "pointer-hover:group-hover/copy-btn:scale-100 pointer-hover:group-hover/copy-btn:opacity-100",
             copied && "scale-100 opacity-100",
@@ -183,7 +183,7 @@ export const InputCopy = React.forwardRef<HTMLDivElement, InputCopyProps>(functi
           htmlFor={id}
           id={`${id}-label`}
           className={cn(
-            "font-medium text-foreground/85 select-none",
+            "font-bold text-foreground lowercase select-none",
             size === "compact" ? "text-xs" : "text-ui",
             disabled && "opacity-50",
           )}
@@ -194,15 +194,15 @@ export const InputCopy = React.forwardRef<HTMLDivElement, InputCopyProps>(functi
 
       <div
         className={cn(
-          "relative inline-flex w-full items-center bg-control text-foreground shadow-control dark:bg-code",
+          "relative inline-flex w-full items-center bg-code text-foreground",
           "border border-border",
           "transition-[border-color,box-shadow,opacity] duration-150 ease-out",
           "pointer-hover:hover:border-border-hover",
           "focus-within:border-border-focus focus-within:ring-2 focus-within:ring-ring",
           disabled && "pointer-events-none opacity-50",
           size === "compact"
-            ? "h-7 gap-1.5 rounded-md text-base pointer-hover:text-xs"
-            : "h-9 gap-2 rounded-lg text-base pointer-hover:text-ui",
+            ? "h-7 gap-1.5 text-base pointer-hover:text-xs"
+            : "h-9 gap-2 text-base pointer-hover:text-ui",
           align === "left"
             ? size === "compact"
               ? "pl-1 pr-2.5"
@@ -239,7 +239,7 @@ export const InputCopy = React.forwardRef<HTMLDivElement, InputCopyProps>(functi
             disabled={disabled}
             value={value}
             onClick={(e) => e.currentTarget.select()}
-            className="h-full w-full min-w-0 flex-1 truncate bg-transparent text-foreground/85 outline-none select-all"
+            className="h-full w-full min-w-0 flex-1 truncate bg-transparent text-foreground outline-none select-all"
           />
         )}
 

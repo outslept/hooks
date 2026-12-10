@@ -142,17 +142,16 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
       title={copied ? "Copied" : "Copy code"}
       className={cn(
         "group/copy relative grid shrink-0 place-items-center leading-none text-muted-foreground select-none outline-none",
-        "transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
+        "transition-[transform,background-color,border-color,color,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
         "active:scale-[0.95] motion-reduce:transition-none motion-reduce:active:scale-100",
         "focus-visible:ring-2 focus-visible:ring-ring",
         floating
           ? [
-              "rounded-lg border border-border-subtle bg-control/90 shadow-control backdrop-blur-xs",
-              "pointer-hover:hover:border-border-hover pointer-hover:hover:bg-control pointer-hover:hover:text-foreground",
+              "border border-border bg-code focus-visible:border-border-focus",
+              "pointer-hover:hover:bg-accent pointer-hover:hover:text-foreground",
               size === "compact" ? "size-6.5" : "size-7.5",
             ]
           : [
-              "rounded-md",
               "pointer-hover:hover:bg-accent pointer-hover:hover:text-foreground",
               size === "compact" ? "size-6" : "size-7",
             ],
@@ -188,7 +187,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
       data-line-numbers={showLineNumbers ? "true" : "false"}
       data-collapsed={currentlyClipped ? "true" : "false"}
       className={cn(
-        "not-prose group/code-block relative flex w-full flex-col overflow-hidden rounded-xl",
+        "not-prose group/code-block relative flex w-full flex-col overflow-hidden rounded-squircle",
         "border border-border bg-code text-foreground",
         className,
       )}
@@ -200,7 +199,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
       {showHeader ? (
         <div
           className={cn(
-            "flex items-center justify-between border-b border-border-subtle bg-code-header",
+            "flex items-center justify-between border-b border-border bg-code-header",
             size === "compact" ? "h-7 px-2.5 text-xs" : "h-9 px-3 text-ui",
           )}
         >
@@ -213,14 +212,14 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
             ) : (
               <Code
                 aria-hidden="true"
-                className={cn("shrink-0 text-muted-foreground/75", iconSizeClass)}
+                className={cn("shrink-0 text-muted-foreground", iconSizeClass)}
               />
             )}
 
-            {title && <span className="truncate font-medium text-foreground/85">{title}</span>}
+            {title && <span className="truncate font-medium text-foreground">{title}</span>}
 
             {lang && (
-              <span className="rounded-xs bg-subtle px-1.5 py-0.5 font-mono text-3xs font-medium uppercase text-muted-foreground">
+              <span className="border border-border px-1.5 py-0.5 font-mono text-3xs font-medium text-muted-foreground">
                 {lang}
               </span>
             )}
@@ -303,7 +302,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
                 "transition-[background-color,border-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
                 isCollapsed
                   ? "border-t border-transparent bg-transparent"
-                  : "border-t border-border-subtle bg-code-header/75 backdrop-blur-xs",
+                  : "border-t border-border bg-code-header",
                 size === "compact" ? "h-8" : "h-9",
               )}
             >
@@ -318,13 +317,13 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
               >
                 <span
                   className={cn(
-                    "inline-flex items-center justify-center rounded-full border px-3 font-medium text-muted-foreground",
-                    "transition-[transform,background-color,border-color,color,box-shadow] duration-160 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                    "inline-flex items-center justify-center border px-3 font-medium text-muted-foreground",
+                    "transition-[transform,background-color,border-color,color] duration-160 ease-[cubic-bezier(0.23,1,0.32,1)]",
                     "group-active/collapse-btn:scale-[0.97] motion-reduce:transition-none motion-reduce:group-active/collapse-btn:scale-100",
                     "pointer-hover:group-hover/collapse-btn:text-foreground",
                     isCollapsed
-                      ? "border-border-subtle bg-control/95 shadow-control backdrop-blur-xs pointer-hover:group-hover/collapse-btn:border-border-hover pointer-hover:group-hover/collapse-btn:bg-control"
-                      : "border-transparent bg-transparent shadow-none pointer-hover:group-hover/collapse-btn:bg-accent/60",
+                      ? "border-border bg-code pointer-hover:group-hover/collapse-btn:bg-accent"
+                      : "border-transparent bg-transparent pointer-hover:group-hover/collapse-btn:bg-accent",
                     size === "compact" ? "h-6 text-2xs" : "h-6.5 text-xs",
                   )}
                 >

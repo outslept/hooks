@@ -42,7 +42,7 @@ function renderInlineCode(node: React.ReactNode): React.ReactNode {
       return (
         <code
           key={index}
-          className="rounded-xs border border-border-subtle bg-subtle/80 px-1 py-0.5 font-mono text-2xs text-foreground"
+          className="border border-border bg-muted px-1 py-0.5 font-mono text-2xs text-foreground"
         >
           {part.slice(1, -1)}
         </code>
@@ -63,26 +63,26 @@ export function TypeTable({ type, title, className, ...props }: TypeTableProps) 
     <div
       data-slot="type-table"
       className={cn(
-        "not-prose my-6 overflow-hidden rounded-xl border border-border-subtle bg-subtle/50 p-1",
+        "not-prose my-6 overflow-hidden rounded-squircle border border-border bg-card text-card-foreground",
         className,
       )}
       {...props}
     >
-      <div className="overflow-hidden rounded-lg border border-border-subtle/80 bg-card text-card-foreground shadow-control">
+      <div>
         {title && (
-          <div className="flex items-center border-b border-border-subtle bg-code-header/60 px-4 py-2">
+          <div className="flex items-center border-b border-border bg-muted px-4 py-2">
             <code className="font-mono text-xs font-semibold tracking-tight text-foreground">
               {title}
             </code>
           </div>
         )}
 
-        <div className="grid grid-cols-1 border-b border-border-subtle bg-subtle/40 px-4 py-2 text-2xs font-medium tracking-wider text-muted-foreground uppercase sm:grid-cols-[minmax(160px,28%)_1fr] sm:gap-6">
+        <div className="grid grid-cols-1 border-b border-border bg-muted px-4 py-2 text-2xs font-bold text-muted-foreground lowercase sm:grid-cols-[minmax(160px,28%)_1fr] sm:gap-6">
           <div>Property</div>
           <div className="max-sm:hidden">Specification</div>
         </div>
 
-        <div className="divide-y divide-border-subtle">
+        <div className="divide-y divide-border">
           {entries.map(([key, item]) => (
             <TypeRow key={key} name={key} field={item} />
           ))}
@@ -105,7 +105,7 @@ function TypeRow({ name, field }: { name: string; field: TypeNode }) {
       data-slot="type-row"
       className={cn(
         "grid grid-cols-1 gap-2 px-4 py-3.5 sm:grid-cols-[minmax(160px,28%)_1fr] sm:gap-6",
-        "transition-colors duration-150 ease-out pointer-hover:hover:bg-subtle/25",
+        "transition-colors duration-150 ease-out pointer-hover:hover:bg-accent",
       )}
     >
       <div className="flex flex-wrap items-start gap-1.5 sm:pt-0.5">
@@ -117,23 +117,20 @@ function TypeRow({ name, field }: { name: string; field: TypeNode }) {
         >
           {name}
           {isOptional && (
-            <span
-              title="Optional"
-              className="ml-0.5 font-normal text-muted-foreground/80 select-none"
-            >
+            <span title="Optional" className="ml-0.5 font-normal text-muted-foreground select-none">
               ?
             </span>
           )}
         </code>
 
         {field.required && (
-          <span className="inline-flex items-center rounded-2xs border border-border-subtle bg-subtle/70 px-1 py-px font-mono text-3xs font-medium text-muted-foreground">
+          <span className="inline-flex items-center border border-border bg-muted px-1 py-px font-mono text-3xs font-medium text-muted-foreground">
             required
           </span>
         )}
 
         {field.deprecated && (
-          <span className="inline-flex items-center rounded-2xs border border-warning/30 bg-warning/10 px-1 py-px font-mono text-3xs font-medium text-warning">
+          <span className="inline-flex items-center border border-warning/30 bg-warning/10 px-1 py-px font-mono text-3xs font-medium text-warning">
             deprecated
           </span>
         )}
@@ -145,21 +142,21 @@ function TypeRow({ name, field }: { name: string; field: TypeNode }) {
             <Link
               href={field.typeDescriptionLink}
               className={cn(
-                "inline-flex max-w-full items-center rounded-xs border border-border-subtle bg-subtle/70 px-1.5 py-0.5 font-mono text-2xs wrap-break-word text-foreground underline decoration-border-hover underline-offset-2",
-                "transition-[border-color,background-color] duration-150 ease-out pointer-hover:hover:border-border-hover pointer-hover:hover:bg-subtle",
+                "inline-flex max-w-full items-center border border-border bg-muted px-1.5 py-0.5 font-mono text-2xs wrap-break-word text-link underline decoration-link underline-offset-2",
+                "transition-[border-color,background-color] duration-150 ease-out pointer-hover:hover:border-border-hover pointer-hover:hover:bg-accent",
                 "active:scale-[0.98] motion-reduce:transition-none",
               )}
             >
               {field.type}
             </Link>
           ) : (
-            <span className="inline-flex max-w-full items-center rounded-xs border border-border-subtle bg-subtle/70 px-1.5 py-0.5 font-mono text-2xs wrap-break-word text-foreground">
+            <span className="inline-flex max-w-full items-center border border-border bg-muted px-1.5 py-0.5 font-mono text-2xs wrap-break-word text-foreground">
               {field.type}
             </span>
           )}
 
           {field.default !== undefined && (
-            <span className="inline-flex items-center gap-1 rounded-xs border border-border-subtle bg-control px-1.5 py-0.5 font-mono text-2xs">
+            <span className="inline-flex items-center gap-1 border border-border bg-background px-1.5 py-0.5 font-mono text-2xs">
               <span className="text-3xs text-muted-foreground select-none">default:</span>
               <span className="font-medium text-foreground">{field.default}</span>
             </span>
@@ -176,9 +173,9 @@ function TypeRow({ name, field }: { name: string; field: TypeNode }) {
           <BaseCollapsible.Root className="mt-0.5">
             <BaseCollapsible.Trigger
               className={cn(
-                "group/trigger -ml-1.5 inline-flex w-fit items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-2xs font-medium text-muted-foreground outline-none select-none",
+                "group/trigger -ml-1.5 inline-flex w-fit items-center gap-1 px-1.5 py-0.5 font-mono text-2xs font-medium text-muted-foreground outline-none select-none",
                 "transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
-                "pointer-hover:hover:bg-subtle/80 pointer-hover:hover:text-foreground",
+                "pointer-hover:hover:bg-accent pointer-hover:hover:text-foreground",
                 "active:scale-[0.97] motion-reduce:transition-none motion-reduce:active:scale-100",
                 "focus-visible:ring-2 focus-visible:ring-ring",
               )}
@@ -188,7 +185,7 @@ function TypeRow({ name, field }: { name: string; field: TypeNode }) {
               </span>
               <ChevronDown
                 aria-hidden="true"
-                className="size-3 shrink-0 text-muted-foreground/75 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-[panel-open]/trigger:rotate-180 group-hover/trigger:text-current"
+                className="size-3 shrink-0 text-muted-foreground transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-data-[panel-open]/trigger:rotate-180 group-hover/trigger:text-current"
               />
             </BaseCollapsible.Trigger>
 
@@ -203,10 +200,10 @@ function TypeRow({ name, field }: { name: string; field: TypeNode }) {
               )}
             >
               <div className="min-h-0">
-                <div className="mt-1.5 flex flex-col gap-2.5 rounded-lg border border-border-subtle bg-subtle/40 p-2.5">
+                <div className="mt-1.5 flex flex-col gap-2.5 border border-border bg-muted p-2.5">
                   {hasFullType && (
                     <div className="flex flex-col gap-1">
-                      <span className="font-mono text-3xs font-medium tracking-wider text-muted-foreground uppercase select-none">
+                      <span className="font-mono text-3xs font-bold text-muted-foreground lowercase select-none">
                         Full Signature
                       </span>
                       <ScrollArea
@@ -223,7 +220,7 @@ function TypeRow({ name, field }: { name: string; field: TypeNode }) {
 
                   {hasParameters && (
                     <div className="flex flex-col gap-1.5">
-                      <span className="font-mono text-3xs font-medium tracking-wider text-muted-foreground uppercase select-none">
+                      <span className="font-mono text-3xs font-bold text-muted-foreground lowercase select-none">
                         Parameters
                       </span>
                       <div className="flex flex-col gap-1.5">
@@ -236,7 +233,7 @@ function TypeRow({ name, field }: { name: string; field: TypeNode }) {
                               {param.name}
                             </code>
                             {param.type && (
-                              <span className="rounded-2xs border border-border-subtle bg-control px-1 py-px font-mono text-3xs text-muted-foreground">
+                              <span className="border border-border bg-background px-1 py-px font-mono text-3xs text-muted-foreground">
                                 {param.type}
                               </span>
                             )}
@@ -253,7 +250,7 @@ function TypeRow({ name, field }: { name: string; field: TypeNode }) {
 
                   {hasReturns && (
                     <div className="flex flex-col gap-1">
-                      <span className="font-mono text-3xs font-medium tracking-wider text-muted-foreground uppercase select-none">
+                      <span className="font-mono text-3xs font-bold text-muted-foreground lowercase select-none">
                         Returns
                       </span>
                       <div className="text-xs text-muted-foreground">

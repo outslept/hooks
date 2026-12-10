@@ -48,7 +48,7 @@ function renderStepIcon(
         className={cn(
           "rounded-full transition-[transform,background-color] duration-200 ease-out",
           size === "compact" ? "size-1.5" : "size-2",
-          status === "active" ? "scale-110 bg-foreground" : "bg-muted-foreground/75",
+          status === "active" ? "scale-110 bg-foreground" : "bg-muted-foreground",
         )}
       />
     );
@@ -172,7 +172,7 @@ export const StepsHeader = React.forwardRef<HTMLButtonElement, StepsHeaderProps>
         ref={ref}
         data-slot="steps-header"
         className={cn(
-          "group/steps-header inline-flex w-fit items-center select-none rounded-md font-medium text-muted-foreground outline-none",
+          "group/steps-header inline-flex w-fit items-center select-none font-medium text-muted-foreground outline-none",
           "transition-[color,transform,opacity] duration-150 ease-out",
           "pointer-hover:hover:text-foreground",
           "active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
@@ -186,7 +186,7 @@ export const StepsHeader = React.forwardRef<HTMLButtonElement, StepsHeaderProps>
         <ChevronRight
           aria-hidden="true"
           className={cn(
-            "shrink-0 text-muted-foreground/75 transition-transform duration-200 ease-out",
+            "shrink-0 text-muted-foreground transition-transform duration-200 ease-out",
             "group-data-[panel-open]/steps-header:rotate-90",
             size === "compact" ? "size-3.5" : "size-4",
           )}
@@ -357,7 +357,7 @@ export const StepDetails = React.forwardRef<HTMLDivElement, StepDetailsProps>(fu
     >
       <BaseCollapsible.Trigger
         className={cn(
-          "group/step-details inline-flex w-fit items-center gap-1 rounded-xs text-muted-foreground select-none outline-none",
+          "group/step-details inline-flex w-fit items-center gap-1 text-muted-foreground select-none outline-none",
           "transition-[color,transform] duration-150 ease-out",
           "pointer-hover:hover:text-foreground",
           "active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring",
@@ -383,7 +383,7 @@ export const StepDetails = React.forwardRef<HTMLDivElement, StepDetailsProps>(fu
       >
         <div
           className={cn(
-            "mt-1.5 flex flex-col gap-1 rounded-lg border border-border-subtle bg-muted/50 px-2.5 py-2 text-muted-foreground",
+            "mt-1.5 flex flex-col gap-1 border border-border bg-muted px-2.5 py-2 text-muted-foreground",
             size === "compact" ? "text-2xs" : "text-xs",
           )}
         >
@@ -402,8 +402,8 @@ export const StepDetails = React.forwardRef<HTMLDivElement, StepDetailsProps>(fu
 
 const stepSourceVariants = cva(
   [
-    "inline-flex items-center gap-1 rounded-md font-medium select-none",
-    "bg-secondary text-secondary-foreground ring-1 ring-inset ring-border-subtle",
+    "inline-flex items-center gap-1 font-medium select-none",
+    "bg-secondary text-secondary-foreground ring-1 ring-inset ring-border",
     "transition-[opacity,transform] duration-180 ease-out",
     "[@starting-style]:scale-95 [@starting-style]:opacity-0",
     "motion-reduce:transition-none",
@@ -488,8 +488,7 @@ export const StepImage = React.forwardRef<HTMLElement, StepImageProps>(function 
     >
       <div
         className={cn(
-          "relative w-fit max-w-xs overflow-hidden rounded-lg bg-muted",
-          "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-outline-inset",
+          "relative w-fit max-w-xs overflow-hidden rounded-squircle border border-border bg-muted",
         )}
       >
         {/* next/image requires explicit dimensions, which are unknown for arbitrary step content. */}

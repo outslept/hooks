@@ -123,7 +123,7 @@ export function HookInstallationCli({
   return (
     <div
       data-slot="hook-installation-cli"
-      className="not-prose flex h-11 w-full items-center overflow-hidden rounded-xl border border-border-subtle bg-code text-foreground shadow-control"
+      className="not-prose flex h-11 w-full items-center overflow-hidden rounded-squircle border border-border bg-code text-foreground"
     >
       <span role="status" className="sr-only">
         {copied ? "Copied to clipboard" : ""}
@@ -135,7 +135,7 @@ export function HookInstallationCli({
           aria-label={copied ? "Copied" : "Copy command"}
           title={copied ? "Copied" : "Copy command"}
           className={cn(
-            "relative grid size-7 shrink-0 place-items-center rounded-md border border-border-subtle bg-control/80 text-muted-foreground leading-none shadow-2xs outline-none select-none",
+            "relative grid size-7 shrink-0 place-items-center border border-border bg-background text-muted-foreground leading-none outline-none select-none",
             "transition-[transform,background-color,border-color,color,opacity,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
             "pointer-hover:hover:border-border-hover pointer-hover:hover:bg-control pointer-hover:hover:text-foreground",
             "active:scale-[0.95] motion-reduce:transition-none",
@@ -162,7 +162,7 @@ export function HookInstallationCli({
         </button>
 
         <div className="flex min-w-0 flex-1 items-center font-mono text-xs">
-          <span aria-hidden="true" className="mr-2 shrink-0 text-muted-foreground/55 select-none">
+          <span aria-hidden="true" className="mr-2 shrink-0 text-muted-foreground select-none">
             $
           </span>
 
@@ -185,13 +185,13 @@ export function HookInstallationCli({
         </div>
       </div>
 
-      <div className="flex h-full shrink-0 items-center border-l border-border-subtle bg-code-header/45 px-2">
+      <div className="flex h-full shrink-0 items-center border-l border-border bg-code-header px-2">
         <Select value={selected} onValueChange={handleSelect}>
           <SelectTrigger
             size="compact"
             variant="bordered"
             aria-label="Select package manager"
-            className="h-7 w-auto min-w-18 gap-1.5 rounded-md border-border-subtle bg-control/80 px-2.5 font-mono text-xs text-foreground/90 shadow-2xs pointer-hover:hover:bg-control"
+            className="h-7 w-auto min-w-18 gap-1.5 px-2.5 font-mono text-xs"
           >
             <SelectValue>{activeItem?.label ?? selected}</SelectValue>
           </SelectTrigger>

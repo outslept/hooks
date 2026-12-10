@@ -106,7 +106,7 @@ export function HookInstallation({
   }));
 
   return (
-    <div className="my-6">
+    <div className="my-6 [&_figure]:rounded-squircle [&_figure]:border-border [&_figure]:bg-code [&_figure]:shadow-none">
       <Tabs defaultValue="cli" variant="underline">
         <TabsList>
           <TabsTrigger value="cli">CLI</TabsTrigger>

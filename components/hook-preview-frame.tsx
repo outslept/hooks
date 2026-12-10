@@ -10,12 +10,12 @@ export function HookPreviewFrame({ children, className, ...props }: HookPreviewF
     <div
       data-slot="hook-preview-frame"
       className={cn(
-        "not-prose relative w-full rounded-xl border border-border-subtle bg-subtle/50 p-1",
+        "not-prose relative w-full overflow-hidden rounded-squircle border border-border bg-background",
         className,
       )}
       {...props}
     >
-      <div className="relative flex min-h-80 w-full items-center justify-center overflow-hidden rounded-lg border border-border-subtle/80 bg-background px-4 py-10 shadow-control md:px-10">
+      <div className="relative flex min-h-80 w-full items-center justify-center overflow-hidden bg-background px-4 py-10 md:px-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--color-border)_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_20%,transparent_100%)] opacity-60"
