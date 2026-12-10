@@ -12,7 +12,7 @@ export const inputShellVariants = cva(
     "transition-[border-color,box-shadow,background-color,opacity] duration-150 ease-out",
     "pointer-hover:hover:border-border-hover",
     "aria-invalid:border-destructive/80",
-    "has-[input::aria-invalid]:border-destructive/80",
+    "has-[input[aria-invalid=true]]:border-destructive/80",
     "focus:border-border-focus focus:ring-2 focus:ring-ring",
     "focus-within:border-border-focus focus-within:ring-2 focus-within:ring-ring",
     "disabled:pointer-events-none disabled:opacity-50 has-[input:disabled]:pointer-events-none has-[input:disabled]:opacity-50",
