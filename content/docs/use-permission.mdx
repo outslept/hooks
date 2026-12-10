@@ -23,7 +23,7 @@ const cameraPermission = usePermission("camera");
 
 ## Examples
 
-### Checking Microphone or Geolocation Access
+### Checking microphone or geolocation access
 
 Render contextual onboarding UI depending on whether the permission is `'prompt'`, `'granted'`, or `'denied'`.
 
@@ -38,9 +38,9 @@ if (state === "denied") {
 return <p>Geolocation permission status: {state}</p>;
 ```
 
-### Passing an Extended Permission Descriptor
+### Passing an extended permission descriptor
 
-Pass a descriptor object when querying permissions with extra options such as ` midi` (`sysex: true`).
+Pass a descriptor object when querying permissions with extra options, such as `sysex: true` for `midi`.
 
 ```tsx
 const midiState = usePermission({ name: "midi", sysex: true });

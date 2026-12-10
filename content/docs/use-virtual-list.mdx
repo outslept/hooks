@@ -27,7 +27,7 @@ const { virtualItems, wrapperProps } = useVirtualList(rows, {
 
 ## Examples
 
-### Fixed-Height Virtualized List (`10,000` Rows)
+### Fixed-height virtualized list (`10,000` rows)
 
 Spread `wrapperProps` onto an inner wrapper element and position each virtual item at `offsetTop`.
 
@@ -66,7 +66,7 @@ return (
 );
 ```
 
-### Variable-Height Rows
+### Variable-height rows
 
 Pass a function `(index, item) => number` as `itemHeight` to compute dynamic row heights using binary search.
 

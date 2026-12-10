@@ -25,7 +25,7 @@ const onPointerMove = useRafCallback((x: number, y: number) => {
 
 ## Examples
 
-### High-Frequency Pointer Tracking
+### High-frequency pointer tracking
 
 Throttle `onPointerMove` updates to the display refresh rate so DOM updates stay synchronized with browser repaints.
 
@@ -43,7 +43,7 @@ return (
 );
 ```
 
-### Cancelling a Pending Frame
+### Cancelling a pending frame
 
 Call `.cancel()` to abort a scheduled animation frame or `.isPending()` to check whether a frame is currently queued.
 

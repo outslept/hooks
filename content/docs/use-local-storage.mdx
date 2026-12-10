@@ -23,7 +23,7 @@ const [theme, setTheme, removeTheme] = useLocalStorage("theme", "light");
 
 ## Examples
 
-### Persisting Complex Objects
+### Persisting complex objects
 
 Objects and arrays are serialized with `JSON.stringify` and parsed with `JSON.parse` by default, and the setter supports functional updates just like `useState`.
 
@@ -55,7 +55,7 @@ return (
 );
 ```
 
-### Custom Serializer and Error Handling
+### Custom serializer and error handling
 
 Provide custom `serializer`, `deserializer`, and `onError` callbacks when storing non-JSON types such as `Date` or `Set`.
 

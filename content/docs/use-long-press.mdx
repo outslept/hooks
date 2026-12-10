@@ -28,9 +28,9 @@ const longPressProps = useLongPress(
 
 ## Examples
 
-### Long Press vs. Normal Click
+### Long press vs. normal click
 
-Spread the returned handlers onto a button that also has a normal `onClick`—if a long press completes, the click event is suppressed automatically.
+Spread the returned handlers onto a button that also has a normal `onClick`. If a long press completes, the click event is suppressed automatically.
 
 ```tsx
 const longPressProps = useLongPress(
@@ -47,7 +47,7 @@ return (
 );
 ```
 
-### Lifecycle Callbacks (`onStart`, `onFinish`, `onCancel`)
+### Lifecycle callbacks (`onStart`, `onFinish`, `onCancel`)
 
 Track press progress and distinguish completed long presses from cancelled ones using `onStart`, `onFinish`, and `onCancel`.
 

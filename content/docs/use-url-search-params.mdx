@@ -24,7 +24,7 @@ const query = searchParams.get("q") ?? "";
 
 ## Examples
 
-### Updating Query Parameters with an Object or Functional Updater
+### Updating query parameters with an object or functional updater
 
 Pass a plain object (where `null` or `undefined` removes a parameter) or an updater function that mutates a cloned `URLSearchParams` instance.
 
@@ -50,7 +50,7 @@ return (
 );
 ```
 
-### Pushing vs. Replacing History Entries
+### Pushing vs. replacing history entries
 
 By default, updates use `replaceState` so rapid filter changes do not clutter browser history; pass `{ history: "push" }` when you want the Back button to undo the change.
 

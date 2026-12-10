@@ -23,7 +23,7 @@ const [draft, setDraft, clearDraft] = useSessionStorage("form-draft", "");
 
 ## Examples
 
-### Persisting Multi-Step Wizard State Across Reloads
+### Persisting multi-step wizard state across reloads
 
 Store wizard form data in `sessionStorage` so page refreshes preserve progress without leaking state to other browser tabs.
 
@@ -44,7 +44,7 @@ return (
 );
 ```
 
-### Custom Serialization Options
+### Custom serialization options
 
 Pass `serializer` and `deserializer` functions when storing custom data structures in `sessionStorage`.
 

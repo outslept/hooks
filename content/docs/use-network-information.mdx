@@ -23,7 +23,7 @@ const { isOnline, effectiveType, saveData } = useNetworkInformation();
 
 ## Examples
 
-### Adaptive Media Quality (`saveData` and `effectiveType`)
+### Adaptive media quality (`saveData` and `effectiveType`)
 
 Serve lower-resolution images or disable autoplay video when the user is on a slow connection (`2g` / `slow-2g`) or has Data Saver enabled.
 
@@ -38,7 +38,7 @@ if (!isOnline) {
 return <img src={isLowBandwidth ? "/hero-low.jpg" : "/hero-hd.jpg"} alt="Hero banner" />;
 ```
 
-### Displaying Connection Diagnostics
+### Displaying connection diagnostics
 
 Read `downlink` (Mbps) and `rtt` (round-trip time in ms) when `isSupported` is `true`.
 

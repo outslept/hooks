@@ -23,7 +23,7 @@ const latestCallbackRef = useLatest(onEvent);
 
 ## Examples
 
-### Reading Fresh State Inside a Long-Lived Timer
+### Reading fresh state inside a long-lived timer
 
 Read `countRef.current` inside an interval or timeout so you do not need to recreate the timer every time `count` changes.
 
@@ -41,7 +41,7 @@ useEffect(() => {
 return <button onClick={() => setCount((c) => c + 1)}>Increment ({count})</button>;
 ```
 
-### Wrapping Event Handlers for External Subscriptions
+### Wrapping event handlers for external subscriptions
 
 Store a prop callback in `useLatest` so an external library or WebSocket listener only subscribes once.
 

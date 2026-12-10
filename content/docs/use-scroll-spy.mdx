@@ -5,7 +5,7 @@ description: Observes a list of page sections and returns the id of the currentl
 
 <HookPreview name="useScrollSpy" />
 
-The `useScrollSpy` hook observes a list of section selectors or refs using `IntersectionObserver` and returns the `id` of the topmost visible section in the viewport—ideal for highlighting active links in a table of contents or sticky navigation bar.
+The `useScrollSpy` hook observes a list of section selectors or refs using `IntersectionObserver` and returns the `id` of the topmost visible section in the viewport, so you can highlight active links in a table of contents or sticky navigation bar.
 
 ## Installation
 
@@ -23,7 +23,7 @@ const activeId = useScrollSpy(["#intro", "#features", "#pricing"]);
 
 ## Examples
 
-### Table of Contents Active Highlighting
+### Table of contents active highlighting
 
 Pass an array of section IDs or CSS selectors and compare `activeId` against each navigation link.
 
@@ -46,7 +46,7 @@ return (
 );
 ```
 
-### Custom Scroll Container and `rootMargin`
+### Custom scroll container and `rootMargin`
 
 Provide a `root` container ref and custom `rootMargin` when spying on sections inside a scrollable panel instead of the window.
 

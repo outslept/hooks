@@ -23,7 +23,7 @@ const showSpinner = useSpinDelay(isFetching, { delay: 400, minDuration: 200 });
 
 ## Examples
 
-### Preventing Spinner Flash on Fast Network Requests
+### Preventing spinner flash on fast network requests
 
 Wrap your `isLoading` boolean with `useSpinDelay` before rendering a skeleton or spinner.
 
@@ -42,7 +42,7 @@ return (
 );
 ```
 
-### Customizing Thresholds for Instant Feedback vs. Background Sync
+### Customizing thresholds for instant feedback vs. background sync
 
 Use a shorter `delay` and longer `minDuration` for primary page transitions so the loading skeleton feels intentional once triggered.
 

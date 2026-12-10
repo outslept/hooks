@@ -25,7 +25,7 @@ useUpdateEffect(() => {
 
 ## Examples
 
-### Auto-Saving Only After User Edits
+### Auto-saving only after user edits
 
 Skip the initial render so loading pre-populated data does not immediately trigger a network save request.
 
@@ -39,7 +39,7 @@ useUpdateEffect(() => {
 return <input value={title} onChange={(e) => setTitle(e.target.value)} />;
 ```
 
-### Resetting Pagination When Filters Change
+### Resetting pagination when filters change
 
 Reset the page number back to `1` whenever `category` changes, without resetting an initial page param on mount.
 

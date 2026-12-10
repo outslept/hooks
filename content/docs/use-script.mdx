@@ -23,7 +23,7 @@ const status = useScript("https://js.stripe.com/v3/");
 
 ## Examples
 
-### Rendering a Widget Once the Script is `'ready'`
+### Rendering a widget once the script is `'ready'`
 
 Check `status === "ready"` before initializing or rendering components that depend on the global script.
 
@@ -36,7 +36,7 @@ if (status === "error") return <p role="alert">Failed to load payment SDK.</p>;
 return <button disabled={status !== "ready"}>Pay now</button>;
 ```
 
-### Conditional Loading and Cleanup on Unmount
+### Conditional loading and cleanup on unmount
 
 Pass `null` (or `shouldPreventLoad: true`) to defer loading until needed, and `removeOnUnmount: true` to remove the `<script>` tag when the last consumer unmounts.
 

@@ -5,7 +5,7 @@ description: Tracks the user's current text selection, bounding rectangle, and r
 
 <HookPreview name="useTextSelection" />
 
-The `useTextSelection` hook listens to `selectionchange`, `mouseup`, `keyup`, `scroll`, and `resize` events to return the currently selected text string, `Range` objects, and bounding `DOMRect`—optionally scoped to a specific container element.
+The `useTextSelection` hook listens to `selectionchange`, `mouseup`, `keyup`, `scroll`, and `resize` events to return the currently selected text string, `Range` objects, and bounding `DOMRect`, optionally scoped to a specific container element.
 
 ## Installation
 
@@ -23,7 +23,7 @@ const { text, rect } = useTextSelection();
 
 ## Examples
 
-### Floating Popover Toolbar Over Selected Text
+### Floating popover toolbar over selected text
 
 Scope selection tracking to an article container and position a floating action bar using `rect`.
 
@@ -51,7 +51,7 @@ return (
 );
 ```
 
-### Inspecting Selection Ranges
+### Inspecting selection ranges
 
 Access `ranges` and `selection` when you need to inspect or manipulate the underlying DOM `Range` objects.
 

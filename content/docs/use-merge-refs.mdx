@@ -23,7 +23,7 @@ const mergedRef = useMergeRefs(localRef, forwardedRef);
 
 ## Examples
 
-### Combining a Local Ref with a Forwarded Prop Ref
+### Combining a local ref with a forwarded prop ref
 
 Merge an internal `useRef` with a consumer-supplied `ref` prop so both references point to the same underlying DOM node.
 
@@ -44,7 +44,7 @@ export function CustomButton({ ref, children, ...props }: ButtonProps) {
 }
 ```
 
-### Combining Multiple Hook Refs
+### Combining multiple hook refs
 
 Attach multiple ref-based hooks (such as `useMeasure` and `useFocus`) to the same element.
 

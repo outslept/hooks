@@ -23,7 +23,7 @@ const { isLocked, isSupported } = useWakeLock(isPlayingVideo);
 
 ## Examples
 
-### Declarative Wake Lock Tied to Playback State
+### Declarative wake lock tied to playback state
 
 Pass a boolean as the first argument to automatically acquire the wake lock when `isPlaying` is `true` and release it when `false`.
 
@@ -41,7 +41,7 @@ return (
 );
 ```
 
-### Imperative `request` and `release` Controls
+### Imperative `request` and `release` controls
 
 Omit the boolean argument and use `request()` and `release()` directly with error and release callbacks.
 

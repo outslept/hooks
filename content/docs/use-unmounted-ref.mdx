@@ -23,7 +23,7 @@ const unmountedRef = useUnmountedRef();
 
 ## Examples
 
-### Guarding Async Callbacks After Unmount
+### Guarding async callbacks after unmount
 
 Check `unmountedRef.current` after an `await` boundary before calling state setters or side effects.
 
@@ -41,7 +41,7 @@ const handleUpload = async () => {
 return <button onClick={handleUpload}>Status: {status}</button>;
 ```
 
-### Stopping Polling Loops When Unmounted
+### Stopping polling loops when unmounted
 
 Break out of a recursive polling loop as soon as `unmountedRef.current` becomes `true`.
 
