@@ -181,4 +181,21 @@ describe("usePointerDrag", () => {
 
     await unmount();
   });
+
+  it("resets drag state when the effect is torn down mid-gesture", async () => {
+    const box = document.createElement("div");
+    document.body.append(box);
+    const { result, rerender, act } = await renderHook(
+      (props?: UsePointerDragOptions) => usePointerDrag(box, { threshold: 0, ...props }),
+      { initialProps: { enabled: true } },
+    );
+    await act(async () => {
+      box.dispatchEvent(
+        new PointerEvent("pointerdown", { pointerId: 1, button: 0, clientX: 0, clientY: 0 }),
+      );
+    });
+    expect(result.current.isDragging).toBe(true);
+    await rerender({ enabled: false });
+    expect(result.current.isDragging).toBe(false);
+  });
 });
