@@ -14,8 +14,6 @@ export interface UseScrollSpyOptions {
   rootMargin?: string;
   /** `IntersectionObserver` visibility threshold(s) (default: `0`). */
   threshold?: number | Array<number>;
-  /** Top pixel offset subtracted when ranking visible sections (default: `0`). */
-  offset?: number;
 }
 
 function resolveSectionElement(target: ScrollSpyTarget): HTMLElement | null {
@@ -38,7 +36,7 @@ function resolveSectionElement(target: ScrollSpyTarget): HTMLElement | null {
  *
  * @category DOM
  * @param targets - Array of section IDs, selectors, refs, or elements to observe
- * @param options - Intersection root, margin, threshold, and top offset options
+ * @param options - Intersection root, margin, and threshold options
  * @returns The `id` of the active section, or `null` if none is active
  *
  * @example
@@ -50,7 +48,7 @@ export function useScrollSpy(
   targets: ReadonlyArray<ScrollSpyTarget>,
   options: UseScrollSpyOptions = {},
 ): string | null {
-  const { root, rootMargin = "0px 0px -80% 0px", threshold = 0, offset = 0 } = options;
+  const { root, rootMargin = "0px 0px -80% 0px", threshold = 0 } = options;
 
   const [activeId, setActiveId] = useState<string | null>(null);
   const targetsRef = useLatest(targets);
@@ -114,7 +112,7 @@ export function useScrollSpy(
           if (!intersectingIds.has(el.id)) {
             continue;
           }
-          const relativeTop = el.getBoundingClientRect().top - rootTop - offset;
+          const relativeTop = el.getBoundingClientRect().top - rootTop;
           if (relativeTop < bestTop) {
             bestTop = relativeTop;
             bestId = el.id;
@@ -139,7 +137,7 @@ export function useScrollSpy(
     return () => {
       observer.disconnect();
     };
-  }, [targetsKey, targetsRef, root, rootMargin, thresholdKey, thresholdRef, offset]);
+  }, [targetsKey, targetsRef, root, rootMargin, thresholdKey, thresholdRef]);
 
   return activeId;
 }
