@@ -1,20 +1,15 @@
 import { RootProvider } from "fumadocs-ui/provider/next";
 import "./global.css";
-import { Geist, Geist_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import type { Metadata } from "next";
 import { SizeProvider } from "@/context/size-context";
 import { appDescription, appName, appUrl } from "@/lib/shared";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// No explicit weight: next/font serves the variable font, so every weight comes from one file.
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
   title: {
@@ -40,11 +35,7 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={jetbrainsMono.variable} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen font-sans antialiased">
         <RootProvider>
           <SizeProvider defaultSize="default">{children}</SizeProvider>

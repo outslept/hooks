@@ -8,8 +8,9 @@
 @custom-variant pointer-hover (@media (hover: hover) and (pointer: fine));
 
 @theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans:
+    var(--font-jetbrains-mono), ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --font-mono: var(--font-sans);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
@@ -57,97 +58,91 @@
 }
 
 :root {
-  --surface-subtle: oklch(0.955 0.003 264);
-  --surface-background: oklch(0.985 0.0015 264);
-  --surface-foreground: oklch(0.145 0.007 264);
-  --surface-card: oklch(1 0 0);
-  --surface-card-foreground: oklch(0.145 0.007 264);
-  --surface-popover: oklch(1 0 0);
-  --surface-popover-foreground: oklch(0.145 0.007 264);
-  --surface-muted: oklch(0.955 0.003 264);
-  --surface-muted-foreground: oklch(0.49 0.012 264);
-  --surface-control: oklch(1 0 0);
-  --surface-code: oklch(0.975 0.002 264);
-  --surface-code-header: oklch(0.955 0.003 264 / 0.85);
-  --surface-fluid-hover: oklch(0.15 0.01 264 / 0.045);
-  --surface-fluid-selected: oklch(0.15 0.01 264 / 0.065);
-  --surface-primary: oklch(0.165 0.008 264);
-  --surface-primary-foreground: oklch(0.99 0 0);
-  --surface-secondary: oklch(0.955 0.003 264);
-  --surface-secondary-foreground: oklch(0.18 0.008 264);
-  --surface-accent: oklch(0.942 0.006 264);
-  --surface-accent-foreground: oklch(0.165 0.008 264);
+  --surface-subtle: #f6f7f9;
+  --surface-background: #ffffff;
+  --surface-foreground: #23272f;
+  --surface-card: #ffffff;
+  --surface-card-foreground: #23272f;
+  --surface-popover: #ffffff;
+  --surface-popover-foreground: #23272f;
+  --surface-muted: #f6f7f9;
+  --surface-muted-foreground: #5e687e;
+  --surface-control: #ffffff;
+  --surface-code: #f6f7f9;
+  --surface-code-header: rgb(238 240 243 / 0.85);
+  --surface-fluid-hover: rgb(10 115 150 / 0.07);
+  --surface-fluid-selected: rgb(10 115 150 / 0.12);
+  --surface-primary: #23272f;
+  --surface-primary-foreground: #f6f7f9;
+  --surface-secondary: #f6f7f9;
+  --surface-secondary-foreground: #23272f;
+  --surface-accent: #e6f6fb;
+  --surface-accent-foreground: #23272f;
+  --surface-mark: #58c4dc;
+  --surface-mark-foreground: #16181d;
+  --surface-link: #0a7396;
+  --surface-link-foreground: #ffffff;
   --surface-destructive: oklch(0.56 0.21 27);
   --surface-destructive-foreground: oklch(0.99 0 0);
   --surface-warning: oklch(0.66 0.16 68);
   --surface-warning-foreground: oklch(0.22 0.05 68);
   --surface-success: oklch(0.58 0.16 152);
-
-  --border-subtle: oklch(0.15 0.01 264 / 0.075);
-  --border-default: oklch(0.15 0.01 264 / 0.125);
-  --border-hover: oklch(0.15 0.01 264 / 0.24);
-  --border-focus: oklch(0.165 0.008 264);
-  --ring-focus: oklch(0.165 0.008 264 / 0.16);
-  --outline-inset: oklch(0.15 0.01 264 / 0.075);
-
-  --shadow-2xs: 0 1px 1px 0 oklch(0.15 0.01 264 / 0.03);
-  --shadow-xs:
-    0 1px 2px 0 oklch(0.15 0.01 264 / 0.04), 0 1px 1px -0.5px oklch(0.15 0.01 264 / 0.03);
-  --shadow-control:
-    0 1px 2px 0 oklch(0.15 0.01 264 / 0.045), 0 0 0 0.5px oklch(0.15 0.01 264 / 0.02);
-  --shadow-pill-active:
-    0 1px 2px 0 oklch(0.15 0.01 264 / 0.06), 0 0 0 1px oklch(0.15 0.01 264 / 0.04);
-  --shadow-floating:
-    0 12px 32px -4px oklch(0.15 0.01 264 / 0.08), 0 4px 12px -2px oklch(0.15 0.01 264 / 0.05);
-
-  --code-line-number: oklch(0.55 0.01 264 / 0.55);
+  --border-subtle: #eaecf0;
+  --border-default: #dfe2e8;
+  --border-hover: #c4cad5;
+  --border-focus: #0a7396;
+  --ring-focus: rgb(10 115 150 / 0.35);
+  --outline-inset: rgb(35 39 47 / 0.08);
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-control: 0 0 #0000;
+  --shadow-pill-active: 0 0 #0000;
+  --shadow-floating: 0 0 #0000;
+  --code-line-number: #8a93a6;
 }
-
 .dark {
-  --surface-subtle: oklch(0.112 0.004 264);
-  --surface-background: oklch(0.138 0.005 264);
-  --surface-foreground: oklch(0.955 0.003 264);
-  --surface-card: oklch(0.164 0.005 264);
-  --surface-card-foreground: oklch(0.955 0.003 264);
-  --surface-popover: oklch(0.19 0.006 264);
-  --surface-popover-foreground: oklch(0.955 0.003 264);
-  --surface-muted: oklch(0.185 0.005 264);
-  --surface-muted-foreground: oklch(0.63 0.01 264);
-  --surface-control: oklch(0.208 0.006 264);
-  --surface-code: oklch(0.12 0.004 264);
-  --surface-code-header: oklch(0.15 0.005 264 / 0.75);
-  --surface-fluid-hover: oklch(0.98 0.004 264 / 0.055);
-  --surface-fluid-selected: oklch(0.98 0.004 264 / 0.08);
-  --surface-primary: oklch(0.955 0.003 264);
-  --surface-primary-foreground: oklch(0.138 0.005 264);
-  --surface-secondary: oklch(0.208 0.006 264);
-  --surface-secondary-foreground: oklch(0.955 0.003 264);
-  --surface-accent: oklch(0.235 0.008 264);
-  --surface-accent-foreground: oklch(0.965 0.003 264);
+  --surface-subtle: #1c1f26;
+  --surface-background: #23272f;
+  --surface-foreground: #f6f7f9;
+  --surface-card: #23272f;
+  --surface-card-foreground: #f6f7f9;
+  --surface-popover: #2b303a;
+  --surface-popover-foreground: #f6f7f9;
+  --surface-muted: #2b303a;
+  --surface-muted-foreground: #a3acbf;
+  --surface-control: #2b303a;
+  --surface-code: #1c1f26;
+  --surface-code-header: rgb(43 48 58 / 0.75);
+  --surface-fluid-hover: rgb(88 196 220 / 0.1);
+  --surface-fluid-selected: rgb(88 196 220 / 0.18);
+  --surface-primary: #f6f7f9;
+  --surface-primary-foreground: #23272f;
+  --surface-secondary: #2b303a;
+  --surface-secondary-foreground: #f6f7f9;
+  --surface-accent: #1f3a44;
+  --surface-accent-foreground: #f6f7f9;
+  --surface-mark: #58c4dc;
+  --surface-mark-foreground: #16181d;
+  --surface-link: #58c4dc;
+  --surface-link-foreground: #16181d;
   --surface-destructive: oklch(0.64 0.21 25);
   --surface-destructive-foreground: oklch(0.98 0 0);
   --surface-warning: oklch(0.76 0.15 72);
   --surface-warning-foreground: oklch(0.16 0.03 72);
   --surface-success: oklch(0.72 0.17 152);
-
-  --border-subtle: oklch(0.98 0.004 264 / 0.07);
-  --border-default: oklch(0.98 0.004 264 / 0.12);
-  --border-hover: oklch(0.98 0.004 264 / 0.23);
-  --border-focus: oklch(0.955 0.003 264);
-  --ring-focus: oklch(0.955 0.003 264 / 0.18);
-  --outline-inset: oklch(0.98 0.004 264 / 0.08);
-
-  --shadow-2xs: 0 1px 1px 0 oklch(0 0 0 / 0.35);
-  --shadow-xs: 0 1px 3px 0 oklch(0 0 0 / 0.45), 0 1px 2px -1px oklch(0 0 0 / 0.35);
-  --shadow-control: inset 0 1px 0 0 oklch(1 0 0 / 0.04), 0 1px 2px 0 oklch(0 0 0 / 0.4);
-  --shadow-pill-active: inset 0 1px 0 0 oklch(1 0 0 / 0.07), 0 1px 2px 0 oklch(0 0 0 / 0.35);
-  --shadow-floating:
-    inset 0 1px 0 0 oklch(1 0 0 / 0.05), 0 16px 40px -6px oklch(0 0 0 / 0.65),
-    0 6px 16px -4px oklch(0 0 0 / 0.45);
-
-  --code-line-number: oklch(0.58 0.01 264 / 0.45);
+  --border-subtle: #323843;
+  --border-default: #3a4150;
+  --border-hover: #4d566a;
+  --border-focus: #58c4dc;
+  --ring-focus: rgb(88 196 220 / 0.45);
+  --outline-inset: rgb(246 247 249 / 0.08);
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-control: 0 0 #0000;
+  --shadow-pill-active: 0 0 #0000;
+  --shadow-floating: 0 0 #0000;
+  --code-line-number: #6b7488;
 }
-
 @theme inline {
   --color-background: var(--surface-background);
   --color-foreground: var(--surface-foreground);
@@ -174,6 +169,10 @@
   --color-fluid-hover: var(--surface-fluid-hover);
   --color-fluid-selected: var(--surface-fluid-selected);
   --color-subtle: var(--surface-subtle);
+  --color-mark: var(--surface-mark);
+  --color-mark-foreground: var(--surface-mark-foreground);
+  --color-link: var(--surface-link);
+  --color-link-foreground: var(--surface-link-foreground);
   --color-border: var(--border-default);
   --color-border-subtle: var(--border-subtle);
   --color-border-hover: var(--border-hover);
@@ -197,8 +196,8 @@
   --color-fd-card: var(--surface-card);
   --color-fd-card-foreground: var(--surface-card-foreground);
   --color-fd-border: var(--border-subtle);
-  --color-fd-primary: var(--surface-primary);
-  --color-fd-primary-foreground: var(--surface-primary-foreground);
+  --color-fd-primary: var(--surface-link);
+  --color-fd-primary-foreground: var(--surface-link-foreground);
   --color-fd-secondary: var(--surface-secondary);
   --color-fd-secondary-foreground: var(--surface-secondary-foreground);
   --color-fd-accent: var(--surface-accent);
@@ -212,7 +211,13 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased selection:bg-foreground selection:text-background;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-mark selection:text-mark-foreground;
+    /* Prose stays literal; ligatures are a code-only feature. */
+    font-variant-ligatures: none;
+  }
+  pre,
+  [data-slot="code-block"] {
+    font-variant-ligatures: normal;
   }
 }
 
