@@ -28,13 +28,13 @@ export interface RegistryItem {
 }
 
 function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return value.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 }
 
 export function toKebabCase(str: string): string {
   return str
-    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
-    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1-$2")
+    .replaceAll(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .replaceAll(/([A-Z]+)([A-Z][a-z])/g, "$1-$2")
     .toLowerCase();
 }
 
@@ -112,7 +112,7 @@ function buildRegistryItems(): Array<RegistryItem> {
   const hookItems: Array<RegistryItem> = files.map((file) => {
     const hookName = path.basename(file, ".ts");
     const fullPath = path.join(HOOKS_DIR, file);
-    const content = fs.readFileSync(fullPath, "utf-8");
+    const content = fs.readFileSync(fullPath, "utf8");
     const { description, categories } = extractHookMetadata(content, hookName);
     const registryDependencies = extractDependencies(content, hookName);
 
@@ -137,7 +137,7 @@ function buildRegistryItems(): Array<RegistryItem> {
   let eventTargetItem: RegistryItem | null = null;
 
   if (fs.existsSync(EVENT_TARGET_FILE)) {
-    const content = fs.readFileSync(EVENT_TARGET_FILE, "utf-8");
+    const content = fs.readFileSync(EVENT_TARGET_FILE, "utf8");
     const registryDependencies = extractDependencies(content, EVENT_TARGET_ITEM);
 
     eventTargetItem = {

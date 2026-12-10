@@ -14,8 +14,8 @@ export function DocFrame({ className, children, ...props }: React.ComponentProps
 function slugify(value: string) {
   return value
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+    .replaceAll(/[^a-z0-9]+/g, "-")
+    .replaceAll(/^-+|-+$/g, "");
 }
 
 interface DocSectionProps extends React.ComponentProps<"section"> {

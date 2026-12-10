@@ -129,20 +129,20 @@ export function useAsyncTask<TArgs extends Array<unknown>, TResult>(
       setStatus("success");
       onSuccessRef.current?.(result);
       return result;
-    } catch (err) {
+    } catch (error_) {
       if (callId !== callIdRef.current || unmountedRef.current) {
         return undefined;
       }
 
       controllerRef.current = null;
 
-      if (controller.signal.aborted || isAbortException(err)) {
+      if (controller.signal.aborted || isAbortException(error_)) {
         setStatus("aborted");
         onAbortRef.current?.();
         return undefined;
       }
 
-      const normalizedError = err instanceof Error ? err : new Error(String(err));
+      const normalizedError = error_ instanceof Error ? error_ : new Error(String(error_));
       setError(normalizedError);
       setStatus("error");
       onErrorRef.current?.(normalizedError);

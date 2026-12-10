@@ -70,7 +70,7 @@ describe("useGeolocation", () => {
           speed: 2,
           toJSON: () => ({}),
         },
-        timestamp: 123456,
+        timestamp: 123_456,
         toJSON: () => ({}),
       });
     });

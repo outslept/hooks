@@ -37,7 +37,7 @@ describe("useLockBodyScroll", () => {
     container.style.borderRight = "10px solid black";
     container.style.paddingRight = "5px";
     container.style.overflow = "scroll";
-    document.body.appendChild(container);
+    document.body.append(container);
 
     const { rerender, unmount } = await renderHook(
       (props?: UseLockBodyScrollOptions) =>

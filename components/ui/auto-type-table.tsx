@@ -30,7 +30,7 @@ export interface AutoTypeTableProps {
 }
 
 function toCamelCase(str: string): string {
-  return str.replace(/-([a-z0-9])/g, (_, char: string) => char.toUpperCase());
+  return str.replaceAll(/-([a-z0-9])/g, (_, char: string) => char.toUpperCase());
 }
 
 function resolveSourcePath(inputPath?: string): string {
@@ -98,7 +98,7 @@ function parseTags(tags?: Array<RawTag> | Record<string, string>): ParsedTags {
         if (paramMatch) {
           const [, rawType, rawName, rawDesc] = paramMatch;
           params.push({
-            name: rawName.replace(/^\[|\]$/g, ""),
+            name: rawName.replaceAll(/^\[|\]$/g, ""),
             type: rawType?.trim(),
             description: cleanLeadingDash(rawDesc),
           });
@@ -172,7 +172,7 @@ function extractFunctionParameters(
 
     const rawName = part.slice(0, colonIdx).trim();
     const rawType = part.slice(colonIdx + 1).trim();
-    const lookupName = rawName.replace(/^\.\.\.|\?$/g, "");
+    const lookupName = rawName.replaceAll(/^\.\.\.|\?$/g, "");
     const existing = jsdocMap.get(lookupName);
 
     return {
@@ -187,7 +187,7 @@ function summarizeType(rawType: string): {
   displayType: string;
   fullType?: string;
 } {
-  const normalized = rawType.replace(/\s+/g, " ").trim();
+  const normalized = rawType.replaceAll(/\s+/g, " ").trim();
 
   const fnMatch = normalized.match(/^((?:<[^>]+>\s*)?)\((.*)\)\s*=>\s*(.+)$/);
   if (fnMatch && normalized.length > 56) {

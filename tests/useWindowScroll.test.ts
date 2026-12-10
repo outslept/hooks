@@ -11,7 +11,7 @@ describe("useWindowScroll", () => {
     spacer = document.createElement("div");
     spacer.style.height = "3000px";
     spacer.style.width = "3000px";
-    document.body.appendChild(spacer);
+    document.body.append(spacer);
     window.scrollTo(0, 0);
   });
 

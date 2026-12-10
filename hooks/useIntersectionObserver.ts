@@ -71,7 +71,7 @@ export function useIntersectionObserver(
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const latestEntry = entries[entries.length - 1];
+        const latestEntry = entries.at(-1);
         if (latestEntry) {
           setEntry(latestEntry);
           onChangeRef.current?.(latestEntry);

@@ -13,7 +13,7 @@ describe("useTextSelection", () => {
   it("tracks document text selection, deduplicates identical events, and resets when cleared", async () => {
     const p = document.createElement("p");
     p.textContent = "Hello selectable world";
-    document.body.appendChild(p);
+    document.body.append(p);
 
     const { result, unmount, act } = await renderHook(() => useTextSelection());
 

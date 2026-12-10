@@ -22,7 +22,7 @@ export default function UseSetDemo() {
 
   const items = Array.from(set);
   const nextToAdd = TOPICS.find((topic) => !has(topic));
-  const lastAdded = items[items.length - 1];
+  const lastAdded = items.at(-1);
 
   return (
     <Card className="w-full max-w-80">

@@ -20,7 +20,7 @@ describe("useDropZone", () => {
 
   it("handles nested dragenter/dragleave depth and drops valid files on target element", async () => {
     const dropArea = document.createElement("div");
-    document.body.appendChild(dropArea);
+    document.body.append(dropArea);
 
     const onDragEnter = vi.fn();
     const onDragOver = vi.fn();

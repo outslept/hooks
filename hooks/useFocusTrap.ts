@@ -125,7 +125,7 @@ export function useFocusTrap(
       }
 
       const firstElement = focusable[0] as HTMLElement;
-      const lastElement = focusable[focusable.length - 1] as HTMLElement;
+      const lastElement = focusable.at(-1) as HTMLElement;
       const activeElement = document.activeElement as HTMLElement | null;
 
       if (event.shiftKey) {

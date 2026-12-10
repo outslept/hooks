@@ -19,8 +19,8 @@ describe("useInfiniteScroll", () => {
     sentinel.style.width = "50px";
     sentinel.style.height = "50px";
 
-    rootEl.appendChild(sentinel);
-    document.body.appendChild(rootEl);
+    rootEl.append(sentinel);
+    document.body.append(rootEl);
   });
 
   afterEach(() => {

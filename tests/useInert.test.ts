@@ -13,7 +13,7 @@ describe("useInert", () => {
   beforeEach(() => {
     hostContainer = document.createElement("div");
     targetEl = document.createElement("div");
-    hostContainer.appendChild(targetEl);
+    hostContainer.append(targetEl);
     siblingEl = document.createElement("div");
     styleEl = document.createElement("style");
     document.body.append(hostContainer, siblingEl, styleEl);

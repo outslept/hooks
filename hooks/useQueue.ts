@@ -94,7 +94,7 @@ export function useQueue<T>(
     queue,
     size: queue.length,
     first: queue[0],
-    last: queue.length > 0 ? queue[queue.length - 1] : undefined,
+    last: queue.length > 0 ? queue.at(-1) : undefined,
     isEmpty: queue.length === 0,
     enqueue,
     dequeue,

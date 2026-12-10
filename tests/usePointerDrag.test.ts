@@ -13,7 +13,7 @@ describe("usePointerDrag", () => {
 
   it("tracks drag lifecycle with threshold, axis lock, userSelect restoration, and ignores secondary pointers or buttons", async () => {
     const box = document.createElement("div");
-    document.body.appendChild(box);
+    document.body.append(box);
     document.body.style.userSelect = "text";
 
     const onDragStart = vi.fn();
@@ -128,7 +128,7 @@ describe("usePointerDrag", () => {
 
   it("starts immediately when threshold is 0, supports axis: y, preventDefault, pointercancel, and enabled: false", async () => {
     const box = document.createElement("div");
-    document.body.appendChild(box);
+    document.body.append(box);
 
     const { result, rerender, act, unmount } = await renderHook(
       (props?: UsePointerDragOptions) =>

@@ -13,7 +13,7 @@ describe("useOnClickOutside", () => {
   it("triggers handler only when clicking outside all target elements and cleans up on unmount", async () => {
     const inside1 = document.createElement("div");
     const child1 = document.createElement("span");
-    inside1.appendChild(child1);
+    inside1.append(child1);
     const inside2 = document.createElement("div");
     const outside = document.createElement("button");
     document.body.append(inside1, inside2, outside);

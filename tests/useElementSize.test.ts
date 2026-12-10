@@ -15,7 +15,7 @@ describe("useElementSize", () => {
     boxEl.style.height = "50px";
     boxEl.style.padding = "5px";
     boxEl.style.border = "2px solid black";
-    document.body.appendChild(boxEl);
+    document.body.append(boxEl);
   });
 
   afterEach(() => {

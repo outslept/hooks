@@ -19,8 +19,8 @@ describe("useIntersectionObserver", () => {
     el.style.width = "50px";
     el.style.height = "50px";
 
-    rootEl.appendChild(el);
-    document.body.appendChild(rootEl);
+    rootEl.append(el);
+    document.body.append(rootEl);
   });
 
   afterEach(() => {

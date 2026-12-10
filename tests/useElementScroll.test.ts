@@ -15,8 +15,8 @@ describe("useElementScroll", () => {
     const content = document.createElement("div");
     content.style.width = "300px";
     content.style.height = "300px";
-    container.appendChild(content);
-    document.body.appendChild(container);
+    container.append(content);
+    document.body.append(container);
   });
 
   afterEach(() => {

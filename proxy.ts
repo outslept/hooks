@@ -40,7 +40,7 @@ export default function proxy(request: NextRequest) {
 
   if (isShadcnCliRequest(request)) {
     const segments = pathname.split("/").filter(Boolean);
-    const lastSegment = segments[segments.length - 1];
+    const lastSegment = segments.at(-1);
     const targetItem = lastSegment || "all";
     const destination = targetItem.endsWith(".json") ? `/r/${targetItem}` : `/r/${targetItem}.json`;
     return addVaryHeaders(NextResponse.rewrite(new URL(destination, request.nextUrl)));

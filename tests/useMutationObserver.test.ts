@@ -10,7 +10,7 @@ describe("useMutationObserver", () => {
 
   beforeEach(() => {
     el = document.createElement("div");
-    document.body.appendChild(el);
+    document.body.append(el);
   });
 
   afterEach(() => {

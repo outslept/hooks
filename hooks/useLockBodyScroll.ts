@@ -67,7 +67,7 @@ export function useLockBodyScroll(
 
         if (scrollBarWidth > 0) {
           const computedPaddingRight =
-            parseFloat(window.getComputedStyle(element).paddingRight) || 0;
+            Number.parseFloat(window.getComputedStyle(element).paddingRight) || 0;
           element.style.paddingRight = `${computedPaddingRight + scrollBarWidth}px`;
         }
       }

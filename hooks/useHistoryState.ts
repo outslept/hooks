@@ -88,7 +88,7 @@ export function useHistoryState<T>(
       if (curr.past.length === 0) {
         return curr;
       }
-      const previous = curr.past[curr.past.length - 1] as T;
+      const previous = curr.past.at(-1) as T;
       const newPast = curr.past.slice(0, curr.past.length - 1);
       return {
         past: newPast,

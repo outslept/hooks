@@ -12,7 +12,7 @@ describe("useSwipe", () => {
 
   it("detects all 4 directions, respects threshold, and invokes lifecycle callbacks", async () => {
     const area = document.createElement("div");
-    document.body.appendChild(area);
+    document.body.append(area);
 
     const onSwipeStart = vi.fn();
     const onSwipe = vi.fn();
@@ -134,7 +134,7 @@ describe("useSwipe", () => {
 
   it("does not attach listeners when enabled is false and cleans up on unmount", async () => {
     const area = document.createElement("div");
-    document.body.appendChild(area);
+    document.body.append(area);
     const onSwipeStart = vi.fn();
 
     const { rerender, unmount, act } = await renderHook(

@@ -56,8 +56,8 @@ describe("useHotkeys", () => {
     const parentListener = vi.fn();
     const container = document.createElement("div");
     const child = document.createElement("button");
-    container.appendChild(child);
-    document.body.appendChild(container);
+    container.append(child);
+    document.body.append(container);
     container.addEventListener("keydown", parentListener);
 
     const { rerender, unmount } = await renderHook(

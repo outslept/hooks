@@ -17,7 +17,7 @@ describe("useMeasure", () => {
     el.style.paddingRight = "20px";
     el.style.paddingTop = "5px";
     el.style.paddingBottom = "15px";
-    document.body.appendChild(el);
+    document.body.append(el);
   });
 
   afterEach(() => {

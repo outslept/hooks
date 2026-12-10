@@ -14,8 +14,8 @@ describe("useVirtualList", () => {
     container.style.overflow = "auto";
     const inner = document.createElement("div");
     inner.style.height = "2000px";
-    container.appendChild(inner);
-    document.body.appendChild(container);
+    container.append(inner);
+    document.body.append(container);
   });
 
   afterEach(() => {

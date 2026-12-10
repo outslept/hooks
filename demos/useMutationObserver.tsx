@@ -31,7 +31,7 @@ export default function UseMutationObserverDemo() {
   useMutationObserver(
     targetRef,
     (mutations) => {
-      const latest = mutations[mutations.length - 1];
+      const latest = mutations.at(-1);
       if (!latest) {
         return;
       }

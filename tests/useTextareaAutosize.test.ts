@@ -13,7 +13,7 @@ describe("useTextareaAutosize", () => {
     textarea.style.lineHeight = "20px";
     textarea.style.padding = "0px";
     textarea.style.border = "none";
-    document.body.appendChild(textarea);
+    document.body.append(textarea);
   });
 
   afterEach(() => {
@@ -30,7 +30,7 @@ describe("useTextareaAutosize", () => {
       }),
     );
 
-    expect(parseFloat(textarea.style.height)).toBeGreaterThanOrEqual(40);
+    expect(Number.parseFloat(textarea.style.height)).toBeGreaterThanOrEqual(40);
     expect(onResize).toHaveBeenCalled();
 
     const longText = Array.from({ length: 20 }, (_, i) => `Line ${i}`).join("\n");
@@ -45,7 +45,7 @@ describe("useTextareaAutosize", () => {
       textarea.dispatchEvent(new Event("input"));
     });
 
-    expect(parseFloat(textarea.style.height)).toBeLessThan(100);
+    expect(Number.parseFloat(textarea.style.height)).toBeLessThan(100);
     expect(textarea.style.overflowY).toBe("hidden");
 
     const callsBeforeUnmount = onResize.mock.calls.length;

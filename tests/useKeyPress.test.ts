@@ -59,7 +59,7 @@ describe("useKeyPress", () => {
 
   it("supports predicate filter and custom target element with default preventDefault: false", async () => {
     const input = document.createElement("input");
-    document.body.appendChild(input);
+    document.body.append(input);
 
     const { result, act } = await renderHook(() =>
       useKeyPress((e) => e.shiftKey && e.key === "Z", { target: input }),

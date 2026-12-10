@@ -85,10 +85,10 @@ function readInitialRect(element: Element, box: ResizeObserverBoxOptions): Measu
 
   if (typeof window !== "undefined" && element instanceof HTMLElement) {
     const style = window.getComputedStyle(element);
-    const paddingLeft = parseFloat(style.paddingLeft) || 0;
-    const paddingRight = parseFloat(style.paddingRight) || 0;
-    const paddingTop = parseFloat(style.paddingTop) || 0;
-    const paddingBottom = parseFloat(style.paddingBottom) || 0;
+    const paddingLeft = Number.parseFloat(style.paddingLeft) || 0;
+    const paddingRight = Number.parseFloat(style.paddingRight) || 0;
+    const paddingTop = Number.parseFloat(style.paddingTop) || 0;
+    const paddingBottom = Number.parseFloat(style.paddingBottom) || 0;
     const width = Math.max(0, element.clientWidth - paddingLeft - paddingRight);
     const height = Math.max(0, element.clientHeight - paddingTop - paddingBottom);
 

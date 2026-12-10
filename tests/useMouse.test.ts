@@ -21,7 +21,7 @@ describe("useMouse", () => {
       width: "200px",
       height: "120px",
     });
-    document.body.appendChild(box);
+    document.body.append(box);
 
     const { result, unmount, act } = await renderHook(() => useMouse(box));
 

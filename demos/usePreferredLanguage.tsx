@@ -73,7 +73,7 @@ export default function UsePreferredLanguageDemo() {
       }).format(REFERENCE_DATE);
       const number = new Intl.NumberFormat(language, {
         maximumFractionDigits: 2,
-      }).format(12840.5);
+      }).format(12_840.5);
       return {
         name: displayNames.of(language) ?? language,
         date,

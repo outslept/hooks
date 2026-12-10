@@ -24,7 +24,7 @@ describe("useScrollSpy", () => {
     s2.style.height = "60px";
 
     rootEl.append(s1, s2);
-    document.body.appendChild(rootEl);
+    document.body.append(rootEl);
   });
 
   afterEach(() => {

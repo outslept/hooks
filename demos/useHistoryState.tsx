@@ -29,7 +29,7 @@ export default function UseHistoryStateDemo() {
   };
 
   const hasHistory = canUndo || canRedo;
-  const lastPast = past.length > 0 ? past[past.length - 1] : null;
+  const lastPast = past.length > 0 ? past.at(-1) : null;
   const nextFuture = future.length > 0 ? future[0] : null;
 
   return (

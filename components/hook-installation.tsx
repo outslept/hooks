@@ -38,7 +38,7 @@ const INSTALLERS: ReadonlyArray<{
 ];
 
 function kebabToCamel(value: string): string {
-  return value.replace(/-([a-z0-9])/g, (_, char: string) => char.toUpperCase());
+  return value.replaceAll(/-([a-z0-9])/g, (_, char: string) => char.toUpperCase());
 }
 
 function dependencyName(url: string): string {

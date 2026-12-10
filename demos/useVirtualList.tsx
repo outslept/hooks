@@ -16,7 +16,7 @@ import { useVirtualList } from "@/hooks/useVirtualList";
 const OVERSCAN_OPTIONS = [0, 4, 10].map((count) => ({ label: String(count), value: count }));
 const JUMP_TARGETS = [0, 500, 5000, 9999] as const;
 const ROW_HEIGHT = 32;
-const ROW_COUNT = 10000;
+const ROW_COUNT = 10_000;
 
 export default function UseVirtualListDemo() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -39,7 +39,7 @@ export default function UseVirtualListDemo() {
   });
 
   const firstIdx = virtualItems[0]?.index ?? 0;
-  const lastIdx = virtualItems[virtualItems.length - 1]?.index ?? 0;
+  const lastIdx = virtualItems.at(-1)?.index ?? 0;
 
   return (
     <Card className="w-full max-w-80">

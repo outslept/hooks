@@ -12,7 +12,7 @@ describe("useResizeObserver", () => {
     el = document.createElement("div");
     el.style.width = "100px";
     el.style.height = "60px";
-    document.body.appendChild(el);
+    document.body.append(el);
   });
 
   afterEach(() => {

@@ -48,6 +48,7 @@ export default defineConfig({
       // These fail on the existing code. Re-enable one rule per commit and delete it from this list.
       files: ["**/*"],
       rules: {
+        "unicorn/consistent-function-scoping": "off",
         "@nkzw/no-instanceof": "off",
         "@nkzw/require-use-effect-arguments": "off",
         "import/no-namespace": "off",
@@ -74,15 +75,6 @@ export default defineConfig({
         "typescript/no-unsafe-return": "off",
         "typescript/no-unsafe-type-assertion": "off",
         "typescript/unbound-method": "off",
-        "unicorn/catch-error-name": "off",
-        "unicorn/consistent-function-scoping": "off",
-        "unicorn/numeric-separators-style": "off",
-        "unicorn/prefer-at": "off",
-        "unicorn/prefer-dom-node-append": "off",
-        "unicorn/prefer-number-properties": "off",
-        "unicorn/prefer-string-raw": "off",
-        "unicorn/prefer-string-replace-all": "off",
-        "unicorn/text-encoding-identifier-case": "off",
       },
     },
   ],

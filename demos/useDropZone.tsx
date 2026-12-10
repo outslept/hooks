@@ -54,7 +54,7 @@ export default function UseDropZoneDemo() {
     setRejectedName(null);
   };
 
-  const latestFile = files[files.length - 1];
+  const latestFile = files.at(-1);
   const hasDanger = isInvalid || rejectedName !== null;
 
   return (
@@ -128,7 +128,7 @@ export default function UseDropZoneDemo() {
           variant="primary"
           size="compact"
           leadingIcon={ImageIcon}
-          onClick={() => simulateDrop("frame.png", "image/png", 18432)}
+          onClick={() => simulateDrop("frame.png", "image/png", 18_432)}
           className="flex-1 font-mono"
         >
           .png

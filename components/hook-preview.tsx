@@ -13,7 +13,7 @@ export async function HookPreview({ name }: HookPreviewProps) {
     throw new Error(`HookPreview: no demo registered for "${name}" in demos/index.ts`);
   }
   const Demo = demos[name];
-  const code = await fs.readFile(path.join(process.cwd(), "demos", `${name}.tsx`), "utf-8");
+  const code = await fs.readFile(path.join(process.cwd(), "demos", `${name}.tsx`), "utf8");
   return (
     <Tabs defaultValue="Preview" className="my-6">
       <TabsList>

@@ -138,7 +138,7 @@ export function useScript(src: string | null, options: UseScriptOptions = {}): S
 
       script.setAttribute("data-status", "loading");
       scriptStatusCache.set(src, "loading");
-      document.body.appendChild(script);
+      document.body.append(script);
     } else {
       const existingAttrStatus = script.getAttribute("data-status") as ScriptStatus | null;
       const resolvedStatus = existingAttrStatus ?? scriptStatusCache.get(src) ?? "ready";

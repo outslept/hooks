@@ -25,9 +25,9 @@ export default function UseScreenOrientationDemo() {
       await lock(target);
       setIsLocked(true);
       setStatusNote(`locked → ${target}`);
-    } catch (err) {
+    } catch (error) {
       setIsLocked(false);
-      const raw = err instanceof Error ? err.message : "requires mobile fullscreen";
+      const raw = error instanceof Error ? error.message : "requires mobile fullscreen";
       setStatusNote(raw.replace(/^.*:\s*/, "").toLowerCase());
     }
   };
@@ -37,8 +37,8 @@ export default function UseScreenOrientationDemo() {
       unlock();
       setIsLocked(false);
       setStatusNote("orientation unlocked");
-    } catch (err) {
-      setStatusNote(err instanceof Error ? err.message : "unlock failed");
+    } catch (error) {
+      setStatusNote(error instanceof Error ? error.message : "unlock failed");
     }
   };
 

@@ -104,9 +104,9 @@ export function useWakeLock(enabled = true, options: UseWakeLockOptions = {}): U
         sentinel.addEventListener("release", handleRelease);
         setError(null);
         setIsLocked(!acquired.released);
-      } catch (err) {
+      } catch (error_) {
         if (!isCancelled) {
-          const normalized = err instanceof Error ? err : new Error(String(err));
+          const normalized = error_ instanceof Error ? error_ : new Error(String(error_));
           setError(normalized);
           setIsLocked(false);
           onErrorRef.current?.(normalized);
