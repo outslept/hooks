@@ -38,22 +38,20 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
           "group inline-flex items-center justify-between gap-2 font-sans font-normal text-foreground outline-none select-none",
           "transition-[border-color,box-shadow,color,transform] duration-150 ease-out-cubic",
           "disabled:pointer-events-none disabled:opacity-40",
-          isCompact
-            ? "h-7 rounded-md text-xs [&_svg]:size-3.5"
-            : "h-9 rounded-lg text-compact [&_svg]:size-4",
+          isCompact ? "h-7 text-xs [&_svg]:size-3.5" : "h-9 text-compact [&_svg]:size-4",
           variant === "bordered" && [
-            "w-full border border-border bg-control shadow-control",
+            "w-full border border-border bg-control",
             isCompact ? "px-2.5" : "px-3",
-            "pointer-hover:hover:border-border-hover",
-            "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20",
-            "data-popup-open:border-border-hover",
+            "pointer-hover:hover:border-border-hover pointer-hover:hover:bg-accent",
+            "focus-visible:border-border-focus focus-visible:ring-2 focus-visible:ring-ring",
+            "data-popup-open:border-border-hover data-popup-open:bg-accent",
           ],
           variant === "borderless" && [
             "w-auto bg-transparent text-muted-foreground",
             isCompact ? "px-1.5" : "px-2",
-            "pointer-hover:hover:text-foreground",
-            "focus-visible:ring-2 focus-visible:ring-ring/20",
-            "data-popup-open:text-foreground",
+            "pointer-hover:hover:bg-accent pointer-hover:hover:text-foreground",
+            "focus-visible:ring-2 focus-visible:ring-ring",
+            "data-popup-open:bg-accent data-popup-open:text-foreground",
           ],
           className,
         )}
@@ -126,8 +124,8 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
             onMouseLeave={handleMouseLeave}
             className={cn(
               "relative z-50 min-w-[max(var(--anchor-width),180px)] max-h-(--available-height) overflow-y-auto overflow-x-hidden",
-              "rounded-xl bg-popover/95 backdrop-blur-popover p-1 text-popover-foreground",
-              "shadow-popover ring-1 ring-border-subtle outline-none",
+              "rounded-squircle border border-border bg-popover p-1 text-popover-foreground",
+              "outline-none",
               "origin-(--transform-origin) transition-[transform,opacity] duration-150 ease-out-cubic",
               "data-starting-style:scale-95 data-starting-style:opacity-0",
               "data-ending-style:scale-95 data-ending-style:opacity-0",
@@ -140,7 +138,7 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
                 {/* Lives in the list so it shares the items' offset parent (offsetTop is list-relative). */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 z-0 rounded-lg bg-accent transition-[transform,height,opacity] duration-150 ease-out-expo motion-reduce:transition-none"
+                  className="pointer-events-none absolute inset-x-0 top-0 z-0 bg-accent transition-[transform,height,opacity] duration-150 ease-out-expo motion-reduce:transition-none"
                   style={{
                     height: `${highlight.height}px`,
                     transform: `translateY(${highlight.top}px)`,
@@ -189,10 +187,10 @@ const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
         onMouseMove={handleMouseMove}
         onFocus={handleFocus}
         className={cn(
-          "relative flex w-full cursor-default items-center justify-between gap-4 rounded-lg font-sans outline-none select-none",
+          "relative flex w-full cursor-default items-center justify-between gap-4 font-sans outline-none select-none",
           "text-muted-foreground transition-colors duration-100",
-          "data-highlighted:text-accent-foreground",
-          "data-selected:font-medium data-selected:text-foreground",
+          "not-data-selected:data-highlighted:text-accent-foreground",
+          "data-selected:bg-mark data-selected:font-semibold data-selected:text-mark-foreground",
           "data-disabled:pointer-events-none data-disabled:opacity-40",
           isCompact ? "min-h-7 px-2 py-1 text-xs" : "min-h-8 px-2.5 py-1.5 text-compact",
           className,
@@ -202,7 +200,7 @@ const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
         <BaseSelect.ItemText className="truncate">{children}</BaseSelect.ItemText>
         <BaseSelect.ItemIndicator
           className={cn(
-            "flex shrink-0 items-center justify-center text-foreground",
+            "flex shrink-0 items-center justify-center text-mark-foreground",
             "transition-[transform,opacity] duration-150 ease-out-cubic",
             "[@starting-style]:scale-75 [@starting-style]:opacity-0",
             "motion-reduce:transition-none",
@@ -224,7 +222,7 @@ const SelectGroupLabel = React.forwardRef<
     ref={ref}
     data-slot="select-group-label"
     className={cn(
-      "px-2.5 pt-2 pb-1 text-[11px] font-medium tracking-wider text-muted-foreground/70 uppercase select-none",
+      "px-2.5 pt-2 pb-1 text-2xs font-bold text-muted-foreground lowercase select-none",
       className,
     )}
     {...props}
@@ -239,7 +237,7 @@ const SelectSeparator = React.forwardRef<
   <BaseSelect.Separator
     ref={ref}
     data-slot="select-separator"
-    className={cn("-mx-1 my-1 h-px bg-border-subtle", className)}
+    className={cn("-mx-1 my-1 h-px bg-border", className)}
     {...props}
   />
 ));

@@ -57,7 +57,7 @@ const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentProps>(
           ref={forwardedRef}
           data-slot="popover-content"
           className={cn(
-            "z-50 max-w-md rounded-xl border border-border bg-popover p-3 text-ui text-popover-foreground shadow-popover outline-none",
+            "z-50 max-w-md rounded-squircle border border-border bg-popover p-3 text-ui text-popover-foreground outline-none",
             "origin-(--transform-origin)",
             "transition-[transform,opacity,filter] duration-150 ease-out",
             "starting:scale-95 starting:opacity-0 starting:blur-xs",
@@ -82,7 +82,7 @@ const PopoverTitle = React.forwardRef<
   <BasePopover.Title
     ref={forwardedRef}
     data-slot="popover-title"
-    className={cn("font-medium text-foreground text-ui", className)}
+    className={cn("font-bold text-foreground text-ui lowercase", className)}
     {...props}
   />
 ));
