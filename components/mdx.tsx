@@ -3,6 +3,7 @@ import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
 import { AutoTypeTable, type AutoTypeTableProps } from "@/components/ui/auto-type-table";
 import { HookInstallation } from "@/components/hook-installation";
+import { DocFigure, DocFigureRow, DocFigureRows, DocSection } from "@/components/doc";
 import { HookPreview } from "@/components/hook-preview";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -31,6 +32,10 @@ export function getMDXComponents(components?: MDXComponents) {
     ...defaultMdxComponents,
     HookInstallation,
     HookPreview,
+    DocSection,
+    DocFigure,
+    DocFigureRows,
+    DocFigureRow,
     CodeBlock,
     AutoTypeTable: (props: AutoTypeTableProps) => <AutoTypeTable {...props} />,
     TypeTable,
