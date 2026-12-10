@@ -102,7 +102,9 @@ export function useThrottleCallback<T extends (...args: Array<never>) => unknown
     const throttledFn = (...args: Parameters<T>): ReturnType<T> | undefined => {
       const now = getNow();
 
-      if (lastInvokeTimeRef.current === 0 && !leading) {
+      // A call with no pending timer opens a new window. Checking only the very first call let
+      // a later call after a pause fire on the leading edge despite leading: false.
+      if (!leading && timerIdRef.current === null) {
         lastInvokeTimeRef.current = now;
       }
 
