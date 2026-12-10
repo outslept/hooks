@@ -141,6 +141,8 @@ export function useFileDialog(options: UseFileDialogOptions = {}): UseFileDialog
         input.removeAttribute("webkitdirectory");
       }
 
+      // Choosing the same file again does not change the value, so no change event would fire.
+      input.value = "";
       input.click();
     },
     [getOrCreateInput, optionsRef, reset],

@@ -78,4 +78,17 @@ describe("useFileDialog", () => {
     });
     expect(result.current.files).toBeNull();
   });
+
+  it("clears the input value before opening so choosing the same file fires change again", async () => {
+    const clickSpy = vi.spyOn(HTMLInputElement.prototype, "click");
+    const valueSetter = vi.spyOn(HTMLInputElement.prototype, "value", "set");
+    const { result, act } = await renderHook(() => useFileDialog());
+    await act(async () => {
+      result.current.open();
+    });
+    expect(valueSetter).toHaveBeenCalledWith("");
+    const valueOrder = valueSetter.mock.invocationCallOrder[0] ?? Number.POSITIVE_INFINITY;
+    const clickOrder = clickSpy.mock.invocationCallOrder[0] ?? Number.NEGATIVE_INFINITY;
+    expect(valueOrder).toBeLessThan(clickOrder);
+  });
 });
