@@ -101,4 +101,21 @@ describe("useSpinDelay", () => {
     });
     expect(result.current).toBe(false);
   });
+
+  it("measures minDuration from the moment the spinner appears, not from the end of loading", async () => {
+    const { result, rerender, act } = await renderHook((loading: boolean = false) =>
+      useSpinDelay(loading, { delay: 500, minDuration: 200, ssr: false }),
+    );
+    await rerender(true);
+    await act(async () => {
+      vi.advanceTimersByTime(500);
+    });
+    expect(result.current).toBe(true);
+    await act(async () => {
+      vi.advanceTimersByTime(500);
+    });
+    expect(result.current).toBe(true);
+    await rerender(false);
+    expect(result.current).toBe(false);
+  });
 });
