@@ -2,6 +2,7 @@ import { RootProvider } from "fumadocs-ui/provider/next";
 import "./global.css";
 import { JetBrains_Mono } from "next/font/google";
 import type { Metadata } from "next";
+import { DocSearchDialog } from "@/components/doc-search";
 import { SizeProvider } from "@/context/size-context";
 import { appDescription, appName, appUrl } from "@/lib/shared";
 
@@ -37,7 +38,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={jetbrainsMono.variable} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen font-sans antialiased">
-        <RootProvider>
+        <RootProvider search={{ SearchDialog: DocSearchDialog }}>
           <SizeProvider defaultSize="default">{children}</SizeProvider>
         </RootProvider>
       </body>

@@ -596,3 +596,26 @@ html {
     }
   }
 }
+
+/*
+ * Search dialog: the list markup comes from Fumadocs, so its rows are restyled here.
+ * The id selector outranks the utility classes Fumadocs puts on the same nodes.
+ * A match is a mark chip on idle rows; on the selected row the chip would vanish
+ * into the row's own mark fill, so it is underlined instead.
+ */
+#fd-search-list [role="option"][aria-selected="true"] {
+  @apply bg-mark;
+}
+
+#fd-search-list [role="option"][aria-selected="true"],
+#fd-search-list [role="option"][aria-selected="true"] * {
+  @apply font-semibold text-mark-foreground;
+}
+
+#fd-search-list ::highlight(fd-search) {
+  @apply bg-mark text-mark-foreground no-underline;
+}
+
+#fd-search-list [aria-selected="true"] ::highlight(fd-search) {
+  @apply bg-transparent text-mark-foreground underline decoration-2;
+}
