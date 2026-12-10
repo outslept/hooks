@@ -90,11 +90,15 @@ describe("useWakeLock", () => {
     });
 
     const onError = vi.fn();
-    const { result } = await renderHook(() => useWakeLock(true, { onError }));
+    const { result, unmount: unmountFailing } = await renderHook(() =>
+      useWakeLock(true, { onError }),
+    );
 
     await expect.poll(() => result.current.error?.message).toBe("NotAllowedError");
     expect(result.current.isLocked).toBe(false);
     expect(onError).toHaveBeenCalledTimes(1);
+    // A mounted hook keeps its visibilitychange listener and would react to the next scenario.
+    await unmountFailing();
 
     Object.defineProperty(navigator, "wakeLock", {
       value: undefined,
