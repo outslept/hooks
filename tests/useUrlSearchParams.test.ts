@@ -73,4 +73,24 @@ describe("useUrlSearchParams", () => {
 
     expect(result.current[0].get("navigated")).toBe("1");
   });
+
+  it("composes consecutive updaters and keeps params referentially stable between renders", async () => {
+    const { result, rerender, act } = await renderHook(() => useUrlSearchParams());
+    const initial = result.current[0];
+    await rerender();
+    expect(result.current[0]).toBe(initial);
+    await act(async () => {
+      result.current[1]((prev) => {
+        prev.set("a", "1");
+        return prev;
+      });
+      result.current[1]((prev) => {
+        prev.set("b", "2");
+        return prev;
+      });
+    });
+    expect(window.location.search).toBe("?a=1&b=2");
+    expect(result.current[0].get("a")).toBe("1");
+    expect(result.current[0].get("b")).toBe("2");
+  });
 });
