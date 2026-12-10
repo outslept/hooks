@@ -4,7 +4,8 @@ import { appName, appUrl, registryBaseUrl } from "@/lib/shared";
 
 const ROOT_DIR = process.cwd();
 const HOOKS_DIR = path.join(ROOT_DIR, "hooks");
-const UTILS_FILE = path.join(ROOT_DIR, "lib", "utils.ts");
+const EVENT_TARGET_FILE = path.join(ROOT_DIR, "lib", "event-target.ts");
+const EVENT_TARGET_ITEM = "event-target";
 
 export type RegistryItemType = "registry:hook" | "registry:lib";
 
@@ -45,14 +46,13 @@ function extractHookMetadata(
   const hookJsdocRegex = new RegExp(
     `\\/\\*\\*((?:(?!\\*\\/)[\\s\\S])*?)\\*\\/\\s*export\\s+(?:async\\s+)?(?:function|const)\\s+${escapedName}\\b`,
   );
-
   const match = content.match(hookJsdocRegex);
+
   if (!match?.[1]) {
     return { description: `React hook ${hookName}.` };
   }
 
   const lines = match[1].split("\n").map((line) => line.replace(/^\s*\*\s?/, "").trim());
-
   const descriptionParts: string[] = [];
   const categories: string[] = [];
   let seenTag = false;
@@ -80,32 +80,19 @@ function extractHookMetadata(
   };
 }
 
-function usesDomTargetUtils(content: string): boolean {
-  const utilsImportRegex =
-    /import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+['"](?:@\/lib\/utils|\.\.\/lib\/utils)['"]/g;
-
-  for (const match of content.matchAll(utilsImportRegex)) {
-    const importedMembers = match[1] ?? "";
-    if (
-      /\bresolveTargetElement\b/.test(importedMembers) ||
-      /\bisRefObject\b/.test(importedMembers)
-    ) {
-      return true;
-    }
-  }
-
-  return false;
+// Any import counts, including type-only ones: the shipped file must resolve every local import.
+function importsEventTarget(content: string): boolean {
+  return /\bfrom\s+['"](?:@\/lib\/event-target|\.\.\/lib\/event-target)['"]/.test(content);
 }
 
 function extractDependencies(content: string, selfName: string): string[] {
   const deps = new Set<string>();
 
-  if (usesDomTargetUtils(content)) {
-    deps.add(`${registryBaseUrl}/utils.json`);
+  if (importsEventTarget(content)) {
+    deps.add(`${registryBaseUrl}/${EVENT_TARGET_ITEM}.json`);
   }
 
   const hookImportRegex = /from\s+['"](?:@\/hooks\/|\.\.?\/)(use[A-Za-z0-9]+)['"]/g;
-
   for (const match of content.matchAll(hookImportRegex)) {
     const dep = match[1];
     if (dep && dep !== selfName) {
@@ -147,24 +134,25 @@ export function getAllRegistryItems(): RegistryItem[] {
     };
   });
 
-  let utilsItem: RegistryItem | null = null;
-  if (fs.existsSync(UTILS_FILE)) {
-    const utilsContent = fs.readFileSync(UTILS_FILE, "utf-8");
-    const utilsDeps = extractDependencies(utilsContent, "utils");
+  let eventTargetItem: RegistryItem | null = null;
 
-    utilsItem = {
-      name: "utils",
+  if (fs.existsSync(EVENT_TARGET_FILE)) {
+    const content = fs.readFileSync(EVENT_TARGET_FILE, "utf-8");
+    const registryDependencies = extractDependencies(content, EVENT_TARGET_ITEM);
+
+    eventTargetItem = {
+      name: EVENT_TARGET_ITEM,
       type: "registry:lib",
       title: "DOM Target Utilities",
       description:
         "Utilities (resolveTargetElement, isRefObject) for resolving DOM elements and React refs.",
-      ...(utilsDeps.length > 0 ? { registryDependencies: utilsDeps } : {}),
+      ...(registryDependencies.length > 0 ? { registryDependencies } : {}),
       files: [
         {
-          path: "lib/utils.ts",
+          path: "lib/event-target.ts",
           type: "registry:lib",
-          target: "@lib/utils.ts",
-          content: utilsContent,
+          target: "@lib/event-target.ts",
+          content,
         },
       ],
     };
@@ -175,10 +163,13 @@ export function getAllRegistryItems(): RegistryItem[] {
     type: "registry:hook",
     title: "All Hooks",
     description: "Complete collection of all ohooks React hooks and utilities.",
-    files: [...(utilsItem ? utilsItem.files : []), ...hookItems.flatMap((item) => item.files)],
+    files: [
+      ...(eventTargetItem ? eventTargetItem.files : []),
+      ...hookItems.flatMap((item) => item.files),
+    ],
   };
 
-  return [...(utilsItem ? [utilsItem] : []), ...hookItems, allBundle];
+  return [...(eventTargetItem ? [eventTargetItem] : []), ...hookItems, allBundle];
 }
 
 export function getRegistryCatalog() {
