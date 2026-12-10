@@ -1,36 +1,36 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { cn } from "@/lib/cn";
 import { ArrowDown, RotateCcw } from "lucide-react";
-
+import { cn } from "@/lib/cn";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { DemoSegmented, DemoStats, getScrollBehavior } from "@/components/demo-kit";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 
 const SECTIONS = [
   {
     id: "spy-intro",
-    label: "Intro",
+    label: "intro",
     metric: "01 · Overview",
     detail: "IntersectionObserver tracks section entry in real time.",
   },
   {
     id: "spy-config",
-    label: "Config",
+    label: "config",
     metric: "02 · Root Margin",
     detail: "Ranks intersecting targets relative to the scroll root.",
   },
   {
     id: "spy-perf",
-    label: "Perf",
+    label: "perf",
     metric: "03 · Zero Polling",
     detail: "Passive observer callbacks without scroll listener thrashing.",
   },
   {
     id: "spy-api",
-    label: "API",
+    label: "api",
     metric: "04 · Return Value",
     detail: "Returns the active section ID or null when out of view.",
   },
@@ -39,16 +39,20 @@ const SECTIONS = [
 const TARGET_SELECTORS = SECTIONS.map((s) => `#${s.id}`);
 
 const ZONES = [
-  { key: "top", label: "Top", rootMargin: "0px 0px -60% 0px" },
-  { key: "mid", label: "Center", rootMargin: "-30% 0px -30% 0px" },
+  { key: "top", label: "top", rootMargin: "0px 0px -60% 0px" },
+  { key: "mid", label: "center", rootMargin: "-30% 0px -30% 0px" },
 ] as const;
 
 type ZoneKey = (typeof ZONES)[number]["key"];
 
+const ZONE_OPTIONS: { label: string; value: ZoneKey }[] = ZONES.map((zone) => ({
+  label: zone.label,
+  value: zone.key,
+}));
+
 export default function UseScrollSpyDemo() {
   const scrollRootRef = useRef<HTMLDivElement>(null);
   const [zoneKey, setZoneKey] = useState<ZoneKey>("top");
-
   const activeZone = ZONES.find((z) => z.key === zoneKey) ?? ZONES[0];
 
   const activeId = useScrollSpy(TARGET_SELECTORS, {
@@ -57,14 +61,18 @@ export default function UseScrollSpyDemo() {
     threshold: 0.1,
   });
 
+  const sectionOptions = SECTIONS.map((section) => ({
+    label: section.label,
+    value: section.id as typeof activeId,
+  }));
+
   const scrollToSection = (id: string) => {
     const container = scrollRootRef.current;
     const target = container?.querySelector<HTMLElement>(`#${id}`);
     if (!container || !target) return;
-
     container.scrollTo({
       top: target.offsetTop - container.offsetTop - 6,
-      behavior: "smooth",
+      behavior: getScrollBehavior(),
     });
   };
 
@@ -75,65 +83,35 @@ export default function UseScrollSpyDemo() {
   };
 
   const handleResetScroll = () => {
-    scrollRootRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+    scrollRootRef.current?.scrollTo({ top: 0, behavior: getScrollBehavior() });
   };
 
   const activeIndex = SECTIONS.findIndex((s) => s.id === activeId);
 
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between">
-          <div
-            role="group"
-            aria-label="Observer trigger zone"
-            className="inline-flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {ZONES.map((zone) => {
-              const active = zoneKey === zone.key;
-              return (
-                <button
-                  key={zone.key}
-                  type="button"
-                  onClick={() => setZoneKey(zone.key)}
-                  className={cn(
-                    "rounded-[3px] px-2 py-0.5 font-mono text-2xs font-medium transition-all",
-                    active
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {zone.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-4 gap-1 rounded-sm border border-border-subtle bg-subtle/40 p-1">
-          {SECTIONS.map((section) => {
-            const isActive = activeId === section.id;
-            return (
-              <button
-                key={section.id}
-                type="button"
-                onClick={() => scrollToSection(section.id)}
-                className={cn(
-                  "rounded-[3px] py-1 font-mono text-2xs font-medium transition-all",
-                  isActive
-                    ? "bg-primary/15 text-primary ring-1 ring-inset ring-primary/30"
-                    : "text-muted-foreground hover:bg-control/60 hover:text-foreground",
-                )}
-              >
-                {section.label}
-              </button>
-            );
-          })}
-        </div>
-
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="Observer trigger zone"
+          options={ZONE_OPTIONS}
+          value={zoneKey}
+          onChange={setZoneKey}
+        />
+        <DemoSegmented<typeof activeId>
+          label="Jump to section"
+          options={sectionOptions}
+          value={activeId}
+          onChange={(id) => {
+            if (id) scrollToSection(id);
+          }}
+          fill
+        />
         <div
           ref={scrollRootRef}
-          className="relative flex h-32 flex-col gap-2 overflow-y-auto rounded-md border border-border-subtle bg-subtle/35 p-2 scroll-smooth"
+          role="region"
+          tabIndex={0}
+          aria-label="Scrollable sections"
+          className="relative flex h-32 flex-col gap-2 overflow-y-auto border border-border bg-subtle p-2 focus-visible:border-border-focus focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none"
         >
           {SECTIONS.map((section) => {
             const isActive = activeId === section.id;
@@ -142,19 +120,15 @@ export default function UseScrollSpyDemo() {
                 key={section.id}
                 id={section.id}
                 className={cn(
-                  "flex min-h-22 shrink-0 flex-col justify-between rounded-sm border p-2.5 transition-colors",
-                  isActive
-                    ? "border-primary/40 bg-card shadow-control"
-                    : "border-border-subtle bg-card/50 opacity-75",
+                  "flex min-h-22 shrink-0 flex-col justify-between border bg-card p-2.5",
+                  isActive ? "border-link" : "border-border opacity-75",
                 )}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-2xs font-semibold text-foreground">
+                  <span className="font-mono text-2xs font-bold text-foreground">
                     {section.metric}
                   </span>
-                  <Badge variant={isActive ? "accent" : "code"} size="compact">
-                    #{section.id}
-                  </Badge>
+                  <Badge variant={isActive ? "default" : "code"}>#{section.id}</Badge>
                 </div>
                 <p className="text-2xs leading-relaxed text-muted-foreground">{section.detail}</p>
               </section>
@@ -162,26 +136,15 @@ export default function UseScrollSpyDemo() {
           })}
         </div>
       </CardContent>
-
-      <div className="grid grid-cols-2 divide-x divide-border-subtle border-t border-border-subtle bg-subtle/20">
-        <div className="flex flex-col gap-0.5 px-4 py-2.5">
-          <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-            Active ID
-          </span>
-          <span className="truncate font-mono text-xs font-semibold text-primary">
-            {activeId ? `#${activeId}` : "null"}
-          </span>
-        </div>
-        <div className="flex flex-col gap-0.5 px-4 py-2.5">
-          <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-            Section Index
-          </span>
-          <span className="font-mono text-xs font-semibold tabular-nums text-foreground">
-            {activeIndex >= 0 ? `${activeIndex + 1} / ${SECTIONS.length}` : "—"}
-          </span>
-        </div>
-      </div>
-
+      <DemoStats
+        items={[
+          { label: "active id", value: activeId ? `#${activeId}` : "null" },
+          {
+            label: "section",
+            value: activeIndex >= 0 ? `${activeIndex + 1} / ${SECTIONS.length}` : "—",
+          },
+        ]}
+      />
       <CardFooter className="border-t">
         <Button
           variant="primary"
@@ -190,10 +153,10 @@ export default function UseScrollSpyDemo() {
           onClick={handleNextSection}
           className="flex-1"
         >
-          Next Section
+          Next section
         </Button>
         <Button
-          variant="tertiary"
+          variant="secondary"
           size="icon-compact"
           onClick={handleResetScroll}
           aria-label="Scroll back to top"

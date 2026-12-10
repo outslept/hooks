@@ -1,28 +1,27 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { cn } from "@/lib/cn";
 import { Languages } from "lucide-react";
 import { usePreferredLanguage } from "@/hooks/usePreferredLanguage";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { DemoScreen, DemoSegmented, DemoStats, usePulse } from "@/components/demo-kit";
 
-const MODES = [
-  { id: "system", label: "System" },
-  { id: "en-US", label: "en-US" },
-  { id: "de-DE", label: "de-DE" },
-  { id: "ja-JP", label: "ja-JP" },
-] as const;
+type ModeId = "system" | "en-US" | "de-DE" | "ja-JP";
 
-type ModeId = (typeof MODES)[number]["id"];
+const MODES: { label: string; value: ModeId }[] = [
+  { label: "system", value: "system" },
+  { label: "en-US", value: "en-US" },
+  { label: "de-DE", value: "de-DE" },
+  { label: "ja-JP", value: "ja-JP" },
+];
 
 const REFERENCE_DATE = new Date(Date.UTC(2025, 3, 15, 12, 0, 0));
 
 function applyBrowserLanguage(locale: ModeId) {
   if (typeof window === "undefined") return;
-
   if (locale === "system") {
+    // The own property shadows the prototype getter; deleting it restores the real value.
     delete (window.navigator as { language?: string }).language;
   } else {
     Object.defineProperty(window.navigator, "language", {
@@ -30,7 +29,6 @@ function applyBrowserLanguage(locale: ModeId) {
       configurable: true,
     });
   }
-
   window.dispatchEvent(new Event("languagechange"));
 }
 
@@ -38,7 +36,8 @@ export default function UsePreferredLanguageDemo() {
   const language = usePreferredLanguage("en-US");
   const [mode, setMode] = useState<ModeId>("system");
   const frameRef = useRef<HTMLDivElement>(null);
-  const isFirstRender = useRef(true);
+
+  usePulse(frameRef, language);
 
   useEffect(() => {
     return () => {
@@ -49,35 +48,14 @@ export default function UsePreferredLanguageDemo() {
     };
   }, []);
 
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-
-    if (
-      typeof window !== "undefined" &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      frameRef.current?.animate(
-        [
-          { transform: "scale3d(0.97, 0.97, 1)", opacity: 0.75 },
-          { transform: "scale3d(1, 1, 1)", opacity: 1 },
-        ],
-        { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
-      );
-    }
-  }, [language]);
-
   const selectMode = (nextMode: ModeId) => {
     setMode(nextMode);
     applyBrowserLanguage(nextMode);
   };
 
   const cycleMode = () => {
-    const currentIndex = MODES.findIndex((item) => item.id === mode);
-    const nextItem = MODES[(currentIndex + 1) % MODES.length];
-    selectMode(nextItem.id);
+    const currentIndex = MODES.findIndex((item) => item.value === mode);
+    selectMode(MODES[(currentIndex + 1) % MODES.length].value);
   };
 
   const formatted = useMemo(() => {
@@ -94,7 +72,6 @@ export default function UsePreferredLanguageDemo() {
       const number = new Intl.NumberFormat(language, {
         maximumFractionDigits: 2,
       }).format(12840.5);
-
       return {
         name: displayNames.of(language) ?? language,
         date,
@@ -111,66 +88,32 @@ export default function UsePreferredLanguageDemo() {
 
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <div
-            role="group"
-            aria-label="Preferred language"
-            className="flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {MODES.map((item) => {
-              const isSelected = mode === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => selectMode(item.id)}
-                  className={cn(
-                    "rounded-[3px] px-1.5 py-0.5 font-mono text-2xs transition-all",
-                    isSelected
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div
-          ref={frameRef}
-          className="flex flex-col items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-subtle/35 px-4 py-4"
-        >
-          <span className="font-mono text-2xl font-semibold tracking-tight text-foreground tabular-nums">
-            {language}
-          </span>
-          <Badge variant="accent" size="compact" className="max-w-full truncate">
-            {formatted.name}
-          </Badge>
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="Preferred language"
+          options={MODES}
+          value={mode}
+          onChange={selectMode}
+        />
+        <div ref={frameRef}>
+          <DemoScreen active={mode !== "system"}>
+            <div className="flex flex-col items-center gap-1 py-1">
+              <span className="font-mono text-xl font-bold tracking-tight text-foreground tabular-nums">
+                {language}
+              </span>
+              <span className="max-w-full truncate text-2xs text-muted-foreground">
+                {formatted.name}
+              </span>
+            </div>
+          </DemoScreen>
         </div>
       </CardContent>
-
-      <div className="grid grid-cols-2 divide-x divide-border-subtle border-t border-border-subtle bg-subtle/20">
-        <div className="flex flex-col gap-0.5 px-3 py-2">
-          <span className="text-2xs font-medium tracking-wider text-muted-foreground uppercase">
-            Date Format
-          </span>
-          <span className="truncate font-mono text-xs font-semibold text-foreground tabular-nums">
-            {formatted.date}
-          </span>
-        </div>
-        <div className="flex flex-col gap-0.5 px-3 py-2">
-          <span className="text-2xs font-medium tracking-wider text-muted-foreground uppercase">
-            Number Format
-          </span>
-          <span className="font-mono text-xs font-semibold text-foreground tabular-nums">
-            {formatted.number}
-          </span>
-        </div>
-      </div>
-
+      <DemoStats
+        items={[
+          { label: "date format", value: formatted.date },
+          { label: "number format", value: formatted.number },
+        ]}
+      />
       <CardFooter className="border-t">
         <Button
           variant="secondary"

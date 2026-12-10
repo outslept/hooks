@@ -1,22 +1,26 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { cn } from "@/lib/cn";
 import { ArrowRight, Play, Plus, RotateCcw, Trash2 } from "lucide-react";
-
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { DemoLabel, DemoPanel, DemoSegmented, DemoStats } from "@/components/demo-kit";
 import { useQueue } from "@/hooks/useQueue";
 
 const INITIAL_JOBS = ["#101", "#102", "#103"] as const;
-const BATCH_OPTIONS = [1, 2] as const;
+
+type BatchSize = 1 | 2;
+
+const BATCHES: { label: string; value: BatchSize; id: string }[] = [
+  { label: "+1", value: 1, id: "1" },
+  { label: "+2", value: 2, id: "2" },
+];
 
 export default function UseQueueDemo() {
   const { queue, size, first, last, isEmpty, enqueue, dequeue, clear, reset } =
     useQueue<string>(INITIAL_JOBS);
-
-  const [batchSize, setBatchSize] = useState<(typeof BATCH_OPTIONS)[number]>(1);
+  const [batchSize, setBatchSize] = useState<BatchSize>(1);
   const [lastDequeued, setLastDequeued] = useState<string | null>(null);
   const nextIdRef = useRef(104);
 
@@ -48,91 +52,55 @@ export default function UseQueueDemo() {
 
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between">
-          <div
-            role="group"
-            aria-label="Enqueue batch count"
-            className="inline-flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {BATCH_OPTIONS.map((count) => {
-              const active = batchSize === count;
-              return (
-                <button
-                  key={count}
-                  type="button"
-                  onClick={() => setBatchSize(count)}
-                  className={cn(
-                    "rounded-[3px] px-2 py-0.5 font-mono text-2xs font-medium tabular-nums transition-all",
-                    active
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  +{count}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-2.5 rounded-md border border-border-subtle bg-subtle/35 p-3">
-          <div className="flex min-h-9 items-center gap-1.5 overflow-x-auto py-1">
-            {isEmpty ? (
-              <span className="w-full text-center font-mono text-xs text-muted-foreground">
-                queue: []
-              </span>
-            ) : (
-              queue.map((job, index) => (
-                <div
-                  key={job}
-                  className="flex shrink-0 items-center gap-1.5 animate-in fade-in zoom-in-95 duration-150 motion-reduce:animate-none"
-                >
-                  <Badge
-                    variant={index === 0 ? "accent" : "code"}
-                    size="default"
-                    className="tabular-nums"
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="Enqueue batch count"
+          options={BATCHES}
+          value={batchSize}
+          onChange={setBatchSize}
+        />
+        <DemoPanel>
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center justify-between">
+              <DemoLabel>queue</DemoLabel>
+              <DemoLabel>{`size ${size}`}</DemoLabel>
+            </div>
+            <div
+              role="region"
+              tabIndex={0}
+              aria-label="Queue contents"
+              className="flex min-h-7 items-center gap-1.5 overflow-x-auto py-1 focus-visible:ring-2 focus-visible:ring-focus focus-visible:outline-none"
+            >
+              {isEmpty ? (
+                <span className="w-full text-center font-mono text-xs text-muted-foreground">
+                  []
+                </span>
+              ) : (
+                queue.map((job, index) => (
+                  <div
+                    key={job}
+                    className="flex shrink-0 animate-in items-center gap-1.5 duration-150 fade-in motion-reduce:animate-none"
                   >
-                    {job}
-                  </Badge>
-                  {index < queue.length - 1 && (
-                    <ArrowRight className="size-3 text-muted-foreground/50" />
-                  )}
-                </div>
-              ))
-            )}
+                    <Badge variant={index === 0 ? "default" : "code"} className="tabular-nums">
+                      {job}
+                    </Badge>
+                    {index < queue.length - 1 && (
+                      <ArrowRight aria-hidden className="size-3 text-muted-foreground" />
+                    )}
+                  </div>
+                ))
+              )}
+            </div>
           </div>
-
-          <div className="flex items-center justify-between border-t border-border-subtle pt-2 font-mono text-2xs tabular-nums text-muted-foreground">
-            <span>
-              size: <strong className="text-foreground">{size}</strong>
-            </span>
-            <span>
-              last out: <strong className="text-foreground">{lastDequeued ?? "—"}</strong>
-            </span>
-          </div>
-        </div>
+        </DemoPanel>
       </CardContent>
-
-      <div className="grid grid-cols-2 divide-x divide-border-subtle border-t border-border-subtle bg-subtle/20">
-        <div className="flex flex-col gap-0.5 px-4 py-2.5">
-          <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-            First (Head)
-          </span>
-          <span className="font-mono text-xs font-semibold tabular-nums text-primary">
-            {first ?? "undefined"}
-          </span>
-        </div>
-        <div className="flex flex-col gap-0.5 px-4 py-2.5">
-          <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-            Last (Tail)
-          </span>
-          <span className="font-mono text-xs font-semibold tabular-nums text-foreground">
-            {last ?? "undefined"}
-          </span>
-        </div>
-      </div>
-
+      <DemoStats
+        items={[
+          { label: "head", value: first ?? "undefined" },
+          { label: "tail", value: last ?? "undefined" },
+          { label: "last out", value: lastDequeued ?? "—" },
+        ]}
+      />
       <CardFooter className="border-t">
         <Button
           variant="primary"
@@ -153,7 +121,7 @@ export default function UseQueueDemo() {
           Dequeue
         </Button>
         <Button
-          variant="tertiary"
+          variant="secondary"
           size="icon-compact"
           onClick={handleReset}
           aria-label="Reset queue to initial jobs"
