@@ -20,21 +20,28 @@ interface DocSectionProps extends React.ComponentProps<"section"> {
 
 export function DocSection({ label, index, id, className, children, ...props }: DocSectionProps) {
   const fallbackId = React.useId();
-  const headingId = id ?? (slugify(label) || fallbackId);
+  // The id sits on the section so that #anchors and search results land on its top edge;
+  // the heading keeps its own id for aria-labelledby.
+  const sectionId = id ?? (slugify(label) || fallbackId);
+  const labelId = `${sectionId}-label`;
+
   return (
     <section
+      id={sectionId}
       data-slot="doc-section"
-      aria-labelledby={headingId}
+      aria-labelledby={labelId}
       className={cn("doc-section", className)}
       {...props}
     >
-      <h2 id={headingId} className="doc-section-label not-prose">
-        {index === undefined ? null : (
-          <span aria-hidden="true" className="doc-annotation">
-            {index}
-          </span>
-        )}
-        {label}
+      <h2 id={labelId} className="doc-section-label not-prose">
+        <a href={`#${sectionId}`} className="doc-section-link">
+          {index === undefined ? null : (
+            <span aria-hidden="true" className="doc-annotation">
+              {index}
+            </span>
+          )}
+          {label}
+        </a>
       </h2>
       <div className="doc-section-body">{children}</div>
     </section>

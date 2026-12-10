@@ -96,7 +96,7 @@
   --border-default: #dfe2e8;
   --border-hover: #c4cad5;
   --border-focus: #0a7396;
-  --ring-focus: rgb(10 115 150 / 0.35);
+  --ring-focus: rgb(10 115 150 / 0.75);
   --outline-inset: rgb(35 39 47 / 0.08);
   --shadow-2xs: 0 0 #0000;
   --shadow-xs: 0 0 #0000;
@@ -146,7 +146,7 @@
   --border-default: #3a4150;
   --border-hover: #4d566a;
   --border-focus: #58c4dc;
-  --ring-focus: rgb(88 196 220 / 0.45);
+  --ring-focus: rgb(88 196 220 / 0.6);
   --outline-inset: rgb(246 247 249 / 0.08);
   --shadow-2xs: 0 0 #0000;
   --shadow-xs: 0 0 #0000;
@@ -618,4 +618,101 @@ html {
 
 #fd-search-list [aria-selected="true"] ::highlight(fd-search) {
   @apply bg-transparent text-mark-foreground underline decoration-2;
+}
+
+/*
+ * MDX typography on the project tokens. Preflight strips every element, so each one the content
+ * uses is restyled here. not-prose opts a subtree out, which keeps figures and component internals
+ * untouched; the layer lets utility classes on those components win.
+ */
+@layer components {
+  .doc-section {
+    /* The label sticks at --doc-page-top, so an anchor jump lands the section edge above it. */
+    scroll-margin-top: calc(var(--doc-page-top) - 2rem);
+  }
+  .doc-section-link {
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .doc-section-link:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--surface-link);
+      text-underline-offset: 0.3em;
+    }
+  }
+  .doc-section-link:focus-visible {
+    box-shadow: 0 0 0 2px var(--ring-focus);
+  }
+  .doc-prose {
+    & :is(h3, h4):not(:where(.not-prose, .not-prose *)) {
+      margin-block: 2rem 0.5rem;
+      font-weight: 700;
+    }
+    & h4:not(:where(.not-prose, .not-prose *)) {
+      margin-block: 1.5rem 0.5rem;
+      font-weight: 600;
+    }
+    & p:not(:where(.not-prose, .not-prose *)) {
+      margin-block: 0.75rem;
+      overflow-wrap: break-word;
+    }
+    & :is(ul, ol):not(:where(.not-prose, .not-prose *)) {
+      margin-block: 0.75rem;
+      padding-inline-start: 2ch;
+    }
+    & ul:not(:where(.not-prose, .not-prose *)) {
+      list-style: disc;
+    }
+    & ol:not(:where(.not-prose, .not-prose *)) {
+      list-style: decimal;
+    }
+    & li:not(:where(.not-prose, .not-prose *)) {
+      margin-block: 0.25rem;
+      padding-inline-start: 0.5ch;
+      &::marker {
+        color: var(--surface-muted-foreground);
+      }
+    }
+    & li > :is(ul, ol):not(:where(.not-prose, .not-prose *)) {
+      margin-block: 0.25rem;
+    }
+    & :is(p, li) a:not(:where(.not-prose, .not-prose *, [data-card])) {
+      color: var(--surface-link);
+      text-decoration-line: underline;
+      text-decoration-color: var(--surface-link);
+      text-underline-offset: 0.25em;
+      outline: none;
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          background: var(--surface-accent);
+        }
+      }
+      &:focus-visible {
+        box-shadow: 0 0 0 2px var(--ring-focus);
+      }
+    }
+    & :is(p, li, h3, h4, a, strong, em, blockquote) > code:not(:where(.not-prose *)) {
+      padding: 0.1em 0.5ch;
+      border: 1px solid var(--border-default);
+      background: var(--surface-subtle);
+      overflow-wrap: anywhere;
+      &::before,
+      &::after {
+        content: none;
+      }
+    }
+    & blockquote:not(:where(.not-prose, .not-prose *)) {
+      margin-block: 1rem;
+      padding-inline-start: 2ch;
+      border-inline-start: 2px solid var(--border-default);
+      color: var(--surface-muted-foreground);
+    }
+    & hr:not(:where(.not-prose, .not-prose *)) {
+      margin-block: 2rem;
+      border: 0;
+      border-top: 1px solid var(--border-default);
+    }
+  }
 }

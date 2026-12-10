@@ -40,7 +40,7 @@ export default async function Page(props: PageProps<"/[[...slug]]">) {
         </div>
       </header>
 
-      <div className="prose max-w-none">
+      <div className="doc-prose">
         <MDX
           components={getMDXComponents({
             a: createRelativeLink(source, page),

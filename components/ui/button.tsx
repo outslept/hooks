@@ -52,7 +52,7 @@ export const buttonVariants = cva(
           "focus-visible:border-border-focus focus-visible:ring-2 focus-visible:ring-ring",
         ],
         destructive: [
-          "border-destructive/30 bg-destructive/10 text-[color-mix(in_oklab,var(--color-destructive)_82%,var(--color-foreground))] shadow-2xs dark:border-destructive/35 dark:bg-destructive/12",
+          "border-destructive/30 bg-destructive/10 text-[color-mix(in_oklab,var(--color-destructive)_82%,var(--color-foreground))] dark:border-destructive/35 dark:bg-destructive/12",
           "pointer-hover:hover:border-destructive/50 pointer-hover:hover:bg-destructive/16 dark:pointer-hover:hover:border-destructive/55 dark:pointer-hover:hover:bg-destructive/20",
           "enabled:active:border-destructive/65 enabled:active:bg-destructive/22 dark:enabled:active:border-destructive/70 dark:enabled:active:bg-destructive/28",
           "data-[active]:border-destructive/65 data-[active]:bg-destructive/22 dark:data-[active]:border-destructive/70 dark:data-[active]:bg-destructive/28",
@@ -62,10 +62,10 @@ export const buttonVariants = cva(
       },
       size: {
         default:
-          "h-9 rounded-lg px-3 gap-2 text-[length:var(--text-ui)] leading-[var(--text-ui--line-height)] [&_svg]:size-4 [&_svg]:shrink-0",
-        compact: "h-7 rounded-md px-2.5 gap-1 text-xs [&_svg]:size-3.5 [&_svg]:shrink-0",
-        icon: "size-9 rounded-lg p-0 [&_svg]:size-4 [&_svg]:shrink-0",
-        "icon-compact": "size-7 rounded-md p-0 [&_svg]:size-3.5 [&_svg]:shrink-0",
+          "h-9 px-3 gap-2 text-[length:var(--text-ui)] leading-[var(--text-ui--line-height)] [&_svg]:size-4 [&_svg]:shrink-0",
+        compact: "h-7 px-2.5 gap-1 text-xs [&_svg]:size-3.5 [&_svg]:shrink-0",
+        icon: "size-9 p-0 [&_svg]:size-4 [&_svg]:shrink-0",
+        "icon-compact": "size-7 p-0 [&_svg]:size-3.5 [&_svg]:shrink-0",
       },
     },
     defaultVariants: {
