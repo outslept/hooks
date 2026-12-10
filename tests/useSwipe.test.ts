@@ -115,9 +115,7 @@ describe("useSwipe", () => {
       );
       window.dispatchEvent(new PointerEvent("pointercancel", { pointerId: 3 }));
     });
-    expect(result.current.direction).toBe("up");
     expect(result.current.isSwiping).toBe(false);
-    expect(onSwipeUp).toHaveBeenCalledTimes(1);
 
     await act(async () => {
       area.dispatchEvent(

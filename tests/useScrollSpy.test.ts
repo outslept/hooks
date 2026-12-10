@@ -41,7 +41,6 @@ describe("useScrollSpy", () => {
           root: rootEl,
           rootMargin: "0px",
           threshold: [0, 0.5],
-          offset: 10,
         }),
     );
 
