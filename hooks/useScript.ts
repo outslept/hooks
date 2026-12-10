@@ -146,6 +146,8 @@ export function useScript(src: string | null, options: UseScriptOptions = {}): S
       const resolvedStatus = existingAttrStatus ?? scriptStatusCache.get(src) ?? "ready";
       script.setAttribute("data-status", resolvedStatus);
       scriptStatusCache.set(src, resolvedStatus);
+      // oxlint-disable-next-line react/set-state-in-effect -- the script may have finished loading between render and this effect, and its load event will not fire again
+      setStatus(resolvedStatus);
     }
 
     const handleScriptLoad = () => {
