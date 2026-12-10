@@ -1,6 +1,3 @@
-import type { InferPageType } from "fumadocs-core/source";
-import { source } from "@/lib/source";
-
 export const appName = "ohooks";
 export const appDescription = "react hooks by outslept.";
 export const appUrl =
@@ -17,7 +14,13 @@ export const gitConfig = {
   branch: "main",
 };
 
-export function getPageImageUrl(page: InferPageType<typeof source>) {
+// Structural on purpose: importing the page type from `@/lib/source` would
+// create a cycle, because the loader there reads `docsRoute` from this module.
+interface PageWithSlugs {
+  readonly slugs: readonly string[];
+}
+
+export function getPageImageUrl(page: PageWithSlugs) {
   const segments = [...page.slugs, "image.png"];
 
   return {
@@ -26,7 +29,7 @@ export function getPageImageUrl(page: InferPageType<typeof source>) {
   };
 }
 
-export function getPageMarkdownUrl(page: InferPageType<typeof source>) {
+export function getPageMarkdownUrl(page: PageWithSlugs) {
   const segments = [...page.slugs, "content.md"];
 
   return {

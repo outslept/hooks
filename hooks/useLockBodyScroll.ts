@@ -1,4 +1,4 @@
-import { resolveTargetElement } from "@/lib/utils";
+import { resolveTargetElement } from "@/lib/event-target";
 import { EventListenerTarget } from "./useEventListener";
 import { useIsomorphicLayoutEffect } from "./useIsomorphicLayoutEffect";
 

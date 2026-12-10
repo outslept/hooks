@@ -135,7 +135,7 @@ async function resolveManualFiles(
       const utilsContent = await fs.readFile(utilsPath, "utf-8");
       await collectDeps(utilsContent, "utils");
       dependencyFiles.push({
-        title: "lib/utils.ts",
+        title: "lib/event-target.ts",
         code: utilsContent.trim(),
       });
     } catch {}

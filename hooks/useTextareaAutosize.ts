@@ -2,7 +2,7 @@ import { useCallback, useEffect } from "react";
 import { EventListenerTarget } from "./useEventListener";
 import { useIsomorphicLayoutEffect } from "./useIsomorphicLayoutEffect";
 import { useLatest } from "./useLatest";
-import { resolveTargetElement } from "@/lib/utils";
+import { resolveTargetElement } from "@/lib/event-target";
 
 /** Configuration options for `useTextareaAutosize`. */
 export interface UseTextareaAutosizeOptions {

@@ -11,9 +11,9 @@
       "registryDependencies": ["useEventListener"],
       "files": [
         {
-          "path": "lib/utils.ts",
+          "path": "lib/event-target.ts",
           "type": "registry:lib",
-          "target": "@lib/utils.ts"
+          "target": "@lib/event-target.ts"
         }
       ]
     },
@@ -1367,9 +1367,9 @@
       "description": "Complete collection of all ohooks React hooks and utilities.",
       "files": [
         {
-          "path": "lib/utils.ts",
+          "path": "lib/event-target.ts",
           "type": "registry:lib",
-          "target": "@lib/utils.ts"
+          "target": "@lib/event-target.ts"
         },
         {
           "path": "hooks/useAnimationFrame.ts",

@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import { useLatest } from "./useLatest";
-import { resolveTargetElement } from "@/lib/utils";
+import { resolveTargetElement, type EventListenerTarget } from "@/lib/event-target";
 
-export type EventListenerTarget<T> = T | { readonly current: T | null } | null;
+export type { EventListenerTarget };
 
 export function useEventListener<K extends keyof WindowEventMap>(
   eventName: K,

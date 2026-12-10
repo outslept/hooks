@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { EventListenerTarget } from "./useEventListener";
 import { useLatest } from "./useLatest";
-import { isRefObject, resolveTargetElement } from "@/lib/utils";
+import { isRefObject, resolveTargetElement } from "@/lib/event-target";
 
 /** Section target accepted by `useScrollSpy` (element ID, CSS selector, ref, or DOM element). */
 export type ScrollSpyTarget = string | EventListenerTarget<HTMLElement>;

@@ -4,7 +4,7 @@ import { useHydrated } from "./useHydrated";
 import { useIsomorphicLayoutEffect } from "./useIsomorphicLayoutEffect";
 import { useLocalStorage } from "./useLocalStorage";
 import { useMediaQuery } from "./useMediaQuery";
-import { resolveTargetElement } from "@/lib/utils";
+import { resolveTargetElement } from "@/lib/event-target";
 
 export type ColorSchemePreference = "light" | "dark" | "system";
 

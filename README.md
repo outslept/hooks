@@ -64,7 +64,7 @@ npx shadcn@latest add @ohooks/use-dark-mode
 #   hooks/useHydrated.ts
 #   hooks/useEventListener.ts
 #   hooks/useIsomorphicLayoutEffect.ts
-#   lib/utils.ts
+#   lib/event-target.ts
 ```
 
 ### 3. Use it

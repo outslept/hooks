@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { EventListenerTarget } from "./useEventListener";
 import { useLatest } from "./useLatest";
-import { resolveTargetElement } from "@/lib/utils";
+import { resolveTargetElement } from "@/lib/event-target";
 
 /** Allowed movement axes for pointer dragging. */
 export type PointerDragAxis = "both" | "x" | "y";

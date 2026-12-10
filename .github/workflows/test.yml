@@ -5,7 +5,7 @@ on:
     paths:
       - "hooks/**"
       - "tests/**"
-      - "lib/utils.ts"
+      - "lib/event-target.ts"
       - "vitest.config.*"
       - "package.json"
       - "pnpm-lock.yaml"
@@ -15,7 +15,7 @@ on:
     paths:
       - "hooks/**"
       - "tests/**"
-      - "lib/utils.ts"
+      - "lib/event-target.ts"
       - "vitest.config.*"
       - "package.json"
       - "pnpm-lock.yaml"

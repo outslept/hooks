@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { EventListenerTarget } from "./useEventListener";
 import { useLatest } from "./useLatest";
-import { resolveTargetElement } from "@/lib/utils";
+import { resolveTargetElement } from "@/lib/event-target";
 
 /** Configuration options for `useResizeObserver`. */
 export interface UseResizeObserverOptions extends ResizeObserverOptions {

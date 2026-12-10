@@ -1,4 +1,4 @@
-import { EventListenerTarget } from "@/hooks/useEventListener";
+export type EventListenerTarget<T> = T | { readonly current: T | null } | null;
 
 export function isRefObject<T>(
   target: EventListenerTarget<T> | undefined,
@@ -19,11 +19,14 @@ export function resolveTargetElement<T>(
   if (target === undefined) {
     return fallback;
   }
+
   if (target === null) {
     return null;
   }
+
   if (isRefObject(target)) {
     return target.current ?? null;
   }
+
   return target;
 }

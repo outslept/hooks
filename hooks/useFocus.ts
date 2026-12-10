@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { EventListenerTarget } from "./useEventListener";
 import { useLatest } from "./useLatest";
-import { resolveTargetElement } from "@/lib/utils";
+import { resolveTargetElement } from "@/lib/event-target";
 
 export interface UseFocusOptions {
   /** Only mark as focused when the element matches `:focus-visible` (default: `false`) */

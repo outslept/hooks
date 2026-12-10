@@ -2,7 +2,7 @@ import { useState } from "react";
 import { type EventListenerTarget } from "./useEventListener";
 import { useIsomorphicLayoutEffect } from "./useIsomorphicLayoutEffect";
 import { type UseResizeObserverOptions, useResizeObserver } from "./useResizeObserver";
-import { resolveTargetElement } from "@/lib/utils";
+import { resolveTargetElement } from "@/lib/event-target";
 
 export interface ElementSize {
   /** Measured width of the element in pixels */

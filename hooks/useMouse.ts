@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { EventListenerTarget } from "./useEventListener";
-import { resolveTargetElement } from "@/lib/utils";
+import { resolveTargetElement } from "@/lib/event-target";
 
 export interface MousePositionState {
   /** Horizontal coordinate relative to the whole document (`pageX`) */
