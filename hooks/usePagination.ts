@@ -11,7 +11,7 @@ export interface UsePaginationOptions {
   pageSize?: number;
   /** Explicit total number of pages (overrides `totalItems` / `pageSize` calculation) */
   totalPages?: number;
-  /** Controlled current page number (`1`-indexed) */
+  /** Controlled current page number (`1`-indexed); out-of-range values are clamped on read, not written back and not reported through `onChange` */
   page?: number;
   /** Initial page number in uncontrolled mode (default: `1`) */
   defaultPage?: number;
@@ -24,7 +24,7 @@ export interface UsePaginationOptions {
 }
 
 export interface UsePaginationReturn {
-  /** Current active page number (`1`-indexed) */
+  /** Current active page number (`1`-indexed), clamped to `[1, totalPages]` */
   page: number;
   /** Total number of pages */
   totalPages: number;

@@ -31,7 +31,7 @@ const { page, items, nextPage, prevPage, setPage } = usePagination({
 Map over `items` to render numbered page buttons alongside `'ellipsis'` separators.
 
 ```tsx
-const { page, items, canPrevPage, canNextPage, prevPage, nextPage, setPage } = usePagination({
+const { page, items, hasPrevPage, hasNextPage, prevPage, nextPage, setPage } = usePagination({
   totalItems: 200,
   pageSize: 10,
   siblingCount: 1,
@@ -40,7 +40,7 @@ const { page, items, canPrevPage, canNextPage, prevPage, nextPage, setPage } = u
 
 return (
   <nav aria-label="Pagination">
-    <button onClick={prevPage} disabled={!canPrevPage}>
+    <button onClick={prevPage} disabled={!hasPrevPage}>
       Previous
     </button>
     {items.map((item, idx) =>
@@ -56,7 +56,7 @@ return (
         </button>
       ),
     )}
-    <button onClick={nextPage} disabled={!canNextPage}>
+    <button onClick={nextPage} disabled={!hasNextPage}>
       Next
     </button>
   </nav>
@@ -74,6 +74,23 @@ const { startIndex, endIndex, nextPage, prevPage } = usePagination({
 });
 
 const visibleUsers = allUsers.slice(startIndex, endIndex);
+```
+
+### Keeping a controlled page in range
+
+`page` is clamped to `[1, totalPages]` when it is read. If `totalPages` drops below the current page, the hook returns the last page but leaves the stored value alone and does not call `onChange`. In uncontrolled mode the stored page comes back if `totalPages` grows again. In controlled mode, write the clamped value back yourself.
+
+```tsx
+const [page, setPage] = useState(1);
+const pagination = usePagination({
+  totalItems: filteredUsers.length,
+  pageSize: 10,
+  page,
+  onChange: setPage,
+});
+useEffect(() => {
+  if (pagination.page !== page) setPage(pagination.page);
+}, [pagination.page, page]);
 ```
 
 ## API Reference
