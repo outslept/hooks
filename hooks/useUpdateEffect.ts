@@ -24,7 +24,6 @@ export function useUpdateEffect(effect: EffectCallback, deps?: DependencyList): 
     }
 
     return effect();
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 }
