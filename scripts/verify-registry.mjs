@@ -1,183 +1,221 @@
-#!/usr/bin/env node
-// The registry IS the product: consumers install hooks with
-//   npx shadcn add @ohooks/useIdle
-//
-// Checks 9 invariants:
-//   1. every hooks/*.ts has tests/{name}.test.ts
-//   2. every hooks/*.ts has content/docs/{kebab}.mdx
-//   3. every hooks/*.ts has demos/{name}.tsx
-//   4. every hooks/*.ts has a registry entry
-//   5. every files[].path in registry.json exists on disk
-//   6. every registryDependencies resolves to a known item
-//   7. no two test files are byte-identical
-//   8. demos/index.ts maps every hook to its own demo module, and nothing else
-//   9. every project file imported by a registry file ships with that item,
-//      either in its own files[] or through registryDependencies
-import fs from "node:fs";
+// Verifies what the site actually serves under /r: the output of scripts/registry.ts,
+// not a hand-maintained copy of it.
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
+import { registryBaseUrl } from "../lib/shared.ts";
+import {
+  getAllRegistryItems,
+  getRegistryCatalog,
+  getRegistryItemByName,
+  toKebabCase,
+} from "./registry.ts";
 
 const ROOT = process.cwd();
-const errors = [];
-const fail = (msg) => errors.push(msg);
+const EVENT_TARGET = "event-target";
+const ALL = "all";
+const DEP_PREFIX = `${registryBaseUrl}/`;
 
-const kebab = (s) =>
-  s
-    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
-    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1-$2")
-    .toLowerCase();
+const problems = [];
+const fail = (where, message) => problems.push(`${where}: ${message}`);
 
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
-const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
-const list = (dir, re) =>
-  exists(dir) ? fs.readdirSync(path.join(ROOT, dir)).filter((f) => re.test(f)) : [];
+const exists = (p) => existsSync(path.join(ROOT, p));
+const isFile = (p) => exists(p) && statSync(path.join(ROOT, p)).isFile();
+const read = (p) => readFileSync(path.join(ROOT, p), "utf8");
+const listFiles = (dir, suffix) =>
+  readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith(suffix));
 
-const hooks = list("hooks", /\.ts$/).map((f) => f.replace(/\.ts$/, ""));
-const tests = list("tests", /\.test\.ts$/).map((f) => f.replace(/\.test\.ts$/, ""));
-const docs = list("content/docs", /\.mdx$/).map((f) => f.replace(/\.mdx$/, ""));
-const demos = list("demos", /\.tsx?$/)
-  .filter((f) => !/^index\.tsx?$/.test(f))
-  .map((f) => f.replace(/\.tsx?$/, ""));
+const hooks = listFiles("hooks", ".ts")
+  .filter((f) => f !== "index.ts")
+  .map((f) => f.slice(0, -".ts".length))
+  .sort();
 
-if (!hooks.length) {
-  console.error("::error::no hooks found — wrong working directory?");
-  process.exit(2);
+// 1. Every hook ships with a test, a docs page and a demo.
+for (const name of hooks) {
+  if (!exists(`tests/${name}.test.ts`)) fail(name, `missing tests/${name}.test.ts`);
+  if (!exists(`content/docs/${toKebabCase(name)}.mdx`)) {
+    fail(name, `missing content/docs/${toKebabCase(name)}.mdx`);
+  }
+  if (!exists(`demos/${name}.tsx`)) fail(name, `missing demos/${name}.tsx`);
 }
 
-let registry;
-try {
-  registry = JSON.parse(read("registry.json"));
-} catch (e) {
-  console.error(`::error::cannot parse registry.json: ${e.message}`);
-  process.exit(2);
+// 2. The served item set is exactly: every hook, the shared lib item and the bundle.
+const items = getAllRegistryItems();
+const byName = new Map(items.map((item) => [item.name, item]));
+
+if (byName.size !== items.length) fail("registry", "duplicate item names");
+
+const expectedTypes = new Map([
+  ...hooks.map((name) => [name, "registry:hook"]),
+  [EVENT_TARGET, "registry:lib"],
+  [ALL, "registry:hook"],
+]);
+
+for (const [name, type] of expectedTypes) {
+  const item = byName.get(name);
+  if (!item) fail(name, "item is not served");
+  else if (item.type !== type) fail(name, `type is "${item.type}", expected "${type}"`);
+}
+for (const name of byName.keys()) {
+  if (!expectedTypes.has(name)) fail(name, "unexpected item");
 }
 
-const items = registry.items ?? registry;
-const byName = new Map(items.map((i) => [i.name, i]));
-const hookSet = new Set(hooks);
-const testSet = new Set(tests);
-const docSet = new Set(docs);
-const demoSet = new Set(demos);
-
-// 1–4
-for (const h of hooks) {
-  if (!testSet.has(h)) fail(`no test: tests/${h}.test.ts`);
-  if (!docSet.has(kebab(h))) fail(`no doc: content/docs/${kebab(h)}.mdx (for hooks/${h}.ts)`);
-  if (!demoSet.has(h)) fail(`no demo: demos/${h}.tsx`);
-  if (!byName.has(h)) fail(`no registry entry for hooks/${h}.ts`);
-}
-
-// 5
+// 3. Files exist, target placeholders match the file type.
+const TARGET_PREFIX = { "registry:hook": "@hooks/", "registry:lib": "@lib/" };
 for (const item of items) {
-  for (const file of item.files ?? []) {
-    if (!exists(file.path))
-      fail(`registry item "${item.name}" points at missing file: ${file.path}`);
+  const seenPaths = new Set();
+  for (const file of item.files) {
+    if (seenPaths.has(file.path)) fail(item.name, `duplicate file ${file.path}`);
+    seenPaths.add(file.path);
+
+    if (!isFile(file.path)) {
+      fail(item.name, `file ${file.path} does not exist`);
+      continue;
+    }
+    if (file.content !== read(file.path)) fail(item.name, `content of ${file.path} is stale`);
+
+    const prefix = TARGET_PREFIX[file.type];
+    if (!prefix) fail(item.name, `${file.path} has unsupported type "${file.type}"`);
+    else if (file.target !== `${prefix}${path.posix.basename(file.path)}`) {
+      fail(item.name, `${file.path} has target "${file.target}"`);
+    }
+  }
+
+  if (item.name !== ALL && item.name !== EVENT_TARGET) {
+    const only = item.files.map((f) => f.path).join(", ");
+    if (only !== `hooks/${item.name}.ts`)
+      fail(item.name, `expected only hooks/${item.name}.ts, got ${only}`);
   }
 }
 
-// 6
+// 4. Dependencies are absolute URLs of items that exist on our own host.
+function depName(url) {
+  if (!url.startsWith(DEP_PREFIX) || !url.endsWith(".json")) return null;
+  return url.slice(DEP_PREFIX.length, -".json".length);
+}
+
 for (const item of items) {
-  for (const dep of item.registryDependencies ?? []) {
-    if (!byName.has(dep)) fail(`"${item.name}" depends on unknown registry item "${dep}"`);
+  for (const url of item.registryDependencies ?? []) {
+    const name = depName(url);
+    if (!name) fail(item.name, `dependency "${url}" is not "${DEP_PREFIX}<name>.json"`);
+    else if (name === item.name) fail(item.name, "depends on itself");
+    else if (!byName.has(name)) fail(item.name, `depends on unknown item "${name}"`);
   }
 }
 
-// 7
-const byHash = new Map();
-for (const t of testSet) {
-  const h = crypto
-    .createHash("md5")
-    .update(fs.readFileSync(path.join(ROOT, "tests", `${t}.test.ts`)))
-    .digest("hex");
-  if (!byHash.has(h)) byHash.set(h, []);
-  byHash.get(h).push(t);
-}
-for (const group of byHash.values()) {
-  if (group.length > 1) fail(`byte-identical test files: ${group.join(", ")}`);
-}
-
-// 8
-const DEMO_INDEX_ENTRY = /^\s*(\w+):\s*dynamic\(\(\)\s*=>\s*import\("\.\/(\w+)"\)\)/gm;
-const demoIndexFile = ["demos/index.ts", "demos/index.tsx"].find(exists);
-if (!demoIndexFile) {
-  fail("missing demos/index.ts");
-} else {
-  const entries = [...read(demoIndexFile).matchAll(DEMO_INDEX_ENTRY)];
-  if (!entries.length) {
-    fail(`${demoIndexFile}: no entries recognised, the format changed? Update DEMO_INDEX_ENTRY.`);
-  } else {
-    const keys = new Set();
-    for (const [, key, target] of entries) {
-      if (key !== target) fail(`${demoIndexFile}: "${key}" imports "./${target}"`);
-      if (keys.has(key)) fail(`${demoIndexFile}: duplicate key "${key}"`);
-      keys.add(key);
-    }
-    for (const h of hooks) {
-      if (!keys.has(h)) fail(`${demoIndexFile}: no entry for hook "${h}"`);
-    }
-    for (const k of keys) {
-      if (!hookSet.has(k)) fail(`${demoIndexFile}: entry "${k}" has no hooks/${k}.ts`);
-    }
-  }
-}
-
-// 9
-const IMPORT_SPECIFIER = /\b(?:from|import)\s*\(?\s*["']([^"']+)["']/g;
-const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
-
-function localImports(file) {
-  const result = [];
-  for (const [, spec] of stripComments(read(file)).matchAll(IMPORT_SPECIFIER)) {
-    let base;
-    if (spec.startsWith("@/")) base = spec.slice(2);
-    else if (spec.startsWith(".")) base = path.posix.join(path.posix.dirname(file), spec);
-    else continue;
-    const resolved = [".ts", ".tsx"].map((ext) => base + ext).find(exists);
-    result.push({ spec, resolved });
-  }
-  return result;
-}
-
-function shippedPaths(item) {
+// 5. Every local import of a shipped file resolves to a file shipped with the item
+//    itself or with one of its (transitive) dependencies.
+function shippedPaths(rootName) {
   const paths = new Set();
-  const seen = new Set();
-  const stack = [item];
-  while (stack.length) {
-    const current = stack.pop();
-    if (seen.has(current.name)) continue;
-    seen.add(current.name);
-    for (const f of current.files ?? []) paths.add(f.path);
-    for (const dep of current.registryDependencies ?? []) {
-      const next = byName.get(dep);
-      if (next) stack.push(next);
+  const visited = new Set();
+  const stack = [rootName];
+  while (stack.length > 0) {
+    const name = stack.pop();
+    if (visited.has(name)) continue;
+    visited.add(name);
+    const item = byName.get(name);
+    if (!item) continue;
+    for (const file of item.files) paths.add(file.path);
+    for (const url of item.registryDependencies ?? []) {
+      const dep = depName(url);
+      if (dep) stack.push(dep);
     }
   }
   return paths;
 }
 
+function stripComments(source) {
+  return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:\\])\/\/.*$/gm, "$1");
+}
+
+function localImports(source) {
+  const specs = [];
+  for (const match of stripComments(source).matchAll(
+    /(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/g,
+  )) {
+    const spec = match[1];
+    if (spec.startsWith("@/") || spec.startsWith(".")) specs.push(spec);
+  }
+  return specs;
+}
+
+function resolveLocal(fromFile, spec) {
+  const base = spec.startsWith("@/")
+    ? spec.slice(2)
+    : path.posix.join(path.posix.dirname(fromFile), spec);
+  return [base, `${base}.ts`, `${base}.tsx`, `${base}/index.ts`, `${base}/index.tsx`].find(isFile);
+}
+
 for (const item of items) {
-  const shipped = shippedPaths(item);
-  for (const file of item.files ?? []) {
-    if (!/\.tsx?$/.test(file.path) || !exists(file.path)) continue;
-    for (const { spec, resolved } of localImports(file.path)) {
-      if (!resolved) {
-        fail(`"${item.name}": ${file.path} imports "${spec}", which does not resolve to a file`);
-      } else if (!shipped.has(resolved)) {
+  const shipped = shippedPaths(item.name);
+  for (const file of item.files) {
+    if (!/\.tsx?$/.test(file.path) || typeof file.content !== "string") continue;
+    for (const spec of localImports(file.content)) {
+      const resolved = resolveLocal(file.path, spec);
+      if (!resolved) fail(item.name, `${file.path} imports "${spec}", which does not exist`);
+      else if (!shipped.has(resolved)) {
         fail(
-          `"${item.name}": ${file.path} imports ${resolved}, which is not shipped by the item or its registryDependencies`,
+          item.name,
+          `${file.path} imports ${resolved}, which is not shipped by the item or its dependencies`,
         );
       }
     }
   }
 }
 
-if (errors.length) {
-  for (const e of errors) console.error(`::error::${e}`);
-  console.error(`\n${errors.length} problem(s) found.`);
+// 6. The catalog lists the same items and never leaks file contents.
+const catalog = getRegistryCatalog();
+if (catalog.items.length !== items.length) fail("catalog", "item count differs from item payloads");
+if (catalog.items.some((item) => item.files.some((file) => "content" in file))) {
+  fail("catalog", "files must not include content");
+}
+
+// 7. Both the exact and the kebab-case URL resolve.
+for (const name of hooks) {
+  if (getRegistryItemByName(`${name}.json`)?.name !== name)
+    fail(name, `/r/${name}.json does not resolve`);
+  if (!getRegistryItemByName(`${toKebabCase(name)}.json`))
+    fail(name, "kebab-case URL does not resolve");
+}
+
+// 8. demos/index.ts has one entry per hook and each key loads its own module.
+const demoEntries = [
+  ...read("demos/index.ts").matchAll(/^\s*(\w+):\s*dynamic\(\(\)\s*=>\s*import\("\.\/(\w+)"\)\)/gm),
+];
+const demoKeys = new Set();
+for (const [, key, moduleName] of demoEntries) {
+  if (key !== moduleName) fail("demos/index.ts", `key "${key}" loads "./${moduleName}"`);
+  if (demoKeys.has(key)) fail("demos/index.ts", `duplicate entry "${key}"`);
+  demoKeys.add(key);
+}
+for (const name of hooks) {
+  if (!demoKeys.has(name)) fail("demos/index.ts", `no entry for hook "${name}"`);
+}
+for (const key of demoKeys) {
+  if (!hooks.includes(key)) fail("demos/index.ts", `entry "${key}" has no matching hook`);
+}
+
+// 9. No two test files are byte-identical (copy-paste placeholders).
+const testFiles = listFiles("tests", ".test.ts");
+const byHash = new Map();
+for (const file of testFiles) {
+  const hash = createHash("md5")
+    .update(readFileSync(path.join(ROOT, "tests", file)))
+    .digest("hex");
+  byHash.set(hash, [...(byHash.get(hash) ?? []), file]);
+}
+for (const group of byHash.values()) {
+  if (group.length > 1) fail("tests", `identical files: ${group.join(", ")}`);
+}
+
+if (problems.length > 0) {
+  for (const problem of problems) console.error(`::error::${problem}`);
+  console.error(`${problems.length} problem(s) found.`);
   process.exit(1);
 }
 
+const docs = listFiles("content/docs", ".mdx").length;
+const demos = listFiles("demos", ".tsx").length;
 console.log(
-  `OK — ${hooks.length} hooks · ${items.length} registry items · ` +
-    `docs ${docs.length} · demos ${demos.length} · tests ${tests.length} · all consistent.`,
+  `OK — ${hooks.length} hooks · ${items.length} registry items · docs ${docs} · demos ${demos} · tests ${testFiles.length} · all consistent.`,
 );

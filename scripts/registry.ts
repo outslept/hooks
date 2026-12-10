@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { appName, appUrl, registryBaseUrl } from "@/lib/shared";
+import { appName, appUrl, registryBaseUrl } from "../lib/shared.ts";
 
 const ROOT_DIR = process.cwd();
 const HOOKS_DIR = path.join(ROOT_DIR, "hooks");

@@ -372,7 +372,7 @@ Adding a hook means adding six things. The registry check fails if one is missin
 2. `tests/useThing.test.ts` - suite that fails when the hook breaks
 3. `demos/useThing.tsx` - live demo
 4. `content/docs/use-thing.mdx` - documentation page
-5. `registry.json` entry - name, description, categories, dependencies, files
+5. Registry entry - generated from the hook JSDoc and imports by `scripts/registry.ts`, nothing to add by hand
 6. `pnpm exec fumadocs-mdx` regenerates the page index
 
 Before opening a PR:
