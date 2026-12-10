@@ -116,12 +116,14 @@ function isDataTransferInvalid(
     return false;
   }
 
+  const hasExtensionRules = acceptRules.some((rule) => rule.startsWith("."));
   return items.some((item) => {
-    if (!item.type) {
-      const hasOnlyExtensionRules = acceptRules.every((r) => r.startsWith("."));
-      return !hasOnlyExtensionRules;
+    // Browsers hide file names during a drag, so a type that no MIME rule accepts may still carry an
+    // accepted extension. Marking it invalid would set dropEffect to "none" and the drop would never fire.
+    if (matchesMimeOrExtension(item.type, "", acceptRules)) {
+      return false;
     }
-    return !matchesMimeOrExtension(item.type, "", acceptRules);
+    return !hasExtensionRules;
   });
 }
 
@@ -211,12 +213,11 @@ export function useDropZone(
   }, []);
 
   const handleDragEnter = useEventCallback((event: DragEvent | ReactDragEvent) => {
-    event.preventDefault();
-    event.stopPropagation();
-
     if (optionsRef.current.disabled) {
       return;
     }
+    event.preventDefault();
+    event.stopPropagation();
 
     dragCounterRef.current += 1;
 
@@ -232,12 +233,11 @@ export function useDropZone(
   });
 
   const handleDragOver = useEventCallback((event: DragEvent | ReactDragEvent) => {
-    event.preventDefault();
-    event.stopPropagation();
-
     if (optionsRef.current.disabled) {
       return;
     }
+    event.preventDefault();
+    event.stopPropagation();
 
     if (event.dataTransfer) {
       const acceptRules = normalizeAcceptList(optionsRef.current.accept);
@@ -252,12 +252,11 @@ export function useDropZone(
   });
 
   const handleDragLeave = useEventCallback((event: DragEvent | ReactDragEvent) => {
-    event.preventDefault();
-    event.stopPropagation();
-
     if (optionsRef.current.disabled) {
       return;
     }
+    event.preventDefault();
+    event.stopPropagation();
 
     dragCounterRef.current = Math.max(0, dragCounterRef.current - 1);
 
@@ -269,16 +268,14 @@ export function useDropZone(
   });
 
   const handleDrop = useEventCallback((event: DragEvent | ReactDragEvent) => {
-    event.preventDefault();
-    event.stopPropagation();
-
-    dragCounterRef.current = 0;
-    setIsOver(false);
-    setIsInvalid(false);
-
     if (optionsRef.current.disabled) {
       return;
     }
+    event.preventDefault();
+    event.stopPropagation();
+    dragCounterRef.current = 0;
+    setIsOver(false);
+    setIsInvalid(false);
 
     const acceptRules = normalizeAcceptList(optionsRef.current.accept);
     const allowMultiple = optionsRef.current.multiple ?? true;

@@ -92,7 +92,7 @@ describe("useDropZone", () => {
 
     const { result, act } = await renderHook(() =>
       useDropZone({
-        accept: ["image/*", ".pdf"],
+        accept: ["image/*", "application/pdf"],
         multiple: false,
         preventDefaultForUnhandled: true,
         onDrop,
@@ -205,5 +205,65 @@ describe("useDropZone", () => {
     expect(result.current.isOver).toBe(false);
     expect(onDragEnter).not.toHaveBeenCalled();
     expect(onDrop).not.toHaveBeenCalled();
+  });
+
+  it("does not flag files as invalid during a drag when accept lists only extensions", async () => {
+    const onDrop = vi.fn();
+    const onDropRejected = vi.fn();
+    const { result, act } = await renderHook(() =>
+      useDropZone({ accept: ".pdf", onDrop, onDropRejected }),
+    );
+    const pdfFile = new File(["doc"], "manual.pdf", { type: "application/pdf" });
+    const txtFile = new File(["txt"], "notes.txt", { type: "text/plain" });
+    await act(async () => {
+      result.current.getRootProps().onDragEnter(
+        new DragEvent("dragenter", {
+          bubbles: true,
+          cancelable: true,
+          dataTransfer: createDataTransfer([pdfFile]),
+        }) as unknown as React.DragEvent<HTMLElement>,
+      );
+    });
+    expect(result.current.isOver).toBe(true);
+    expect(result.current.isInvalid).toBe(false);
+    await act(async () => {
+      result.current.getRootProps().onDrop(
+        new DragEvent("drop", {
+          bubbles: true,
+          cancelable: true,
+          dataTransfer: createDataTransfer([pdfFile]),
+        }) as unknown as React.DragEvent<HTMLElement>,
+      );
+    });
+    expect(onDrop).toHaveBeenCalledWith([pdfFile], expect.any(DragEvent));
+    await act(async () => {
+      result.current.getRootProps().onDrop(
+        new DragEvent("drop", {
+          bubbles: true,
+          cancelable: true,
+          dataTransfer: createDataTransfer([txtFile]),
+        }) as unknown as React.DragEvent<HTMLElement>,
+      );
+    });
+    expect(onDropRejected).toHaveBeenCalledWith([txtFile], expect.any(DragEvent));
+  });
+
+  it("leaves drag events untouched when disabled so the browser keeps its default handling", async () => {
+    const { result, act } = await renderHook(() => useDropZone({ disabled: true }));
+    const dt = createDataTransfer([new File(["a"], "a.txt", { type: "text/plain" })]);
+    const dragEnter = new DragEvent("dragenter", {
+      bubbles: true,
+      cancelable: true,
+      dataTransfer: dt,
+    });
+    const drop = new DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: dt });
+    await act(async () => {
+      result.current
+        .getRootProps()
+        .onDragEnter(dragEnter as unknown as React.DragEvent<HTMLElement>);
+      result.current.getRootProps().onDrop(drop as unknown as React.DragEvent<HTMLElement>);
+    });
+    expect(dragEnter.defaultPrevented).toBe(false);
+    expect(drop.defaultPrevented).toBe(false);
   });
 });
