@@ -1,18 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "@/lib/cn";
-import { Check, CheckSquare, Minus, RotateCcw, Square } from "lucide-react";
-
+import { CheckSquare, Minus, RotateCcw, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import {
+  DemoChip,
+  DemoPanel,
+  DemoSegmented,
+  DemoStats,
+  type DemoSegmentedOption,
+} from "@/components/demo-kit";
 import { useSelection } from "@/hooks/useSelection";
 
 const FILES = ["useSelection.ts", "useBoolean.ts", "useStorage.ts", "useMedia.ts"] as const;
-
 type FileItem = (typeof FILES)[number];
-const MODES = ["multi", "single"] as const;
-type SelectionMode = (typeof MODES)[number];
+
+type SelectionMode = "multi" | "single";
+const MODES: readonly DemoSegmentedOption<SelectionMode>[] = [
+  { label: "multi", value: "multi" },
+  { label: "single", value: "single" },
+];
 
 export default function UseSelectionDemo() {
   const [mode, setMode] = useState<SelectionMode>("multi");
@@ -34,86 +42,45 @@ export default function UseSelectionDemo() {
     multiple,
   });
 
+  const handleModeChange = (next: SelectionMode) => {
+    setMode(next);
+    if (next === "single" && selectedKeys.length > 1) {
+      setSelectedKeys([selectedKeys[0]]);
+    }
+  };
+
+  const serialized =
+    selectedKeys.length > 0 ? `[ ${selectedKeys.map((k) => `"${k}"`).join(", ")} ]` : "[]";
+  const state = isAllSelected ? "all" : isNoneSelected ? "none" : "partial";
+
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between">
-          <div
-            role="group"
-            aria-label="Selection mode"
-            className="inline-flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {MODES.map((m) => {
-              const active = mode === m;
-              return (
-                <button
-                  key={m}
-                  type="button"
-                  onClick={() => {
-                    setMode(m);
-                    if (m === "single" && selectedKeys.length > 1) {
-                      setSelectedKeys([selectedKeys[0]]);
-                    }
-                  }}
-                  className={cn(
-                    "rounded-[3px] px-2 py-0.5 font-mono text-2xs font-medium capitalize transition-all",
-                    active
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {m}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-2 rounded-md border border-border-subtle bg-subtle/35 p-2.5">
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="Selection mode"
+          options={MODES}
+          value={mode}
+          onChange={handleModeChange}
+        />
+        <DemoPanel className="flex flex-col gap-2.5">
           <div className="grid grid-cols-2 gap-1.5">
-            {FILES.map((file) => {
-              const checked = isSelected(file);
-              return (
-                <button
-                  key={file}
-                  type="button"
-                  onClick={() => toggle(file)}
-                  className={cn(
-                    "inline-flex items-center gap-1.5 rounded-sm border px-2 py-1.5 font-mono text-2xs font-medium transition-all active:scale-[0.98]",
-                    checked
-                      ? "border-primary/40 bg-primary/10 text-primary shadow-control"
-                      : "border-border-subtle bg-card/80 text-muted-foreground hover:bg-control hover:text-foreground",
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "flex size-3.5 shrink-0 items-center justify-center rounded-[3px] border transition-colors",
-                      checked
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border bg-subtle/60",
-                    )}
-                  >
-                    {checked && <Check className="size-2.5" />}
-                  </span>
-                  <span className="truncate">{file}</span>
-                </button>
-              );
-            })}
+            {FILES.map((file) => (
+              <DemoChip key={file} pressed={isSelected(file)} onClick={() => toggle(file)}>
+                <span className="truncate">{file}</span>
+              </DemoChip>
+            ))}
           </div>
-
-          <div className="flex items-center justify-between border-t border-border-subtle pt-2 font-mono text-3xs tabular-nums text-muted-foreground">
-            <span className="truncate">
-              {selectedKeys.length > 0
-                ? `[ ${selectedKeys.map((k) => `"${k}"`).join(", ")} ]`
-                : "[]"}
-            </span>
-            <span className="shrink-0 pl-2">
-              <strong className="text-foreground">{selectedKeys.length}</strong>/{FILES.length}
-            </span>
-          </div>
-        </div>
+          <p className="truncate border-t border-border pt-2.5 font-mono text-2xs text-muted-foreground">
+            {serialized}
+          </p>
+        </DemoPanel>
       </CardContent>
-
+      <DemoStats
+        items={[
+          { label: "selected", value: `${selectedKeys.length} / ${FILES.length}` },
+          { label: "state", value: state },
+        ]}
+      />
       <CardFooter className="border-t">
         <Button
           variant="primary"
@@ -123,7 +90,7 @@ export default function UseSelectionDemo() {
           disabled={!multiple}
           className="flex-1"
         >
-          Toggle All
+          Toggle all
         </Button>
         <Button
           variant="secondary"

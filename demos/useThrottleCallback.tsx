@@ -1,43 +1,27 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { cn } from "@/lib/cn";
+import { useState } from "react";
 import { RotateCcw, Zap } from "lucide-react";
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import {
+  DemoLabel,
+  DemoMeter,
+  DemoPanel,
+  DemoSegmented,
+  DemoStats,
+  useMeterAnimation,
+} from "@/components/demo-kit";
 import { useThrottleCallback } from "@/hooks/useThrottleCallback";
 
-const WAIT_OPTIONS = [300, 600, 1000] as const;
+const WAIT_OPTIONS = [300, 600, 1000].map((ms) => ({ label: `${ms}ms`, value: ms }));
 
 export default function UseThrottleCallbackDemo() {
-  const [wait, setWait] = useState<number>(600);
+  const [wait, setWait] = useState(600);
   const [rawClicks, setRawClicks] = useState(0);
   const [throttledRuns, setThrottledRuns] = useState(0);
   const [isPending, setIsPending] = useState(false);
-
-  const barRef = useRef<HTMLDivElement>(null);
-  const barAnimRef = useRef<Animation | null>(null);
-
-  const animateCooldownBar = (duration: number) => {
-    const bar = barRef.current;
-    if (!bar) return;
-    barAnimRef.current?.cancel();
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-    barAnimRef.current = bar.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], {
-      duration,
-      easing: "linear",
-    });
-  };
-
-  const stopCooldownBar = () => {
-    barAnimRef.current?.cancel();
-  };
+  const { fillRef, play, cancel: stopCooldownBar } = useMeterAnimation();
 
   const throttledIncrement = useThrottleCallback(
     () => {
@@ -55,7 +39,7 @@ export default function UseThrottleCallbackDemo() {
     const pendingNow = throttledIncrement.isPending();
     setIsPending(pendingNow);
     if (pendingNow) {
-      animateCooldownBar(wait);
+      play(1, 0, wait);
     }
   };
 
@@ -81,74 +65,45 @@ export default function UseThrottleCallbackDemo() {
 
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between">
-          <div
-            role="group"
-            aria-label="Throttle interval"
-            className="inline-flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {WAIT_OPTIONS.map((ms) => {
-              const active = wait === ms;
-              return (
-                <button
-                  key={ms}
-                  type="button"
-                  onClick={() => {
-                    handleCancel();
-                    setWait(ms);
-                  }}
-                  className={cn(
-                    "rounded-[3px] px-1.5 py-0.5 font-mono text-2xs font-medium tabular-nums transition-all",
-                    active
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {ms}ms
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-3 rounded-md border border-border-subtle bg-subtle/35 p-3">
-          <div className="grid grid-cols-2 divide-x divide-border-subtle">
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="Throttle interval"
+          options={WAIT_OPTIONS}
+          value={wait}
+          onChange={(ms) => {
+            handleCancel();
+            setWait(ms);
+          }}
+        />
+        <DemoPanel className="flex flex-col gap-3">
+          <div className="grid grid-cols-2 divide-x divide-border">
             <div className="flex flex-col pr-3">
-              <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-                Raw Calls
-              </span>
+              <DemoLabel>raw calls</DemoLabel>
               <span className="font-mono text-2xl font-bold tabular-nums text-foreground">
                 {rawClicks}
               </span>
             </div>
             <div className="flex flex-col pl-3">
-              <span className="font-mono text-3xs tracking-wider text-primary uppercase">
-                Executed
-              </span>
-              <span className="font-mono text-2xl font-bold tabular-nums text-primary">
+              <DemoLabel>executed</DemoLabel>
+              <span className="font-mono text-2xl font-bold tabular-nums text-foreground">
                 {throttledRuns}
               </span>
             </div>
           </div>
-
-          <div className="flex flex-col gap-1.5">
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-subtle">
-              <div ref={barRef} className="h-full w-full origin-left scale-x-0 bg-primary" />
-            </div>
-            <div className="flex items-center justify-between font-mono text-3xs tabular-nums text-muted-foreground">
-              <span>window: {wait}ms</span>
-              <span>suppressed: {Math.max(0, rawClicks - throttledRuns)}</span>
-            </div>
-          </div>
-        </div>
+          <DemoMeter fillRef={fillRef} />
+        </DemoPanel>
       </CardContent>
-
+      <DemoStats
+        items={[
+          { label: "window", value: `${wait}ms` },
+          { label: "suppressed", value: Math.max(0, rawClicks - throttledRuns) },
+        ]}
+      />
       <CardFooter className="border-t">
         <Button
           variant="primary"
           size="compact"
-          leadingIcon={<Zap />}
+          leadingIcon={Zap}
           onClick={handleTrigger}
           className="flex-1"
         >
