@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useEventCallback } from "./useEventCallback";
 
 /** Accepted initializer formats for URL search parameters. */
@@ -88,20 +88,26 @@ export function useUrlSearchParams(
   const { historyMode = "replace", initialValue } = options;
 
   const [rawSearch, setRawSearch] = useState<string>(() => readWindowSearch(initialValue));
+  // Tracks the newest query string so consecutive updaters compose instead of reading a stale render.
+  const latestSearchRef = useRef(rawSearch);
+  const commitSearch = useCallback((next: string) => {
+    latestSearchRef.current = next;
+    setRawSearch(next);
+  }, []);
 
-  const params = new URLSearchParams(rawSearch);
+  const params = useMemo(() => new URLSearchParams(rawSearch), [rawSearch]);
 
   const setParams = useEventCallback(
     (
       nextInit: SetUrlSearchParamsAction,
       overrideOptions?: { historyMode?: "push" | "replace" },
     ) => {
-      const currentParams = new URLSearchParams(rawSearch);
+      const currentParams = new URLSearchParams(latestSearchRef.current);
       const resolvedInit = typeof nextInit === "function" ? nextInit(currentParams) : nextInit;
       const nextParams = createSearchParams(resolvedInit);
       const nextSearchString = nextParams.toString();
 
-      setRawSearch(nextSearchString);
+      commitSearch(nextSearchString);
 
       if (typeof window !== "undefined") {
         const mode = overrideOptions?.historyMode ?? historyMode;
@@ -124,8 +130,8 @@ export function useUrlSearchParams(
     if (typeof window === "undefined") {
       return;
     }
-    setRawSearch(window.location.search.replace(/^\?/, ""));
-  }, []);
+    commitSearch(window.location.search.replace(/^\?/, ""));
+  }, [commitSearch]);
 
   useEffect(() => {
     if (typeof window === "undefined") {
