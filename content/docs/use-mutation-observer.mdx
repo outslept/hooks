@@ -78,4 +78,6 @@ useMutationObserver(
 
 Configuration options extending standard `MutationObserverInit` with an `enabled` flag.
 
+When none of `attributes`, `childList` or `characterData` is set, the hook observes attributes and child nodes, so `{ subtree: true }` alone watches a whole subtree. Setting any of them turns this default off, even to `false`: `{ childList: false }` observes nothing. `attributeFilter`, `attributeOldValue` and `characterDataOldValue` imply their mutation type.
+
 <AutoTypeTable path="./hooks/useMutationObserver.ts" name="UseMutationObserverOptions" />
