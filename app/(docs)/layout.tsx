@@ -1,5 +1,16 @@
-import { DocSidebar } from "@/components/doc-sidebar";
+import { DocSidebar, type GuideLink } from "@/components/doc-sidebar";
 import { getHookGroups } from "@/lib/hook-index";
+import { gitConfig } from "@/lib/shared";
+
+const guide: GuideLink[] = [
+  { label: "overview", href: "/" },
+  { label: "llms.txt", href: "/llms.txt" },
+  {
+    label: "github",
+    href: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
+    external: true,
+  },
+];
 
 export default function Layout({ children }: LayoutProps<"/">) {
   return (
@@ -11,7 +22,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
         skip to content
       </a>
       <div className="flex flex-1 flex-col lg:flex-row">
-        <DocSidebar groups={getHookGroups()} />
+        <DocSidebar groups={getHookGroups()} guide={guide} />
         <main id="main" className="min-w-0 flex-1 pt-(--doc-page-top) pb-16">
           {children}
         </main>
