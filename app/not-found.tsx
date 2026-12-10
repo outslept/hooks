@@ -9,14 +9,13 @@ export default function NotFound() {
         <h1 className="font-sans text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           Page not found
         </h1>
-
         <p className="mt-2.5 text-ui leading-relaxed text-muted-foreground">
           The hook or documentation page you are looking for doesn&apos;t exist, was renamed, or has
           been moved.
         </p>
 
-        <div className="mt-6 w-full overflow-hidden rounded-lg border border-default bg-code text-left font-mono text-xs shadow-2xs">
-          <div className="flex items-center justify-between border-b border-subtle bg-code-header px-3.5 py-2 text-2xs text-muted-foreground">
+        <div className="mt-6 w-full overflow-hidden rounded-lg border border-border bg-code text-left font-mono text-xs shadow-2xs">
+          <div className="flex items-center justify-between border-b border-border-subtle bg-code-header px-3.5 py-2 text-2xs text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <Terminal className="size-3" />
               registry
@@ -25,7 +24,7 @@ export default function NotFound() {
           </div>
           <div className="space-y-1.5 p-3.5 leading-relaxed">
             <div className="text-muted-foreground">
-              <span className="select-none text-secondary">$ </span>
+              <span className="select-none text-muted-foreground/60">$ </span>
               npx shadcn@latest list @ohooks
             </div>
             <div className="text-destructive">
@@ -38,7 +37,6 @@ export default function NotFound() {
           <Button variant="primary" leadingIcon={<ArrowLeft />} render={<Link href="/" />}>
             Back to Docs
           </Button>
-
           <Button variant="secondary" leadingIcon={<BookOpen />} render={<Link href="/llms.txt" />}>
             llms.txt
           </Button>
