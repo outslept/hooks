@@ -685,7 +685,7 @@ html {
         box-shadow: 0 0 0 2px var(--ring-focus);
       }
     }
-    & :is(p, li, h3, h4, a, strong, em, blockquote) > code:not(:where(.not-prose *)) {
+    & :is(p, li, h3, h4, a, strong, em, blockquote, th, td) > code:not(:where(.not-prose *)) {
       padding: 0.1em 0.5ch;
       border: 1px solid var(--border-default);
       background: var(--surface-subtle);

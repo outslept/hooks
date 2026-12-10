@@ -1,10 +1,11 @@
 import * as React from "react";
-import defaultMdxComponents from "fumadocs-ui/mdx";
+import Link from "fumadocs-core/link";
 import type { MDXComponents } from "mdx/types";
 import { AutoTypeTable, type AutoTypeTableProps } from "@/components/ui/auto-type-table";
 import { HookInstallation } from "@/components/hook-installation";
 import { DocFigure, DocFigureRow, DocFigureRows, DocSection } from "@/components/doc";
 import { HookPreview } from "@/components/hook-preview";
+import { DocHeading, DocTable } from "@/components/doc-markdown";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -15,6 +16,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Callout } from "@/components/ui/callout";
 import { CodeBlock } from "@/components/ui/code-block";
 import {
   Step,
@@ -29,7 +31,11 @@ import { TypeTable } from "@/components/ui/type-table";
 
 export function getMDXComponents(components?: MDXComponents) {
   return {
-    ...defaultMdxComponents,
+    a: Link,
+    h3: (props: React.ComponentProps<"h3">) => <DocHeading as="h3" {...props} />,
+    h4: (props: React.ComponentProps<"h4">) => <DocHeading as="h4" {...props} />,
+    table: DocTable,
+    Callout,
     HookInstallation,
     HookPreview,
     DocSection,

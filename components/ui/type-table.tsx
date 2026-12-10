@@ -125,7 +125,7 @@ function TypeRow({ name, field }: { name: string; field: TypeNode }) {
           )}
         </div>
         {field.description && (
-          <div className="prose-no-margin text-xs leading-relaxed text-muted-foreground">
+          <div className="text-xs leading-relaxed text-muted-foreground [&>:first-child]:mt-0 [&>:last-child]:mb-0">
             {renderInlineCode(field.description)}
           </div>
         )}
