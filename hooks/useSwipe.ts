@@ -113,6 +113,9 @@ export function useSwipe(
         return;
       }
 
+      if (event.button !== 0 && event.pointerType === "mouse") {
+        return;
+      }
       activePointerIdRef.current = event.pointerId;
       startCoordsRef.current = { x: event.clientX, y: event.clientY };
 
@@ -161,7 +164,9 @@ export function useSwipe(
       }
 
       activePointerIdRef.current = null;
-      const finalDirection = latestStateRef.current.direction;
+      // A cancelled gesture (scroll takeover, system interruption) is not a completed swipe.
+      const finalDirection =
+        event.type === "pointercancel" ? "none" : latestStateRef.current.direction;
 
       const endState: SwipeState = {
         ...latestStateRef.current,
@@ -195,6 +200,10 @@ export function useSwipe(
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerup", handlePointerUpOrCancel);
       window.removeEventListener("pointercancel", handlePointerUpOrCancel);
+      // Disabling the hook or swapping the target mid-gesture must not leave isSwiping stuck on true.
+      if (activePointerIdRef.current !== null) {
+        setState({ ...latestStateRef.current, isSwiping: false });
+      }
       activePointerIdRef.current = null;
     };
   }, [target, enabled, threshold, preventDefault, optionsRef]);

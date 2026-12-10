@@ -267,6 +267,10 @@ export function usePointerDrag(
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerup", handlePointerUpOrCancel);
       window.removeEventListener("pointercancel", handlePointerUpOrCancel);
+      // Disabling the hook or swapping the target mid-gesture must not leave isDragging stuck on true.
+      if (activePointerIdRef.current !== null && hasExceededThresholdRef.current) {
+        setDragState({ ...latestStateRef.current, isDragging: false, movementX: 0, movementY: 0 });
+      }
       activePointerIdRef.current = null;
       hasExceededThresholdRef.current = false;
       restoreUserSelect();
