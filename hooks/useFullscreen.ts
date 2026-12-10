@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { EventListenerTarget } from "./useEventListener";
+import { useIsomorphicLayoutEffect } from "./useIsomorphicLayoutEffect";
 import { useLatest } from "./useLatest";
 import { resolveTargetElement } from "@/lib/event-target";
 
@@ -70,6 +71,14 @@ function checkIsSupported(): boolean {
   );
 }
 
+function subscribeNever(): () => void {
+  return () => {};
+}
+
+function getServerSupported(): boolean {
+  return false;
+}
+
 function isTargetCurrentlyFullscreen(
   target: EventListenerTarget<HTMLElement> | undefined,
 ): boolean {
@@ -99,11 +108,16 @@ export function useFullscreen(
   options: UseFullscreenOptions = {},
 ): UseFullscreenReturn {
   const optionsRef = useLatest(options);
-  const isSupported = checkIsSupported();
+  const isSupported = useSyncExternalStore(subscribeNever, checkIsSupported, getServerSupported);
 
   const [isFullscreen, setIsFullscreen] = useState<boolean>(() =>
     isTargetCurrentlyFullscreen(target),
   );
+  const isFullscreenRef = useRef(isFullscreen);
+  useIsomorphicLayoutEffect(() => {
+    isFullscreenRef.current = isFullscreen;
+  }, [isFullscreen]);
+
   const [prevTarget, setPrevTarget] = useState<EventListenerTarget<HTMLElement> | undefined>(
     target,
   );
@@ -123,16 +137,17 @@ export function useFullscreen(
 
     const handleChange = () => {
       const nextIsFullscreen = isTargetCurrentlyFullscreen(target);
-      setIsFullscreen((prev) => {
-        if (prev !== nextIsFullscreen) {
-          if (nextIsFullscreen) {
-            optionsRef.current.onEnter?.();
-          } else {
-            optionsRef.current.onExit?.();
-          }
-        }
-        return nextIsFullscreen;
-      });
+      // The ref is updated synchronously so repeated events in one batch fire each callback once.
+      if (isFullscreenRef.current === nextIsFullscreen) {
+        return;
+      }
+      isFullscreenRef.current = nextIsFullscreen;
+      setIsFullscreen(nextIsFullscreen);
+      if (nextIsFullscreen) {
+        optionsRef.current.onEnter?.();
+      } else {
+        optionsRef.current.onExit?.();
+      }
     };
 
     const events = [
