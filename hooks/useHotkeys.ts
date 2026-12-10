@@ -140,6 +140,10 @@ function isEditableElement(target: EventTarget | null): boolean {
   );
 }
 
+function isSymbolKey(key: string | null): boolean {
+  return key !== null && key.length === 1 && !/[\p{L}\p{N}\s]/u.test(key);
+}
+
 export function matchesHotkey(
   hotkey: string | ParsedHotkey,
   event: KeyboardEvent,
@@ -155,7 +159,8 @@ export function matchesHotkey(
   if (event.metaKey !== expectMeta) {
     return false;
   }
-  if (event.shiftKey !== parsed.shift) {
+  // Symbols such as "?" or "!" usually need Shift to be typed, so Shift is not part of the combo for them.
+  if (event.shiftKey !== parsed.shift && !(event.shiftKey && isSymbolKey(parsed.key))) {
     return false;
   }
   if (event.altKey !== parsed.alt) {
@@ -211,7 +216,9 @@ export function useHotkeys(
   } = options;
 
   const callbackRef = useLatest(callback);
-  const keysString = typeof keys === "string" ? keys : keys.join(",");
+  const keysRef = useLatest(keys);
+  // Arrays are keyed by their JSON form so a combo that contains a comma is never re-split.
+  const keysKey = typeof keys === "string" ? `s:${keys}` : `a:${JSON.stringify(keys)}`;
 
   useEffect(() => {
     if (!enabled || typeof window === "undefined") {
@@ -223,8 +230,9 @@ export function useHotkeys(
       return;
     }
 
-    const combos = keysString
-      .split(",")
+    const keyList = keysRef.current;
+    const combos = (typeof keyList === "string" ? keyList.split(",") : keyList)
+
       .map((c) => c.trim())
       .filter(Boolean)
       .map(parseHotkey);
@@ -264,7 +272,8 @@ export function useHotkeys(
     };
   }, [
     enabled,
-    keysString,
+    keysKey,
+    keysRef,
     preventDefault,
     stopPropagation,
     enableOnFormTags,

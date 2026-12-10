@@ -153,4 +153,18 @@ describe("useHotkeys", () => {
     window.dispatchEvent(new KeyboardEvent("keyup", { key: "b", ctrlKey: true }));
     expect(callback).toHaveBeenCalledTimes(1);
   });
+
+  it("matches symbol keys that need Shift but still treats Shift as significant for letters", () => {
+    const question = new KeyboardEvent("keydown", { key: "?", shiftKey: true });
+    expect(matchesHotkey("?", question)).toBe(true);
+    const shiftedLetter = new KeyboardEvent("keydown", { key: "k", shiftKey: true });
+    expect(matchesHotkey("k", shiftedLetter)).toBe(false);
+  });
+
+  it("keeps array combos that contain a comma intact", async () => {
+    const callback = vi.fn();
+    await renderHook(() => useHotkeys(["ctrl+,"], callback));
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: ",", ctrlKey: true }));
+    expect(callback).toHaveBeenCalledTimes(1);
+  });
 });
