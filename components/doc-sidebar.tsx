@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Dialog } from "@base-ui/react/dialog";
 import { Menu, X } from "lucide-react";
+import { DocSidebarTools } from "@/components/doc-sidebar-tools";
 import type { HookGroup } from "@/lib/hook-index";
 
 const rowClass = [
@@ -124,6 +125,7 @@ function SidebarPanel({ groups, onNavigate }: SidebarPanelProps) {
           ))
         )}
       </nav>
+      <DocSidebarTools onAction={onNavigate} />
     </div>
   );
 }
