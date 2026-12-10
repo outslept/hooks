@@ -133,4 +133,27 @@ describe("useRovingTabIndex", () => {
     });
     expect(result.current.activeIndex).toBe(1);
   });
+
+  it("ignores navigation keys pressed with modifiers", async () => {
+    const { result, act } = await renderHook(() =>
+      useRovingTabIndex({ defaultActiveIndex: 0, orientation: "horizontal", loop: true }),
+    );
+    const btn0 = document.createElement("button");
+    const btn1 = document.createElement("button");
+    document.body.append(btn0, btn1);
+    result.current.getItemProps(0).ref(btn0);
+    result.current.getItemProps(1).ref(btn1);
+    const preventDefault = vi.fn();
+    await act(async () => {
+      for (const modifier of ["altKey", "ctrlKey", "metaKey", "shiftKey"]) {
+        result.current.getItemProps(0).onKeyDown({
+          key: "ArrowRight",
+          [modifier]: true,
+          preventDefault,
+        } as unknown as ReactKeyboardEvent<HTMLElement>);
+      }
+    });
+    expect(preventDefault).not.toHaveBeenCalled();
+    expect(result.current.activeIndex).toBe(0);
+  });
 });
