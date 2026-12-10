@@ -1,4 +1,5 @@
-import { useAsyncTask, type AsyncTaskContext } from "@/hooks/useAsyncTask";
+import { useAsyncTask } from "@/hooks/useAsyncTask";
+import type { AsyncTaskContext } from "@/hooks/useAsyncTask";
 import { describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

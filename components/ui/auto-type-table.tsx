@@ -1,14 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
-import {
-  createGenerator,
-  type DocEntry,
-  type GeneratedDoc,
-  type GenerateOptions,
-  type Generator,
-  type RawTag,
+import { createGenerator } from "fumadocs-typescript";
+import type {
+  DocEntry,
+  GeneratedDoc,
+  GenerateOptions,
+  Generator,
+  RawTag,
 } from "fumadocs-typescript";
-import { TypeTable, type ParameterNode, type TypeNode } from "@/components/ui/type-table";
+import { TypeTable } from "@/components/ui/type-table";
+import type { ParameterNode, TypeNode } from "@/components/ui/type-table";
 import "server-only";
 
 let generatorInstance: Generator | undefined;

@@ -1,4 +1,5 @@
-import { useSwipe, type UseSwipeOptions } from "@/hooks/useSwipe";
+import { useSwipe } from "@/hooks/useSwipe";
+import type { UseSwipeOptions } from "@/hooks/useSwipe";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

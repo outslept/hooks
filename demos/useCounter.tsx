@@ -2,13 +2,8 @@
 import { useState } from "react";
 import { MinusIcon, PlusIcon, RotateCcwIcon } from "lucide-react";
 import { useCounter } from "@/hooks/useCounter";
-import {
-  DemoMeter,
-  DemoPanel,
-  DemoSegmented,
-  type DemoSegmentedOption,
-  DemoStats,
-} from "@/components/demo-kit";
+import { DemoMeter, DemoPanel, DemoSegmented, DemoStats } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 

@@ -1,4 +1,5 @@
-import { type SetStateAction, useState } from "react";
+import { useState } from "react";
+import type { SetStateAction } from "react";
 import { useEventCallback } from "./useEventCallback";
 
 export interface UseCounterOptions {

@@ -3,13 +3,8 @@
 import { useRef, useState } from "react";
 import { MousePointerIcon } from "lucide-react";
 import { useHover } from "@/hooks/useHover";
-import {
-  DemoLabel,
-  DemoScreen,
-  DemoSegmented,
-  DemoStats,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoLabel, DemoScreen, DemoSegmented, DemoStats } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 

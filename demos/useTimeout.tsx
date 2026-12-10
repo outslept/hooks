@@ -12,8 +12,8 @@ import {
   DemoSegmented,
   useMeterAnimation,
   usePulse,
-  type DemoSegmentedOption,
 } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { useTimeout } from "@/hooks/useTimeout";
 
 const DELAY_OPTIONS: readonly DemoSegmentedOption<number | null>[] = [

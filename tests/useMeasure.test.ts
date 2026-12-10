@@ -1,4 +1,5 @@
-import { useMeasure, type UseMeasureOptions } from "@/hooks/useMeasure";
+import { useMeasure } from "@/hooks/useMeasure";
+import type { UseMeasureOptions } from "@/hooks/useMeasure";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

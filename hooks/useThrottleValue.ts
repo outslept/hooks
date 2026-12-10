@@ -1,9 +1,6 @@
 import { useState } from "react";
-import {
-  type ThrottledFunction,
-  type ThrottleOptions,
-  useThrottleCallback,
-} from "./useThrottleCallback";
+import { useThrottleCallback } from "./useThrottleCallback";
+import type { ThrottledFunction, ThrottleOptions } from "./useThrottleCallback";
 import { useUpdateEffect } from "./useUpdateEffect";
 
 /**

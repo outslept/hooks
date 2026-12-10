@@ -2,13 +2,8 @@
 
 import { useRef, useState, useSyncExternalStore } from "react";
 import { Lock, Unlock } from "lucide-react";
-import {
-  DemoReadout,
-  DemoSegmented,
-  DemoStats,
-  usePulse,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoReadout, DemoSegmented, DemoStats, usePulse } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

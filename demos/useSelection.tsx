@@ -4,13 +4,8 @@ import { useState } from "react";
 import { CheckSquare, Minus, RotateCcw, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import {
-  DemoChip,
-  DemoPanel,
-  DemoSegmented,
-  DemoStats,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoChip, DemoPanel, DemoSegmented, DemoStats } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { useSelection } from "@/hooks/useSelection";
 
 const FILES = ["useSelection.ts", "useBoolean.ts", "useStorage.ts", "useMedia.ts"] as const;

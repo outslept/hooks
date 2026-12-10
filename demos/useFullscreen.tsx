@@ -3,12 +3,8 @@
 import { useRef, useState } from "react";
 import { MaximizeIcon, MinimizeIcon } from "lucide-react";
 import { useFullscreen } from "@/hooks/useFullscreen";
-import {
-  DemoReadout,
-  DemoSegmented,
-  DemoStats,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoReadout, DemoSegmented, DemoStats } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 

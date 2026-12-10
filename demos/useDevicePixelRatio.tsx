@@ -1,13 +1,8 @@
 "use client";
 import { useState } from "react";
 import { useDevicePixelRatio } from "@/hooks/useDevicePixelRatio";
-import {
-  DemoLabel,
-  DemoPanel,
-  DemoReadout,
-  DemoSegmented,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoLabel, DemoPanel, DemoReadout, DemoSegmented } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Card, CardContent } from "@/components/ui/card";
 
 const SIZE_OPTIONS: DemoSegmentedOption<number>[] = [

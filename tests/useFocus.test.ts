@@ -1,4 +1,5 @@
-import { useFocus, type UseFocusOptions } from "@/hooks/useFocus";
+import { useFocus } from "@/hooks/useFocus";
+import type { UseFocusOptions } from "@/hooks/useFocus";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

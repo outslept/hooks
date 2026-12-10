@@ -3,7 +3,8 @@
 import * as React from "react";
 import { cva } from "class-variance-authority";
 import { cn } from "@/lib/cn";
-import { useSize, type SizeStep } from "@/context/size-context";
+import { useSize } from "@/context/size-context";
+import type { SizeStep } from "@/context/size-context";
 
 export const inputShellVariants = cva(
   [

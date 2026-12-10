@@ -3,13 +3,8 @@
 import { useState } from "react";
 import { PlusIcon, Redo2Icon, RotateCcwIcon, Trash2Icon, Undo2Icon } from "lucide-react";
 import { useHistoryState } from "@/hooks/useHistoryState";
-import {
-  DemoLabel,
-  DemoPanel,
-  DemoSegmented,
-  DemoStats,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoLabel, DemoPanel, DemoSegmented, DemoStats } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";

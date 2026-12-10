@@ -1,4 +1,5 @@
-import { type RefCallback, useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import type { RefCallback } from "react";
 import { useIsomorphicLayoutEffect } from "./useIsomorphicLayoutEffect";
 
 export interface MeasureRect {

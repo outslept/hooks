@@ -2,7 +2,8 @@
 import * as React from "react";
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 import { cn } from "@/lib/cn";
-import { useSize, type SizeStep } from "@/context/size-context";
+import { useSize } from "@/context/size-context";
+import type { SizeStep } from "@/context/size-context";
 import type { IconComponent } from "@/components/ui/icon";
 
 export type StepStatus = "complete" | "active" | "pending";

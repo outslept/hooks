@@ -1,4 +1,5 @@
-import { useMutationObserver, type UseMutationObserverOptions } from "@/hooks/useMutationObserver";
+import { useMutationObserver } from "@/hooks/useMutationObserver";
+import type { UseMutationObserverOptions } from "@/hooks/useMutationObserver";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

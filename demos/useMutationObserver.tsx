@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { Code2, Plus } from "lucide-react";
-import { DemoSegmented, usePulse, type DemoSegmentedOption } from "@/components/demo-kit";
+import { DemoSegmented, usePulse } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { useMutationObserver } from "@/hooks/useMutationObserver";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

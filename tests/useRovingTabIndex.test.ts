@@ -1,4 +1,5 @@
-import { useRovingTabIndex, type UseRovingTabIndexOptions } from "@/hooks/useRovingTabIndex";
+import { useRovingTabIndex } from "@/hooks/useRovingTabIndex";
+import type { UseRovingTabIndexOptions } from "@/hooks/useRovingTabIndex";
 import type { FocusEvent as ReactFocusEvent, KeyboardEvent as ReactKeyboardEvent } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";

@@ -1,9 +1,6 @@
 import { useState } from "react";
-import {
-  type DebouncedFunction,
-  type DebounceOptions,
-  useDebounceCallback,
-} from "./useDebounceCallback";
+import { useDebounceCallback } from "./useDebounceCallback";
+import type { DebouncedFunction, DebounceOptions } from "./useDebounceCallback";
 import { useUpdateEffect } from "./useUpdateEffect";
 
 /**

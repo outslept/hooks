@@ -1,10 +1,8 @@
 import { HighlightedCode } from "@/components/highlighted-code";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Steps, Step } from "@/components/ui/steps";
-import {
-  HookInstallationCli,
-  type PackageManagerCommand,
-} from "@/components/hook-installation-cli";
+import { HookInstallationCli } from "@/components/hook-installation-cli";
+import type { PackageManagerCommand } from "@/components/hook-installation-cli";
 import { getRegistryItemByName } from "@/lib/registry";
 import { registryBaseUrl as defaultRegistryBaseUrl } from "@/lib/shared";
 

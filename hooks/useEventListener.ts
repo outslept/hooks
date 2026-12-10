@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLatest } from "./useLatest";
-import { resolveTargetElement, type EventListenerTarget } from "@/lib/event-target";
+import { resolveTargetElement } from "@/lib/event-target";
+import type { EventListenerTarget } from "@/lib/event-target";
 
 export type { EventListenerTarget };
 

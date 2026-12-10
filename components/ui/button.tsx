@@ -3,8 +3,10 @@
 import * as React from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { cva, type VariantProps } from "class-variance-authority";
-import { useSizeContext, type SizeStep } from "@/context/size-context";
+import { cva } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
+import { useSizeContext } from "@/context/size-context";
+import type { SizeStep } from "@/context/size-context";
 import { cn } from "@/lib/cn";
 import type { IconComponent } from "@/components/ui/icon";
 

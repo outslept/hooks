@@ -4,12 +4,8 @@ import { useRef, useState } from "react";
 import { PowerIcon, PowerOffIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useHotkeys } from "@/hooks/useHotkeys";
-import {
-  DemoReadout,
-  DemoSegmented,
-  usePulse,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoReadout, DemoSegmented, usePulse } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 

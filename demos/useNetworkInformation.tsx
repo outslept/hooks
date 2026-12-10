@@ -2,14 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DatabaseZap } from "lucide-react";
-import {
-  DemoReadout,
-  DemoSegmented,
-  DemoStats,
-  usePulse,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
-import { useNetworkInformation, type EffectiveConnectionType } from "@/hooks/useNetworkInformation";
+import { DemoReadout, DemoSegmented, DemoStats, usePulse } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
+import { useNetworkInformation } from "@/hooks/useNetworkInformation";
+import type { EffectiveConnectionType } from "@/hooks/useNetworkInformation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 

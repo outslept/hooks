@@ -2,14 +2,8 @@
 
 import { useRef, useSyncExternalStore } from "react";
 import { Trash2 } from "lucide-react";
-import {
-  DemoLabel,
-  DemoPanel,
-  DemoSegmented,
-  DemoStats,
-  usePulse,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoLabel, DemoPanel, DemoSegmented, DemoStats, usePulse } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

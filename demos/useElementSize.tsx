@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 import { Maximize2Icon } from "lucide-react";
 import { useElementSize } from "@/hooks/useElementSize";
-import { DemoSegmented, type DemoSegmentedOption } from "@/components/demo-kit";
+import { DemoSegmented } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

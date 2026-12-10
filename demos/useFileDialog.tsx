@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { FolderOpenIcon, RotateCcwIcon } from "lucide-react";
 import { useFileDialog } from "@/hooks/useFileDialog";
-import { DemoSegmented, DemoStats, type DemoSegmentedOption } from "@/components/demo-kit";
+import { DemoSegmented, DemoStats } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

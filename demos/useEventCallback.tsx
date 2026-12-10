@@ -3,13 +3,8 @@
 import { memo, useEffect, useRef, useState } from "react";
 import { PlayIcon, RefreshCwIcon } from "lucide-react";
 import { useEventCallback } from "@/hooks/useEventCallback";
-import {
-  DemoLabel,
-  DemoPanel,
-  DemoSegmented,
-  DemoStats,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoLabel, DemoPanel, DemoSegmented, DemoStats } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

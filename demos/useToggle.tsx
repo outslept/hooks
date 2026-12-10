@@ -1,6 +1,7 @@
 "use client";
 
-import { type MouseEvent, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import type { MouseEvent } from "react";
 import { Repeat } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

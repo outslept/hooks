@@ -2,13 +2,8 @@
 import * as React from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { useAnimationFrame } from "@/hooks/useAnimationFrame";
-import {
-  DemoLabel,
-  DemoPanel,
-  DemoSegmented,
-  type DemoSegmentedOption,
-  DemoStats,
-} from "@/components/demo-kit";
+import { DemoLabel, DemoPanel, DemoSegmented, DemoStats } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { cn } from "@/lib/cn";

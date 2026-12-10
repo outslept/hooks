@@ -1,4 +1,5 @@
-import { usePointerDrag, type UsePointerDragOptions } from "@/hooks/usePointerDrag";
+import { usePointerDrag } from "@/hooks/usePointerDrag";
+import type { UsePointerDragOptions } from "@/hooks/usePointerDrag";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

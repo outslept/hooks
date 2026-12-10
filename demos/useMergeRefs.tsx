@@ -2,13 +2,8 @@
 
 import { useCallback, useRef, useState } from "react";
 import { Crosshair } from "lucide-react";
-import {
-  DemoPanel,
-  DemoSegmented,
-  DemoStats,
-  usePulse,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoPanel, DemoSegmented, DemoStats, usePulse } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { useMergeRefs } from "@/hooks/useMergeRefs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

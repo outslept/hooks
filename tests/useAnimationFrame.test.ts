@@ -1,4 +1,5 @@
-import { useAnimationFrame, type AnimationFrameInfo } from "@/hooks/useAnimationFrame";
+import { useAnimationFrame } from "@/hooks/useAnimationFrame";
+import type { AnimationFrameInfo } from "@/hooks/useAnimationFrame";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

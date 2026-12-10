@@ -1,4 +1,5 @@
-import { useResizeObserver, type UseResizeObserverOptions } from "@/hooks/useResizeObserver";
+import { useResizeObserver } from "@/hooks/useResizeObserver";
+import type { UseResizeObserverOptions } from "@/hooks/useResizeObserver";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

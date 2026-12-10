@@ -4,12 +4,8 @@ import { useRef, useState } from "react";
 import { LockIcon, PlusIcon, UnlockIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useInert } from "@/hooks/useInert";
-import {
-  DemoLabel,
-  DemoPanel,
-  DemoSegmented,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoLabel, DemoPanel, DemoSegmented } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

@@ -3,13 +3,8 @@
 import { useRef, useState } from "react";
 import { Plus, RotateCcw, Trash2 } from "lucide-react";
 import { cn } from "@/lib/cn";
-import {
-  DemoLabel,
-  DemoPanel,
-  DemoSegmented,
-  usePulse,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoLabel, DemoPanel, DemoSegmented, usePulse } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { useMap } from "@/hooks/useMap";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

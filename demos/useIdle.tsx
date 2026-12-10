@@ -11,8 +11,8 @@ import {
   DemoStats,
   prefersReducedMotion,
   useMeterAnimation,
-  type DemoSegmentedOption,
 } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 

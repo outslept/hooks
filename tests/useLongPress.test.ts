@@ -1,4 +1,5 @@
-import { useLongPress, type UseLongPressOptions } from "@/hooks/useLongPress";
+import { useLongPress } from "@/hooks/useLongPress";
+import type { UseLongPressOptions } from "@/hooks/useLongPress";
 import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";

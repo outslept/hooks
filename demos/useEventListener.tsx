@@ -4,12 +4,8 @@ import { useRef, useState } from "react";
 import { KeyboardIcon, RotateCcwIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useEventListener } from "@/hooks/useEventListener";
-import {
-  DemoSegmented,
-  DemoStats,
-  usePulse,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoSegmented, DemoStats, usePulse } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

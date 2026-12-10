@@ -1,4 +1,5 @@
-import { type Dispatch, type SetStateAction, useCallback, useState } from "react";
+import { useCallback, useState } from "react";
+import type { Dispatch, SetStateAction } from "react";
 
 /** Function that toggles a boolean state or sets it to an explicit boolean value. */
 export interface ToggleFn {

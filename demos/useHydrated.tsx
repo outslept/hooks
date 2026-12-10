@@ -3,12 +3,8 @@
 import { useState } from "react";
 import { RotateCcwIcon } from "lucide-react";
 import { useHydrated } from "@/hooks/useHydrated";
-import {
-  DemoPanel,
-  DemoSegmented,
-  DemoStats,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoPanel, DemoSegmented, DemoStats } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

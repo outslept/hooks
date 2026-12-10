@@ -4,7 +4,8 @@ import * as React from "react";
 import { Select as BaseSelect } from "@base-ui/react/select";
 import { Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { useSize, type SizeStep } from "@/context/size-context";
+import { useSize } from "@/context/size-context";
+import type { SizeStep } from "@/context/size-context";
 
 const Select = BaseSelect.Root;
 const SelectGroup = BaseSelect.Group;

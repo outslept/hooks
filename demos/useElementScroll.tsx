@@ -3,12 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownIcon, ArrowUpIcon, MinusIcon } from "lucide-react";
 import { useElementScroll } from "@/hooks/useElementScroll";
-import {
-  DemoMeter,
-  DemoSegmented,
-  getScrollBehavior,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoMeter, DemoSegmented, getScrollBehavior } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

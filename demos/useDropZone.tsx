@@ -1,8 +1,10 @@
 "use client";
-import { type DragEvent as ReactDragEvent, useState } from "react";
+import { useState } from "react";
+import type { DragEvent as ReactDragEvent } from "react";
 import { FileCodeIcon, ImageIcon, RotateCcwIcon, UploadIcon } from "lucide-react";
 import { useDropZone } from "@/hooks/useDropZone";
-import { DemoSegmented, type DemoSegmentedOption } from "@/components/demo-kit";
+import { DemoSegmented } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

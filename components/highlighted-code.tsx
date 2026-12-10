@@ -3,7 +3,8 @@ import "server-only";
 import { createHighlights } from "fumadocs-core/highlight/highlights";
 import { toJsx } from "fumadocs-core/utils/hast-to-jsx";
 import { pierreDark, pierreLight } from "@pierre/highlights/themes";
-import { CodeBlock, type CodeBlockProps } from "@/components/ui/code-block";
+import { CodeBlock } from "@/components/ui/code-block";
+import type { CodeBlockProps } from "@/components/ui/code-block";
 
 // Same themes as source.config.ts: fenced blocks in MDX and the blocks rendered here must colour identically.
 const highlighter = createHighlights({

@@ -7,7 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { DemoLabel, DemoScreen, DemoSegmented, DemoStats } from "@/components/demo-kit";
-import { type SwipeDirection, useSwipe } from "@/hooks/useSwipe";
+import { useSwipe } from "@/hooks/useSwipe";
+import type { SwipeDirection } from "@/hooks/useSwipe";
 
 const THRESHOLD_OPTIONS = [25, 50, 80].map((px) => ({ label: `${px}px`, value: px }));
 

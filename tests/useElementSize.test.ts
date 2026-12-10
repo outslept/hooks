@@ -1,4 +1,5 @@
-import { useElementSize, type UseElementSizeOptions } from "@/hooks/useElementSize";
+import { useElementSize } from "@/hooks/useElementSize";
+import type { UseElementSizeOptions } from "@/hooks/useElementSize";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

@@ -50,7 +50,6 @@ export default defineConfig({
       rules: {
         "@nkzw/no-instanceof": "off",
         "@nkzw/require-use-effect-arguments": "off",
-        "import/consistent-type-specifier-style": "off",
         "import/no-namespace": "off",
         "jsx-a11y/click-events-have-key-events": "off",
         "jsx-a11y/interactive-supports-focus": "off",

@@ -2,12 +2,8 @@
 import { useRef } from "react";
 import { Trash2 } from "lucide-react";
 import { useCookie } from "@/hooks/useCookie";
-import {
-  DemoReadout,
-  DemoSegmented,
-  type DemoSegmentedOption,
-  usePulse,
-} from "@/components/demo-kit";
+import { DemoReadout, DemoSegmented, usePulse } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 

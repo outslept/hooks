@@ -1,4 +1,5 @@
-import { usePagination, type UsePaginationOptions } from "@/hooks/usePagination";
+import { usePagination } from "@/hooks/usePagination";
+import type { UsePaginationOptions } from "@/hooks/usePagination";
 import { describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

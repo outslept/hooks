@@ -4,12 +4,8 @@ import { useState } from "react";
 import { LocateFixedIcon, LocateOffIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useGeolocation } from "@/hooks/useGeolocation";
-import {
-  DemoLabel,
-  DemoSegmented,
-  DemoStats,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoLabel, DemoSegmented, DemoStats } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

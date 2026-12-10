@@ -1,9 +1,5 @@
-import {
-  type MouseEvent as ReactMouseEvent,
-  type PointerEvent as ReactPointerEvent,
-  useMemo,
-  useRef,
-} from "react";
+import { useMemo, useRef } from "react";
+import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from "react";
 import { useEventCallback } from "./useEventCallback";
 import { useUnmount } from "./useUnmount";
 

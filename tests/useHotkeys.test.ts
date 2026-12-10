@@ -1,4 +1,5 @@
-import { matchesHotkey, useHotkeys, type UseHotkeysOptions } from "@/hooks/useHotkeys";
+import { matchesHotkey, useHotkeys } from "@/hooks/useHotkeys";
+import type { UseHotkeysOptions } from "@/hooks/useHotkeys";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

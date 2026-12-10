@@ -2,12 +2,8 @@
 
 import { useRef, useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
-import {
-  DemoPanel,
-  DemoSegmented,
-  usePulse,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoPanel, DemoSegmented, usePulse } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

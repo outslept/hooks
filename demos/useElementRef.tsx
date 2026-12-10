@@ -2,7 +2,8 @@
 import { useState } from "react";
 import { PowerIcon, PowerOffIcon } from "lucide-react";
 import { useElementRef } from "@/hooks/useElementRef";
-import { DemoSegmented, type DemoSegmentedOption, DemoStats } from "@/components/demo-kit";
+import { DemoSegmented, DemoStats } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

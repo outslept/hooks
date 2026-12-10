@@ -4,12 +4,8 @@ import { useRef, useState } from "react";
 import { CrosshairIcon, EyeOffIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useFocus } from "@/hooks/useFocus";
-import {
-  DemoLabel,
-  DemoSegmented,
-  DemoStats,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoLabel, DemoSegmented, DemoStats } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

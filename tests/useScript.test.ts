@@ -1,4 +1,5 @@
-import { useScript, type UseScriptOptions } from "@/hooks/useScript";
+import { useScript } from "@/hooks/useScript";
+import type { UseScriptOptions } from "@/hooks/useScript";
 import { describe, expect, it } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

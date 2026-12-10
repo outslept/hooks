@@ -2,12 +2,8 @@
 import * as React from "react";
 import { Minus, Plus, RotateCcw } from "lucide-react";
 import { useControllableState } from "@/hooks/useControllableState";
-import {
-  DemoScreen,
-  DemoSegmented,
-  type DemoSegmentedOption,
-  DemoStats,
-} from "@/components/demo-kit";
+import { DemoScreen, DemoSegmented, DemoStats } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

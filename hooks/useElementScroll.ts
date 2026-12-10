@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useEventCallback } from "./useEventCallback";
-import { type EventListenerTarget, useEventListener } from "./useEventListener";
+import { useEventListener } from "./useEventListener";
+import type { EventListenerTarget } from "./useEventListener";
 import { useIsomorphicLayoutEffect } from "./useIsomorphicLayoutEffect";
 import { useThrottleCallback } from "./useThrottleCallback";
 import { useUnmount } from "./useUnmount";

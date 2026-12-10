@@ -2,13 +2,8 @@
 
 import { useCallback, useRef, useState } from "react";
 import { Sparkles, Trash2 } from "lucide-react";
-import {
-  DemoPanel,
-  DemoSegmented,
-  DemoStats,
-  usePulse,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoPanel, DemoSegmented, DemoStats, usePulse } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { useObjectUrl } from "@/hooks/useObjectUrl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

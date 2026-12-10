@@ -1,4 +1,5 @@
-import { type SpinDelayOptions, useSpinDelay } from "@/hooks/useSpinDelay";
+import { useSpinDelay } from "@/hooks/useSpinDelay";
+import type { SpinDelayOptions } from "@/hooks/useSpinDelay";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

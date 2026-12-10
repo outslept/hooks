@@ -1,4 +1,5 @@
-import { useOnClickOutside, type UseOnClickOutsideOptions } from "@/hooks/useOnClickOutside";
+import { useOnClickOutside } from "@/hooks/useOnClickOutside";
+import type { UseOnClickOutsideOptions } from "@/hooks/useOnClickOutside";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

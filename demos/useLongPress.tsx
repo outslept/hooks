@@ -3,13 +3,8 @@
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { cn } from "@/lib/cn";
-import {
-  DemoMeter,
-  DemoSegmented,
-  DemoStats,
-  useMeterAnimation,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoMeter, DemoSegmented, DemoStats, useMeterAnimation } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { useLongPress } from "@/hooks/useLongPress";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

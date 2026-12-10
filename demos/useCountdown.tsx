@@ -2,13 +2,8 @@
 import { useState } from "react";
 import { PauseIcon, PlayIcon, RotateCcwIcon } from "lucide-react";
 import { useCountdown } from "@/hooks/useCountdown";
-import {
-  DemoMeter,
-  DemoReadout,
-  DemoSegmented,
-  type DemoSegmentedOption,
-  DemoStats,
-} from "@/components/demo-kit";
+import { DemoMeter, DemoReadout, DemoSegmented, DemoStats } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

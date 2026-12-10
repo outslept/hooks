@@ -2,13 +2,8 @@
 
 import { useRef, useState } from "react";
 import { ArrowUpDown, Plus, RotateCcw, Trash2 } from "lucide-react";
-import {
-  DemoLabel,
-  DemoPanel,
-  DemoSegmented,
-  usePulse,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoLabel, DemoPanel, DemoSegmented, usePulse } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { useList } from "@/hooks/useList";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

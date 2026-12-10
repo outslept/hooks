@@ -2,13 +2,8 @@
 import * as React from "react";
 import { Radio } from "lucide-react";
 import { useBroadcastChannel } from "@/hooks/useBroadcastChannel";
-import {
-  DemoPanel,
-  DemoSegmented,
-  type DemoSegmentedOption,
-  DemoStats,
-  usePulse,
-} from "@/components/demo-kit";
+import { DemoPanel, DemoSegmented, DemoStats, usePulse } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";

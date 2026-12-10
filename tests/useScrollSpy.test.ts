@@ -1,4 +1,5 @@
-import { useScrollSpy, type ScrollSpyTarget } from "@/hooks/useScrollSpy";
+import { useScrollSpy } from "@/hooks/useScrollSpy";
+import type { ScrollSpyTarget } from "@/hooks/useScrollSpy";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

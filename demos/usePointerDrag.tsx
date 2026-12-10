@@ -3,7 +3,8 @@
 import { useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { usePointerDrag, type PointerDragAxis } from "@/hooks/usePointerDrag";
+import { usePointerDrag } from "@/hooks/usePointerDrag";
+import type { PointerDragAxis } from "@/hooks/usePointerDrag";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { DemoLabel, DemoSegmented, DemoStats } from "@/components/demo-kit";

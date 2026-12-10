@@ -1,9 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 
-import { useSize, type SizeStep } from "@/context/size-context";
+import { useSize } from "@/context/size-context";
+import type { SizeStep } from "@/context/size-context";
 import { cn } from "@/lib/cn";
 
 const badgeVariants = cva(

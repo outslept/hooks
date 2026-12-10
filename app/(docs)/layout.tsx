@@ -1,4 +1,5 @@
-import { DocSidebar, type GuideLink } from "@/components/doc-sidebar";
+import { DocSidebar } from "@/components/doc-sidebar";
+import type { GuideLink } from "@/components/doc-sidebar";
 import { getHookGroups } from "@/lib/hook-index";
 import { gitConfig } from "@/lib/shared";
 

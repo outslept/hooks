@@ -1,10 +1,5 @@
-import {
-  type FocusEvent as ReactFocusEvent,
-  type KeyboardEvent as ReactKeyboardEvent,
-  useCallback,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useRef, useState } from "react";
+import type { FocusEvent as ReactFocusEvent, KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useControllableState } from "./useControllableState";
 import { useEventCallback } from "./useEventCallback";
 import { useIsomorphicLayoutEffect } from "./useIsomorphicLayoutEffect";

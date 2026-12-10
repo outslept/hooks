@@ -3,12 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Crosshair } from "lucide-react";
 import { cn } from "@/lib/cn";
-import {
-  DemoSegmented,
-  DemoStats,
-  prefersReducedMotion,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoSegmented, DemoStats, prefersReducedMotion } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { useMouse } from "@/hooks/useMouse";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

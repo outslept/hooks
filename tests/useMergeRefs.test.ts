@@ -1,4 +1,5 @@
-import { mergeRefs, useMergeRefs, type PossibleRef } from "@/hooks/useMergeRefs";
+import { mergeRefs, useMergeRefs } from "@/hooks/useMergeRefs";
+import type { PossibleRef } from "@/hooks/useMergeRefs";
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";

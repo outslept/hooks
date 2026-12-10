@@ -1,4 +1,5 @@
-import { type RefCallback, useCallback, useState } from "react";
+import { useCallback, useState } from "react";
+import type { RefCallback } from "react";
 
 export type UseElementRefReturn<T extends Element = HTMLElement> = [RefCallback<T>, T | null];
 

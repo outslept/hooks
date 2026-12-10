@@ -2,7 +2,8 @@
 import * as React from "react";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import { cn } from "@/lib/cn";
-import { useSize, type SizeStep } from "@/context/size-context";
+import { useSize } from "@/context/size-context";
+import type { SizeStep } from "@/context/size-context";
 
 const TabsSizeContext = React.createContext<SizeStep>("default");
 

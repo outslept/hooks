@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { ShieldCheck } from "lucide-react";
-import { usePermission, type ExtendedPermissionName } from "@/hooks/usePermission";
+import { usePermission } from "@/hooks/usePermission";
+import type { ExtendedPermissionName } from "@/hooks/usePermission";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { DemoReadout, DemoScreen, DemoSegmented, usePulse } from "@/components/demo-kit";

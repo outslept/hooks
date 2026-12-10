@@ -1,5 +1,6 @@
 import { useBoolean } from "./useBoolean";
-import { type EventListenerTarget, useEventListener } from "./useEventListener";
+import { useEventListener } from "./useEventListener";
+import type { EventListenerTarget } from "./useEventListener";
 import { matchesHotkey } from "./useHotkeys";
 
 export type KeyPressFilter = string | ReadonlyArray<string> | ((event: KeyboardEvent) => boolean);

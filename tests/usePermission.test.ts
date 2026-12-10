@@ -1,8 +1,5 @@
-import {
-  usePermission,
-  type ExtendedPermissionDescriptor,
-  type ExtendedPermissionName,
-} from "@/hooks/usePermission";
+import { usePermission } from "@/hooks/usePermission";
+import type { ExtendedPermissionDescriptor, ExtendedPermissionName } from "@/hooks/usePermission";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

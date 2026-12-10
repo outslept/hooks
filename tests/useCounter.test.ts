@@ -1,4 +1,5 @@
-import { useCounter, type UseCounterOptions } from "@/hooks/useCounter";
+import { useCounter } from "@/hooks/useCounter";
+import type { UseCounterOptions } from "@/hooks/useCounter";
 import { describe, expect, it } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

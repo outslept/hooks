@@ -1,7 +1,5 @@
-import {
-  useIntersectionObserver,
-  type UseIntersectionObserverOptions,
-} from "@/hooks/useIntersectionObserver";
+import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
+import type { UseIntersectionObserverOptions } from "@/hooks/useIntersectionObserver";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

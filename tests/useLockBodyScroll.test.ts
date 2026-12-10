@@ -1,4 +1,5 @@
-import { useLockBodyScroll, type UseLockBodyScrollOptions } from "@/hooks/useLockBodyScroll";
+import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
+import type { UseLockBodyScrollOptions } from "@/hooks/useLockBodyScroll";
 import { beforeEach, describe, expect, it } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

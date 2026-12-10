@@ -1,4 +1,5 @@
-import { useSelection, type UseSelectionOptions } from "@/hooks/useSelection";
+import { useSelection } from "@/hooks/useSelection";
+import type { UseSelectionOptions } from "@/hooks/useSelection";
 import { describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

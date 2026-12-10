@@ -1,7 +1,8 @@
 import * as React from "react";
 import Link from "fumadocs-core/link";
 import type { MDXComponents } from "mdx/types";
-import { AutoTypeTable, type AutoTypeTableProps } from "@/components/ui/auto-type-table";
+import { AutoTypeTable } from "@/components/ui/auto-type-table";
+import type { AutoTypeTableProps } from "@/components/ui/auto-type-table";
 import { HookInstallation } from "@/components/hook-installation";
 import { DocFigure, DocFigureRow, DocFigureRows, DocSection } from "@/components/doc";
 import { HookPreview } from "@/components/hook-preview";

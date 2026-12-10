@@ -1,4 +1,5 @@
-import { useBroadcastChannel, type UseBroadcastChannelOptions } from "@/hooks/useBroadcastChannel";
+import { useBroadcastChannel } from "@/hooks/useBroadcastChannel";
+import type { UseBroadcastChannelOptions } from "@/hooks/useBroadcastChannel";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 

@@ -2,13 +2,8 @@
 
 import { useRef, useState } from "react";
 import { cn } from "@/lib/cn";
-import {
-  DemoMeter,
-  DemoSegmented,
-  DemoStats,
-  getScrollBehavior,
-  type DemoSegmentedOption,
-} from "@/components/demo-kit";
+import { DemoMeter, DemoSegmented, DemoStats, getScrollBehavior } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

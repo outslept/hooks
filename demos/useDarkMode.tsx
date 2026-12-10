@@ -1,7 +1,9 @@
 "use client";
 import { MoonIcon, SunIcon } from "lucide-react";
-import { type ColorSchemePreference, useDarkMode } from "@/hooks/useDarkMode";
-import { DemoSegmented, type DemoSegmentedOption, DemoStats } from "@/components/demo-kit";
+import { useDarkMode } from "@/hooks/useDarkMode";
+import type { ColorSchemePreference } from "@/hooks/useDarkMode";
+import { DemoSegmented, DemoStats } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { cn } from "@/lib/cn";

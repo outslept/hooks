@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { type EventListenerTarget } from "./useEventListener";
+import type { EventListenerTarget } from "./useEventListener";
 import { useIsomorphicLayoutEffect } from "./useIsomorphicLayoutEffect";
-import { type UseResizeObserverOptions, useResizeObserver } from "./useResizeObserver";
+import { useResizeObserver } from "./useResizeObserver";
+import type { UseResizeObserverOptions } from "./useResizeObserver";
 import { resolveTargetElement } from "@/lib/event-target";
 
 export interface ElementSize {

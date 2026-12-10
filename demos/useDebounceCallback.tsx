@@ -6,10 +6,10 @@ import {
   DemoMeter,
   DemoPanel,
   DemoSegmented,
-  type DemoSegmentedOption,
   DemoStats,
   useMeterAnimation,
 } from "@/components/demo-kit";
+import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
