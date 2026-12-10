@@ -527,7 +527,6 @@ html {
     text-transform: lowercase;
   }
   .doc-annotation {
-    margin-right: 1ch;
     font-weight: 400;
     font-variant-numeric: tabular-nums;
     color: var(--surface-muted-foreground);

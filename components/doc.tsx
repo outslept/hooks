@@ -43,7 +43,7 @@ export function DocSection({ label, index, id, className, children, ...props }: 
         <a href={`#${sectionId}`} className="doc-section-link">
           {index === undefined ? null : (
             <span aria-hidden="true" className="doc-annotation">
-              {index}
+              {index}{" "}
             </span>
           )}
           {label}
