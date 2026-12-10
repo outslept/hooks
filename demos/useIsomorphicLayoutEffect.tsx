@@ -43,7 +43,9 @@ export default function UseIsomorphicLayoutEffectDemo() {
 
   useIsomorphicLayoutEffect(() => {
     const node = boxRef.current;
-    if (!node) return;
+    if (!node) {
+      return;
+    }
 
     const bounds = node.getBoundingClientRect();
     const width = Math.round(bounds.width);

@@ -34,7 +34,9 @@ export default function UseDropZoneDemo() {
 
   // Synthetic drop: real file drags cannot be scripted, so feed the handler a fake event.
   const simulateDrop = (name: string, type: string, sizeBytes: number) => {
-    if (typeof DataTransfer === "undefined") return;
+    if (typeof DataTransfer === "undefined") {
+      return;
+    }
     const dt = new DataTransfer();
     const content = new Uint8Array(sizeBytes);
     dt.items.add(new File([content], name, { type }));

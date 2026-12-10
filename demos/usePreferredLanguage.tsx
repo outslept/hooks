@@ -19,7 +19,9 @@ const MODES: { label: string; value: ModeId }[] = [
 const REFERENCE_DATE = new Date(Date.UTC(2025, 3, 15, 12, 0, 0));
 
 function applyBrowserLanguage(locale: ModeId) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined") {
+    return;
+  }
   if (locale === "system") {
     // The own property shadows the prototype getter; deleting it restores the real value.
     delete (window.navigator as { language?: string }).language;

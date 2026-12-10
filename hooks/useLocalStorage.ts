@@ -174,8 +174,12 @@ export function useWebStorage<T>(
     }
 
     const handleStorageEvent = (event: StorageEvent) => {
-      if (event.storageArea !== storage) return;
-      if (event.key !== key && event.key !== null) return;
+      if (event.storageArea !== storage) {
+        return;
+      }
+      if (event.key !== key && event.key !== null) {
+        return;
+      }
 
       if (event.key === null || event.newValue === null) {
         setStoredValue(resolveInitial(initialValueRef.current));

@@ -69,7 +69,9 @@ export default function UseScrollSpyDemo() {
   const scrollToSection = (id: string) => {
     const container = scrollRootRef.current;
     const target = container?.querySelector<HTMLElement>(`#${id}`);
-    if (!container || !target) return;
+    if (!container || !target) {
+      return;
+    }
     container.scrollTo({
       top: target.offsetTop - container.offsetTop - 6,
       behavior: getScrollBehavior(),
@@ -102,7 +104,9 @@ export default function UseScrollSpyDemo() {
           options={sectionOptions}
           value={activeId}
           onChange={(id) => {
-            if (id) scrollToSection(id);
+            if (id) {
+              scrollToSection(id);
+            }
           }}
           fill
         />

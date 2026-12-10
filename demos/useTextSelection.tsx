@@ -30,14 +30,20 @@ export default function UseTextSelectionDemo() {
 
   const selectSamplePhrase = () => {
     const textNode = passageRef.current?.firstChild;
-    if (!textNode || textNode.nodeType !== Node.TEXT_NODE) return;
+    if (!textNode || textNode.nodeType !== Node.TEXT_NODE) {
+      return;
+    }
     const startIndex = (textNode.textContent ?? "").indexOf(SAMPLE_PHRASE);
-    if (startIndex === -1) return;
+    if (startIndex === -1) {
+      return;
+    }
     const range = document.createRange();
     range.setStart(textNode, startIndex);
     range.setEnd(textNode, startIndex + SAMPLE_PHRASE.length);
     const selection = window.getSelection();
-    if (!selection) return;
+    if (!selection) {
+      return;
+    }
     selection.removeAllRanges();
     selection.addRange(range);
     document.dispatchEvent(new Event("selectionchange"));
@@ -45,7 +51,9 @@ export default function UseTextSelectionDemo() {
 
   const clearSelection = () => {
     const selection = window.getSelection();
-    if (!selection) return;
+    if (!selection) {
+      return;
+    }
     selection.removeAllRanges();
     document.dispatchEvent(new Event("selectionchange"));
   };

@@ -56,8 +56,11 @@ export default function UseDebounceCallbackDemo() {
 
   // pulseKey restarts the bar on every call, because pending stays true while calls keep coming in.
   useEffect(() => {
-    if (pending) play(0, 1, DELAY_MS);
-    else cancel();
+    if (pending) {
+      play(0, 1, DELAY_MS);
+    } else {
+      cancel();
+    }
   }, [pending, pulseKey, play, cancel]);
 
   useEffect(() => {

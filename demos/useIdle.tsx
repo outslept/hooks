@@ -83,7 +83,9 @@ export default function UseIdleDemo() {
   }, [startSweep, throttledSweep, cancel]);
 
   useEffect(() => {
-    if (isIdle) cancel();
+    if (isIdle) {
+      cancel();
+    }
   }, [isIdle, cancel]);
 
   const triggerWake = () => {

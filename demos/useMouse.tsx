@@ -48,7 +48,9 @@ export default function UseMouseDemo() {
 
   useEffect(() => {
     const el = stageRef.current;
-    if (!el) return;
+    if (!el) {
+      return;
+    }
 
     const updateSize = () => {
       const rect = el.getBoundingClientRect();
@@ -85,7 +87,9 @@ export default function UseMouseDemo() {
           : { x: Math.round(screenX), y: Math.round(screenY), prefix: "scr" };
 
   const triggerSamplePoint = () => {
-    if (typeof window === "undefined" || !stageRef.current) return;
+    if (typeof window === "undefined" || !stageRef.current) {
+      return;
+    }
 
     const rect = stageRef.current.getBoundingClientRect();
     const randX = Math.round(rect.left + rect.width * (0.2 + Math.random() * 0.6));

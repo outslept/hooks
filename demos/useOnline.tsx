@@ -16,7 +16,9 @@ const MODES: { label: string; value: ModeId }[] = [
 ];
 
 function applyOnlineMode(mode: ModeId) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined") {
+    return;
+  }
   if (mode === "system") {
     // The own property shadows the prototype getter; deleting it restores the real value.
     delete (window.navigator as { onLine?: boolean }).onLine;
@@ -50,7 +52,9 @@ export default function UseOnlineDemo() {
 
   useEffect(() => {
     // Compare against the last seen value so StrictMode's double effect cannot add a phantom transition.
-    if (previousRef.current === isOnline) return;
+    if (previousRef.current === isOnline) {
+      return;
+    }
     previousRef.current = isOnline;
     setTransitions((count) => count + 1);
   }, [isOnline]);

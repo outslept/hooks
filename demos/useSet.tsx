@@ -70,7 +70,9 @@ export default function UseSetDemo() {
           leadingIcon={Plus}
           disabled={!nextToAdd}
           onClick={() => {
-            if (nextToAdd) add(nextToAdd);
+            if (nextToAdd) {
+              add(nextToAdd);
+            }
           }}
           className="flex-1"
         >
@@ -82,7 +84,9 @@ export default function UseSetDemo() {
           leadingIcon={Minus}
           disabled={!lastAdded}
           onClick={() => {
-            if (lastAdded) remove(lastAdded);
+            if (lastAdded) {
+              remove(lastAdded);
+            }
           }}
         >
           Remove

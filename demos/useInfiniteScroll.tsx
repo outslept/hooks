@@ -43,7 +43,9 @@ export default function UseInfiniteScrollDemo() {
   });
 
   const handleManualLoad = () => {
-    if (isLoading || !hasMore) return;
+    if (isLoading || !hasMore) {
+      return;
+    }
     if (autoEnabled) {
       void loadMore();
     } else {

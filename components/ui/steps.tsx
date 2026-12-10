@@ -18,7 +18,9 @@ function useStepsContext() {
 }
 
 function isComponentType(icon: unknown): icon is IconComponent {
-  if (typeof icon === "function") return true;
+  if (typeof icon === "function") {
+    return true;
+  }
   if (typeof icon === "object" && icon !== null && "$$typeof" in icon) {
     const typeofSymbol = (icon as { $$typeof?: symbol }).$$typeof;
     return (

@@ -33,7 +33,9 @@ function toCamelCase(str: string): string {
 }
 
 function resolveSourcePath(inputPath?: string): string {
-  if (!inputPath) return "index.ts";
+  if (!inputPath) {
+    return "index.ts";
+  }
 
   const hooksDir = path.join(process.cwd(), "hooks");
   const baseName = path.basename(inputPath);
@@ -63,7 +65,9 @@ function stripBackticks(value: string): string {
 }
 
 function cleanLeadingDash(value?: string): string | undefined {
-  if (!value) return undefined;
+  if (!value) {
+    return undefined;
+  }
   const cleaned = value.replace(/^\s*[-–—:]\s*/, "").trim();
   return cleaned || undefined;
 }
@@ -77,11 +81,15 @@ function parseTags(tags?: RawTag[] | Record<string, string>): ParsedTags {
   const map: Record<string, string> = {};
   const params: ParameterNode[] = [];
 
-  if (!tags) return { map, params };
+  if (!tags) {
+    return { map, params };
+  }
 
   if (Array.isArray(tags)) {
     for (const tag of tags) {
-      if (!tag || typeof tag.name !== "string") continue;
+      if (!tag || typeof tag.name !== "string") {
+        continue;
+      }
       const text = (tag.text ?? "").trim();
 
       if (tag.name === "param" || tag.name === "arg" || tag.name === "argument") {
@@ -111,18 +119,25 @@ function splitTopLevelParams(paramList: string): string[] {
 
   for (let i = 0; i < paramList.length; i++) {
     const ch = paramList[i];
-    if (ch === "(" || ch === "<" || ch === "{" || ch === "[") depth++;
-    else if (ch === ")" || ch === ">" || ch === "}" || ch === "]") depth--;
+    if (ch === "(" || ch === "<" || ch === "{" || ch === "[") {
+      depth++;
+    } else if (ch === ")" || ch === ">" || ch === "}" || ch === "]") {
+      depth--;
+    }
 
     if (ch === "," && depth === 0) {
-      if (current.trim()) result.push(current.trim());
+      if (current.trim()) {
+        result.push(current.trim());
+      }
       current = "";
     } else {
       current += ch;
     }
   }
 
-  if (current.trim()) result.push(current.trim());
+  if (current.trim()) {
+    result.push(current.trim());
+  }
   return result;
 }
 
@@ -239,7 +254,9 @@ const OUTPUT_INTERFACE_PATTERN =
   /(Info|Controls|Return|Returns|Result|State|Snapshot|Metrics|Entry|Payload|Actions|Methods)$/i;
 
 function isInputInterface(interfaceName?: string): boolean {
-  if (!interfaceName) return true;
+  if (!interfaceName) {
+    return true;
+  }
   return !OUTPUT_INTERFACE_PATTERN.test(interfaceName);
 }
 

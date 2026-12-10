@@ -59,7 +59,9 @@ export interface UseDropZoneReturn {
 }
 
 function normalizeAcceptList(accept?: string | readonly string[]): string[] {
-  if (!accept) return [];
+  if (!accept) {
+    return [];
+  }
   const rawList = typeof accept === "string" ? accept.split(",") : Array.from(accept);
   return rawList.map((item) => item.trim().toLowerCase()).filter(Boolean);
 }
@@ -102,7 +104,9 @@ function isDataTransferInvalid(
   acceptRules: readonly string[],
   multiple: boolean,
 ): boolean {
-  if (!dataTransfer) return false;
+  if (!dataTransfer) {
+    return false;
+  }
 
   const items = Array.from(dataTransfer.items ?? []).filter((item) => item.kind === "file");
 

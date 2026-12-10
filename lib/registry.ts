@@ -216,6 +216,8 @@ export function getRegistryItemByName(rawName: string): RegistryItem | null {
 let cachedItems: ReturnType<typeof buildRegistryItems> | undefined;
 
 export function getAllRegistryItems() {
-  if (process.env.NODE_ENV !== "production") return buildRegistryItems();
+  if (process.env.NODE_ENV !== "production") {
+    return buildRegistryItems();
+  }
   return (cachedItems ??= buildRegistryItems());
 }

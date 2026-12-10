@@ -57,7 +57,9 @@ export const InputGroup = React.forwardRef<HTMLDivElement, InputGroupProps>(func
       return;
     }
     const container = containerRef.current;
-    if (!container) return;
+    if (!container) {
+      return;
+    }
 
     const containerBox = container.getBoundingClientRect();
     const fieldBox = fieldEl.getBoundingClientRect();

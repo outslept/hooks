@@ -44,7 +44,9 @@ export function UseCookieDemo() {
           options={TIER_OPTIONS}
           value={cookieValue}
           onChange={(next) => {
-            if (next !== null) setCookieValue(next);
+            if (next !== null) {
+              setCookieValue(next);
+            }
           }}
           fill
         />

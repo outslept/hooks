@@ -60,8 +60,12 @@ function normalizeKeyName(key: string): string {
 
 function tokenizeCombo(combo: string): string[] {
   const trimmed = combo.trim().toLowerCase();
-  if (!trimmed) return [];
-  if (trimmed === "+") return ["+"];
+  if (!trimmed) {
+    return [];
+  }
+  if (trimmed === "+") {
+    return ["+"];
+  }
 
   const hasTrailingPlusKey = trimmed.endsWith("++");
   const body = hasTrailingPlusKey ? trimmed.slice(0, -2) : trimmed;
@@ -144,10 +148,18 @@ export function matchesHotkey(
   const expectCtrl = parsed.ctrl || (parsed.mod && !isMac);
   const expectMeta = parsed.meta || (parsed.mod && isMac);
 
-  if (event.ctrlKey !== expectCtrl) return false;
-  if (event.metaKey !== expectMeta) return false;
-  if (event.shiftKey !== parsed.shift) return false;
-  if (event.altKey !== parsed.alt) return false;
+  if (event.ctrlKey !== expectCtrl) {
+    return false;
+  }
+  if (event.metaKey !== expectMeta) {
+    return false;
+  }
+  if (event.shiftKey !== parsed.shift) {
+    return false;
+  }
+  if (event.altKey !== parsed.alt) {
+    return false;
+  }
 
   const eventKey = normalizeKeyName(event.key);
 

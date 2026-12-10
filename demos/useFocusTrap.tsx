@@ -43,7 +43,9 @@ export default function UseFocusTrapDemo() {
           ref={trapRef}
           onFocusCapture={(e) => {
             const slot = (e.target as HTMLElement).getAttribute("data-focus");
-            if (slot) setFocusedSlot(`#${slot}`);
+            if (slot) {
+              setFocusedSlot(`#${slot}`);
+            }
           }}
           onBlurCapture={(e) => {
             if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {

@@ -58,7 +58,9 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
   if (type === "number") {
     const triggerStep = (direction: "up" | "down") => {
       const input = innerRef.current;
-      if (!input || disabled) return;
+      if (!input || disabled) {
+        return;
+      }
 
       const nativeInputValueSetter = Object.getOwnPropertyDescriptor(
         window.HTMLInputElement.prototype,

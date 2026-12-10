@@ -31,7 +31,9 @@ export default function UseElementRefDemo() {
           value={tag}
           onChange={(next) => {
             setTag(next);
-            if (!mounted) setMounted(true);
+            if (!mounted) {
+              setMounted(true);
+            }
           }}
         />
         {mounted ? (

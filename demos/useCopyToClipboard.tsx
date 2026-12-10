@@ -30,8 +30,11 @@ export function UseCopyToClipboardDemo() {
 
   // copyPulse restarts the countdown when the text is copied again while still flagged as copied.
   React.useEffect(() => {
-    if (isCopied) play(1, 0, resetInterval);
-    else cancel();
+    if (isCopied) {
+      play(1, 0, resetInterval);
+    } else {
+      cancel();
+    }
   }, [isCopied, resetInterval, copyPulse, play, cancel]);
 
   const handleCopy = async () => {

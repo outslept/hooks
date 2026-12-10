@@ -8,11 +8,21 @@ import { useWindowSize } from "@/hooks/useWindowSize";
 const THROTTLE_OPTIONS = [0, 100, 300].map((ms) => ({ label: `${ms}ms`, value: ms }));
 
 function getBreakpoint(width: number): string {
-  if (width >= 1536) return "2xl";
-  if (width >= 1280) return "xl";
-  if (width >= 1024) return "lg";
-  if (width >= 768) return "md";
-  if (width >= 640) return "sm";
+  if (width >= 1536) {
+    return "2xl";
+  }
+  if (width >= 1280) {
+    return "xl";
+  }
+  if (width >= 1024) {
+    return "lg";
+  }
+  if (width >= 768) {
+    return "md";
+  }
+  if (width >= 640) {
+    return "sm";
+  }
   return "xs";
 }
 

@@ -81,7 +81,9 @@ export type LegacyButtonSize = "sm" | "md" | "lg";
 export type IconProp = IconComponent | React.ReactNode;
 
 function renderIconSlot(icon: IconProp | undefined) {
-  if (!icon) return null;
+  if (!icon) {
+    return null;
+  }
   if (React.isValidElement(icon)) {
     return React.cloneElement(
       icon as React.ReactElement<{ "aria-hidden"?: boolean | "true" | "false" }>,
@@ -102,7 +104,9 @@ function resolveButtonSize(
   sizeProp: ButtonSize | LegacyButtonSize | undefined,
   providerSize: SizeStep,
 ): ButtonSize {
-  if (!sizeProp) return providerSize;
+  if (!sizeProp) {
+    return providerSize;
+  }
   switch (sizeProp) {
     case "sm":
       return "compact";

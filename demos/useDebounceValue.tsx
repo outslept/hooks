@@ -33,8 +33,11 @@ export default function UseDebounceValueDemo() {
 
   // query is a dependency so every keystroke restarts the bar.
   useEffect(() => {
-    if (isPending) play(0, 1, delay);
-    else cancel();
+    if (isPending) {
+      play(0, 1, delay);
+    } else {
+      cancel();
+    }
   }, [query, delay, isPending, play, cancel]);
 
   const handleFlush = () => {

@@ -42,7 +42,9 @@ function WorkerProbe({
   }, [isUnmountedRef, onPhaseChange]);
 
   useEffect(() => {
-    if (runId === 0) return;
+    if (runId === 0) {
+      return;
+    }
     onPhaseChange("pending", isUnmountedRef.current);
     // No cleanup on purpose: the timer has to outlive an unmount, otherwise there would be
     // nothing left for `isUnmountedRef` to guard against.
@@ -80,8 +82,11 @@ export default function UseUnmountedRefDemo() {
 
   useEffect(() => {
     // `hold` keeps the bar full until the timer settles the phase, so it cannot snap back first.
-    if (phase === "pending") play(0, 1, TASK_MS, { hold: true });
-    else cancel();
+    if (phase === "pending") {
+      play(0, 1, TASK_MS, { hold: true });
+    } else {
+      cancel();
+    }
   }, [phase, runId, play, cancel]);
 
   const handlePhaseChange = useCallback((nextPhase: TaskPhase, unmounted: boolean) => {
@@ -95,7 +100,9 @@ export default function UseUnmountedRefDemo() {
   }, []);
 
   const handleRun = () => {
-    if (!isMounted) setIsMounted(true);
+    if (!isMounted) {
+      setIsMounted(true);
+    }
     setRunId((id) => id + 1);
   };
 

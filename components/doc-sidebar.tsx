@@ -34,7 +34,9 @@ const iconButtonClass = [
 // Scrolls only the list itself: scrollIntoView would also move the page.
 function centerInList(node: HTMLElement | null) {
   const list = node?.closest<HTMLElement>("[data-nav-scroll]");
-  if (!node || !list) return;
+  if (!node || !list) {
+    return;
+  }
   list.scrollTop = node.offsetTop - (list.clientHeight - node.offsetHeight) / 2;
 }
 
@@ -91,8 +93,11 @@ function useCollapsedGroups() {
 
   const toggle = React.useCallback((label: string) => {
     const next = parseCollapsed(readCollapsedRaw());
-    if (next.has(label)) next.delete(label);
-    else next.add(label);
+    if (next.has(label)) {
+      next.delete(label);
+    } else {
+      next.add(label);
+    }
     try {
       localStorage.setItem(COLLAPSED_KEY, JSON.stringify([...next]));
     } catch {
@@ -147,7 +152,9 @@ function GroupSection({
     </ul>
   );
 
-  if (!group.label) return <div className="border-b border-border last:border-b-0">{list}</div>;
+  if (!group.label) {
+    return <div className="border-b border-border last:border-b-0">{list}</div>;
+  }
 
   const content = (
     <>
@@ -203,7 +210,9 @@ function SidebarPanel({ groups, guide, onNavigate }: SidebarPanelProps) {
   // the stored collapsed state is applied. Keyed on navigation, not on toggles: collapsing a
   // group must not move the list under the pointer.
   React.useLayoutEffect(() => {
-    if (!hydrated) return;
+    if (!hydrated) {
+      return;
+    }
     centerInList(navRef.current?.querySelector<HTMLElement>('[aria-current="page"]') ?? null);
   }, [hydrated, pathname]);
   const total = React.useMemo(

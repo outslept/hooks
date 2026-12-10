@@ -23,7 +23,9 @@ export default function UsePermissionDemo() {
   usePulse(frameRef, `${selected}:${status}`);
 
   const requestPermission = async () => {
-    if (typeof window === "undefined" || isRequesting) return;
+    if (typeof window === "undefined" || isRequesting) {
+      return;
+    }
     setIsRequesting(true);
     try {
       if (selected === "geolocation" && "geolocation" in navigator) {

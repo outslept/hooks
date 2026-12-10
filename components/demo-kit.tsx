@@ -23,11 +23,15 @@ export function usePulse<T extends HTMLElement>(ref: RefObject<T | null>, trigge
   useEffect(() => {
     // Comparing with the last seen value, instead of an "is first render" flag, keeps the
     // StrictMode double effect run from flashing on mount.
-    if (Object.is(previous.current, trigger)) return;
+    if (Object.is(previous.current, trigger)) {
+      return;
+    }
     previous.current = trigger;
 
     const node = ref.current;
-    if (!node || prefersReducedMotion()) return;
+    if (!node || prefersReducedMotion()) {
+      return;
+    }
 
     const animation = node.animate([{ opacity: 0.4 }, { opacity: 1 }], {
       duration: 200,
@@ -51,7 +55,9 @@ export function useMeterAnimation() {
     (from: number, to: number, duration: number, options: { hold?: boolean } = {}) => {
       cancel();
       const fill = fillRef.current;
-      if (!fill || prefersReducedMotion()) return;
+      if (!fill || prefersReducedMotion()) {
+        return;
+      }
 
       animationRef.current = fill.animate(
         [{ transform: `scaleX(${from})` }, { transform: `scaleX(${to})` }],
@@ -317,7 +323,9 @@ export function DemoSegmented<T>({
     </div>
   );
 
-  if (!showLabel) return group;
+  if (!showLabel) {
+    return group;
+  }
 
   return (
     <div className={cn("flex items-center gap-2", className)}>
@@ -333,7 +341,9 @@ export function useRecentChange(trigger: unknown, duration = 160): boolean {
   const previous = useRef(trigger);
   useEffect(() => {
     // Same comparison as `usePulse`: robust against the StrictMode double effect run.
-    if (Object.is(previous.current, trigger)) return;
+    if (Object.is(previous.current, trigger)) {
+      return;
+    }
     previous.current = trigger;
     setRecent(true);
     const id = window.setTimeout(() => setRecent(false), duration);

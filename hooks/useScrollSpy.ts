@@ -24,7 +24,9 @@ function resolveSectionElement(target: ScrollSpyTarget): HTMLElement | null {
   }
   if (typeof target === "string") {
     const trimmed = target.trim();
-    if (!trimmed) return null;
+    if (!trimmed) {
+      return null;
+    }
     const id = trimmed.startsWith("#") ? trimmed.slice(1) : trimmed;
     return document.getElementById(id) ?? document.querySelector<HTMLElement>(trimmed);
   }
@@ -56,8 +58,12 @@ export function useScrollSpy(
 
   const targetsKey = targets
     .map((t, index) => {
-      if (typeof t === "string") return `s:${t}`;
-      if (isRefObject(t)) return `r:${index}:${t.current?.id ?? ""}`;
+      if (typeof t === "string") {
+        return `s:${t}`;
+      }
+      if (isRefObject(t)) {
+        return `r:${index}:${t.current?.id ?? ""}`;
+      }
       return `e:${t?.id ?? index}`;
     })
     .join("|");
@@ -85,7 +91,9 @@ export function useScrollSpy(
       (entries) => {
         for (const entry of entries) {
           const id = (entry.target as HTMLElement).id;
-          if (!id) continue;
+          if (!id) {
+            continue;
+          }
           if (entry.isIntersecting) {
             intersectingIds.add(id);
           } else {
@@ -103,7 +111,9 @@ export function useScrollSpy(
         let bestTop = Number.POSITIVE_INFINITY;
 
         for (const el of elements) {
-          if (!intersectingIds.has(el.id)) continue;
+          if (!intersectingIds.has(el.id)) {
+            continue;
+          }
           const relativeTop = el.getBoundingClientRect().top - rootTop - offset;
           if (relativeTop < bestTop) {
             bestTop = relativeTop;

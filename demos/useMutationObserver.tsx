@@ -31,7 +31,9 @@ export default function UseMutationObserverDemo() {
     targetRef,
     (mutations) => {
       const latest = mutations[mutations.length - 1];
-      if (!latest) return;
+      if (!latest) {
+        return;
+      }
 
       setMutationCount((count) => count + mutations.length);
 

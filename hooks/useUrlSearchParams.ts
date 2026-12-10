@@ -121,12 +121,16 @@ export function useUrlSearchParams(
   );
 
   const syncFromLocation = useCallback(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined") {
+      return;
+    }
     setRawSearch(window.location.search.replace(/^\?/, ""));
   }, []);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined") {
+      return;
+    }
 
     window.addEventListener("popstate", syncFromLocation);
     window.addEventListener(URL_SEARCH_CHANGE_EVENT, syncFromLocation);

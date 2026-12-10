@@ -42,7 +42,9 @@ const PROFILE_OPTIONS: DemoSegmentedOption<ProfileId>[] = PROFILES.map((item) =>
 }));
 
 function syncNavigatorConnection(profileId: ProfileId, saveDataOverride: boolean | null) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined") {
+    return;
+  }
 
   delete (window.navigator as { connection?: unknown }).connection;
 

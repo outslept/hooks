@@ -24,9 +24,13 @@ const MOUNT_MODES: DemoSegmentedOption<boolean>[] = [
 ];
 
 function subscribeToDocumentTitle(callback: () => void) {
-  if (typeof document === "undefined") return () => {};
+  if (typeof document === "undefined") {
+    return () => {};
+  }
   const target = document.querySelector("title") ?? document.head;
-  if (!target) return () => {};
+  if (!target) {
+    return () => {};
+  }
   const observer = new MutationObserver(callback);
   observer.observe(target, {
     subtree: true,

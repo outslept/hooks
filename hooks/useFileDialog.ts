@@ -109,7 +109,9 @@ export function useFileDialog(options: UseFileDialogOptions = {}): UseFileDialog
   const open = useCallback(
     (localOptions?: Partial<UseFileDialogOptions>) => {
       const input = getOrCreateInput();
-      if (!input) return;
+      if (!input) {
+        return;
+      }
 
       localOptionsRef.current = localOptions;
 

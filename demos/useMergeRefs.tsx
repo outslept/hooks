@@ -33,7 +33,9 @@ export default function UseMergeRefsDemo() {
   const [value, setValue] = useState("merged-node-01");
 
   const measureCallbackRef = useCallback((node: HTMLInputElement | null) => {
-    if (!node) return;
+    if (!node) {
+      return;
+    }
 
     const rect = node.getBoundingClientRect();
     setDimensions({

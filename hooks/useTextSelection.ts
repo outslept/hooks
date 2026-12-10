@@ -22,13 +22,19 @@ const EMPTY_STATE: TextSelectionState = {
 };
 
 function isSameRect(a: DOMRect | null, b: DOMRect | null): boolean {
-  if (a === b) return true;
-  if (!a || !b) return false;
+  if (a === b) {
+    return true;
+  }
+  if (!a || !b) {
+    return false;
+  }
   return a.top === b.top && a.left === b.left && a.width === b.width && a.height === b.height;
 }
 
 function isSameRanges(a: Range[], b: Range[]): boolean {
-  if (a.length !== b.length) return false;
+  if (a.length !== b.length) {
+    return false;
+  }
   for (let i = 0; i < a.length; i += 1) {
     const rA = a[i];
     const rB = b[i];
@@ -47,7 +53,9 @@ function isSameRanges(a: Range[], b: Range[]): boolean {
 }
 
 function isSameSelectionState(prev: TextSelectionState, next: TextSelectionState): boolean {
-  if (prev === next) return true;
+  if (prev === next) {
+    return true;
+  }
   if (
     prev.text === "" &&
     next.text === "" &&

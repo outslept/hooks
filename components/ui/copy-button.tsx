@@ -11,13 +11,17 @@ export function useCopy(resetMs = RESET_MS) {
 
   React.useEffect(() => {
     return () => {
-      if (timer.current) clearTimeout(timer.current);
+      if (timer.current) {
+        clearTimeout(timer.current);
+      }
     };
   }, []);
 
   const copy = React.useCallback(
     async (text: string) => {
-      if (!text) return;
+      if (!text) {
+        return;
+      }
       try {
         await navigator.clipboard.writeText(text);
       } catch {
@@ -25,7 +29,9 @@ export function useCopy(resetMs = RESET_MS) {
         return;
       }
       setCopied(true);
-      if (timer.current) clearTimeout(timer.current);
+      if (timer.current) {
+        clearTimeout(timer.current);
+      }
       timer.current = setTimeout(() => setCopied(false), resetMs);
     },
     [resetMs],

@@ -18,7 +18,9 @@ export function UseBeforeUnloadDemo() {
   useBeforeUnload(isDirty, "You have unsaved changes.");
 
   const testUnloadGuard = () => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined") {
+      return;
+    }
     const event = new Event("beforeunload", { cancelable: true });
     window.dispatchEvent(event);
     setLastCheck(event.defaultPrevented ? "blocked" : "allowed");

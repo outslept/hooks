@@ -11,7 +11,9 @@ function findCurrentSectionId(): string | null {
   let current: string | null = null;
   for (const section of document.querySelectorAll<HTMLElement>(SECTION_SELECTOR)) {
     const line = Number.parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-    if (section.getBoundingClientRect().top > line + 1) break;
+    if (section.getBoundingClientRect().top > line + 1) {
+      break;
+    }
     current = section.id;
   }
   return current;
@@ -53,7 +55,9 @@ export function DocScrollSpy() {
   React.useEffect(() => {
     let frame = 0;
     const onScroll = () => {
-      if (frame) return;
+      if (frame) {
+        return;
+      }
       frame = requestAnimationFrame(() => {
         frame = 0;
         syncHash();

@@ -65,8 +65,11 @@ export function UseAsyncTaskDemo() {
 
   // runId is a dependency so that a second run while pending restarts the bar.
   React.useEffect(() => {
-    if (isPending) play(0, 1, TASK_MS);
-    else cancel();
+    if (isPending) {
+      play(0, 1, TASK_MS);
+    } else {
+      cancel();
+    }
   }, [isPending, runId, play, cancel]);
 
   const handleRun = () => {

@@ -28,7 +28,9 @@ export function getHookGroups(): HookGroup[] {
   };
 
   const addPage = (name: unknown, url: string) => {
-    if (url === "/") return;
+    if (url === "/") {
+      return;
+    }
     const group = groups.at(-1) ?? addGroup("");
     group.hooks.push({ name: toText(name), url });
   };
@@ -40,7 +42,9 @@ export function getHookGroups(): HookGroup[] {
       } else if (node.type === "page") {
         addPage(node.name, node.url);
       } else if (node.type === "folder") {
-        if (node.index) addPage(node.index.name, node.index.url);
+        if (node.index) {
+          addPage(node.index.name, node.index.url);
+        }
         walk(node.children);
       }
     }

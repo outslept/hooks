@@ -29,12 +29,16 @@ export default function UseDocumentVisibilityDemo() {
   };
 
   useEffect(() => {
-    if (typeof document === "undefined") return;
+    if (typeof document === "undefined") {
+      return;
+    }
 
     const handleVisibilityChange = () => {
       const current = document.visibilityState;
       const prev = prevVisibilityRef.current;
-      if (prev === current) return;
+      if (prev === current) {
+        return;
+      }
       prevVisibilityRef.current = current;
 
       if (current === "hidden") {
@@ -66,7 +70,9 @@ export default function UseDocumentVisibilityDemo() {
   }, []);
 
   const triggerSimulatedAway = () => {
-    if (typeof document === "undefined") return;
+    if (typeof document === "undefined") {
+      return;
+    }
     if (isSimulating) {
       restoreNativeVisibility();
       return;

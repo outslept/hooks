@@ -65,7 +65,9 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
   // current; depending on `children` would tear it down on every parent render.
   React.useLayoutEffect(() => {
     const el = contentRef.current;
-    if (!el) return;
+    if (!el) {
+      return;
+    }
     const updateMetrics = () => {
       const fullHeight = el.scrollHeight;
       setContentHeight(fullHeight);

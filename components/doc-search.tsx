@@ -33,7 +33,9 @@ export function DocSearchProvider({
     for (const group of groups) {
       for (const hook of group.hooks) {
         items.push({ id: `browse:${hook.url}`, url: hook.url, type: "page", content: hook.name });
-        if (group.label) groupByUrl.set(hook.url, group.label);
+        if (group.label) {
+          groupByUrl.set(hook.url, group.label);
+        }
       }
     }
     return { items, groupByUrl };
@@ -69,7 +71,9 @@ function ResultRow({ item, id, active, query, group, onActivate, onSelect }: Res
       // Scrolling the list under a still pointer fires synthetic moves; only real movement may
       // take the selection away from the keyboard.
       onPointerMove={(event) => {
-        if (event.movementX !== 0 || event.movementY !== 0) onActivate();
+        if (event.movementX !== 0 || event.movementY !== 0) {
+          onActivate();
+        }
       }}
       onClick={onSelect}
       className={cn(
@@ -111,8 +115,11 @@ function ResultRow({ item, id, active, query, group, onActivate, onSelect }: Res
 function revealOption(list: HTMLElement, option: HTMLElement) {
   const top = option.offsetTop;
   const bottom = top + option.offsetHeight;
-  if (top < list.scrollTop) list.scrollTop = top;
-  else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+  if (top < list.scrollTop) {
+    list.scrollTop = top;
+  } else if (bottom > list.scrollTop + list.clientHeight) {
+    list.scrollTop = bottom - list.clientHeight;
+  }
 }
 
 interface DocSearchDialogProps {
@@ -139,16 +146,21 @@ export function DocSearchDialog({ open, onOpenChange }: DocSearchDialogProps) {
   const optionId = (index: number) => `${listId}-${index}`;
 
   let status: React.ReactNode;
-  if (trimmed === "") status = `${browse.length} hooks`;
-  else if (found === null && query.error) status = "search failed";
-  else if (found === null && query.data !== "empty") status = "searching…";
-  else if (items.length === 0) {
+  if (trimmed === "") {
+    status = `${browse.length} hooks`;
+  } else if (found === null && query.error) {
+    status = "search failed";
+  } else if (found === null && query.data !== "empty") {
+    status = "searching…";
+  } else if (items.length === 0) {
     status = (
       <>
         no results for <span className="normal-case">{trimmed}</span>
       </>
     );
-  } else status = `${items.length} ${items.length === 1 ? "result" : "results"}`;
+  } else {
+    status = `${items.length} ${items.length === 1 ? "result" : "results"}`;
+  }
 
   const select = (item: SortedResult) => {
     router.push(item.url);
@@ -156,19 +168,27 @@ export function DocSearchDialog({ open, onOpenChange }: DocSearchDialogProps) {
   };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.nativeEvent.isComposing) return;
+    if (event.nativeEvent.isComposing) {
+      return;
+    }
 
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      if (items.length === 0) return;
+      if (items.length === 0) {
+        return;
+      }
       event.preventDefault();
       const step = event.key === "ArrowDown" ? 1 : -1;
       const next = (current + step + items.length) % items.length;
       setActive(next);
       const option = document.getElementById(optionId(next));
-      if (listRef.current && option) revealOption(listRef.current, option);
+      if (listRef.current && option) {
+        revealOption(listRef.current, option);
+      }
     } else if (event.key === "Enter") {
       const item = items[current];
-      if (!item) return;
+      if (!item) {
+        return;
+      }
       event.preventDefault();
       select(item);
     }
@@ -208,7 +228,9 @@ export function DocSearchDialog({ open, onOpenChange }: DocSearchDialogProps) {
                 onChange={(event) => {
                   setSearch(event.target.value);
                   setActive(0);
-                  if (listRef.current) listRef.current.scrollTop = 0;
+                  if (listRef.current) {
+                    listRef.current.scrollTop = 0;
+                  }
                 }}
                 onKeyDown={onKeyDown}
                 // 16px on touch: smaller text makes iOS zoom the page on focus.

@@ -69,7 +69,9 @@ export default function UseUrlSearchParamsDemo() {
           options={TAB_SEGMENTS}
           value={currentTab}
           onChange={(tab) => {
-            if (tab) updateParam("tab", tab);
+            if (tab) {
+              updateParam("tab", tab);
+            }
           }}
         />
       </CardContent>

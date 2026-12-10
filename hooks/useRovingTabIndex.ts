@@ -172,10 +172,14 @@ export function useRovingTabIndex(options: UseRovingTabIndexOptions = {}): UseRo
       candidate += step;
 
       if (candidate >= total) {
-        if (!loop) return currentIndex;
+        if (!loop) {
+          return currentIndex;
+        }
         candidate = 0;
       } else if (candidate < 0) {
-        if (!loop) return currentIndex;
+        if (!loop) {
+          return currentIndex;
+        }
         candidate = total - 1;
       }
 

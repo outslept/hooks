@@ -32,7 +32,9 @@ export default function UseElementScrollDemo() {
 
   useEffect(() => {
     const el = containerRef.current;
-    if (!el) return;
+    if (!el) {
+      return;
+    }
 
     const updateMaxScroll = () => {
       setMaxScroll(Math.max(1, el.scrollHeight - el.clientHeight));
@@ -46,7 +48,9 @@ export default function UseElementScrollDemo() {
 
   const jumpTo = (fraction: number) => {
     const el = containerRef.current;
-    if (!el) return;
+    if (!el) {
+      return;
+    }
     const limit = Math.max(0, el.scrollHeight - el.clientHeight);
     scrollTo({ top: Math.round(limit * fraction), behavior: getScrollBehavior() });
   };

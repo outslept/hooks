@@ -67,7 +67,9 @@ export function useAnimationFrame(
 
   const step = useCallback(
     function stepFrame(timestamp: DOMHighResTimeStamp) {
-      if (!isActiveRef.current) return;
+      if (!isActiveRef.current) {
+        return;
+      }
 
       if (startTimeRef.current === null) {
         startTimeRef.current = timestamp;
@@ -111,13 +113,17 @@ export function useAnimationFrame(
   );
 
   const start = useCallback(() => {
-    if (isActiveRef.current) return;
+    if (isActiveRef.current) {
+      return;
+    }
     isActiveRef.current = true;
     setIsActive(true);
   }, []);
 
   const stop = useCallback(() => {
-    if (!isActiveRef.current) return;
+    if (!isActiveRef.current) {
+      return;
+    }
     isActiveRef.current = false;
     cancelFrame();
     startTimeRef.current = null;

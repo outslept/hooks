@@ -19,7 +19,9 @@ const GAP_OPTIONS: DemoSegmentedOption<boolean>[] = [
 ];
 
 function subscribeToBodyStyle(callback: () => void) {
-  if (typeof document === "undefined") return () => {};
+  if (typeof document === "undefined") {
+    return () => {};
+  }
 
   const observer = new MutationObserver(callback);
   observer.observe(document.body, {

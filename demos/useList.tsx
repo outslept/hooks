@@ -51,7 +51,9 @@ export default function UseListDemo() {
   usePulse(frameRef, items);
 
   const handleAdd = () => {
-    if (items.length >= MAX_SLOTS) return;
+    if (items.length >= MAX_SLOTS) {
+      return;
+    }
 
     const nextId = seqRef.current++;
     const prefix = LETTERS[(nextId - 4) % LETTERS.length] ?? "N";

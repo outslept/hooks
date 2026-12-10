@@ -117,12 +117,24 @@ export function useScript(src: string | null, options: UseScriptOptions = {}): S
       script.src = src;
       script.async = async;
       script.defer = defer;
-      if (id !== undefined) script.id = id;
-      if (crossOrigin !== undefined) script.crossOrigin = crossOrigin;
-      if (integrity !== undefined) script.integrity = integrity;
-      if (type !== undefined) script.type = type;
-      if (noModule !== undefined) script.noModule = noModule;
-      if (referrerPolicy !== undefined) script.referrerPolicy = referrerPolicy;
+      if (id !== undefined) {
+        script.id = id;
+      }
+      if (crossOrigin !== undefined) {
+        script.crossOrigin = crossOrigin;
+      }
+      if (integrity !== undefined) {
+        script.integrity = integrity;
+      }
+      if (type !== undefined) {
+        script.type = type;
+      }
+      if (noModule !== undefined) {
+        script.noModule = noModule;
+      }
+      if (referrerPolicy !== undefined) {
+        script.referrerPolicy = referrerPolicy;
+      }
 
       script.setAttribute("data-status", "loading");
       scriptStatusCache.set(src, "loading");

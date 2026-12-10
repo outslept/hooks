@@ -40,7 +40,9 @@ export default function UseTimeoutDemo() {
   const statusKey = delay === null ? "cancelled" : isFired ? "fired" : "pending";
 
   useEffect(() => {
-    if (!isPending || delay === null) return;
+    if (!isPending || delay === null) {
+      return;
+    }
     play(0, 1, delay, { hold: true });
     return cancel;
   }, [isPending, delay, runId, play, cancel]);

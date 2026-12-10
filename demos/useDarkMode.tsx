@@ -26,9 +26,13 @@ export default function UseDarkModeDemo() {
   });
 
   const handleSelect = (next: ColorSchemePreference) => {
-    if (next === "light") disable();
-    else if (next === "dark") enable();
-    else resetToSystem();
+    if (next === "light") {
+      disable();
+    } else if (next === "dark") {
+      enable();
+    } else {
+      resetToSystem();
+    }
   };
 
   return (

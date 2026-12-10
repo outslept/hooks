@@ -32,7 +32,9 @@ export default function UseHoverDemo() {
 
   const toggleSimulatedHover = () => {
     const el = targetRef.current;
-    if (!el) return;
+    if (!el) {
+      return;
+    }
     el.dispatchEvent(
       new MouseEvent(isHovered ? "mouseleave" : "mouseenter", {
         bubbles: false,

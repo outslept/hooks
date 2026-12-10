@@ -51,7 +51,9 @@ function dependencyName(url: string): string {
 // registry graph. Dependencies come before dependents: the order the files get created in.
 function collectItems(name: string, seen = new Set<string>()): RegistryItem[] {
   const item = getRegistryItemByName(name);
-  if (!item || seen.has(item.name)) return [];
+  if (!item || seen.has(item.name)) {
+    return [];
+  }
   seen.add(item.name);
   const dependencies = "registryDependencies" in item ? (item.registryDependencies ?? []) : [];
   return [...dependencies.flatMap((url) => collectItems(dependencyName(url), seen)), item];

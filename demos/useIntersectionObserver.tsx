@@ -41,7 +41,9 @@ export default function UseIntersectionObserverDemo() {
   const toggleScrollPosition = () => {
     const root = rootRef.current;
     const target = targetRef.current;
-    if (!root || !target) return;
+    if (!root || !target) {
+      return;
+    }
 
     const behavior = getScrollBehavior();
 
