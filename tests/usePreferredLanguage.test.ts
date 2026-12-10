@@ -6,6 +6,8 @@ import { renderHook } from "vitest-browser-react";
 
 (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
 
+const ServerProbe = () => createElement("span", null, usePreferredLanguage("ru"));
+
 describe("usePreferredLanguage", () => {
   const originalLanguage = Object.getOwnPropertyDescriptor(navigator, "language");
 
@@ -18,7 +20,6 @@ describe("usePreferredLanguage", () => {
   });
 
   it("returns defaultLanguage during SSR or when navigator.language is empty, and updates on languagechange", async () => {
-    const ServerProbe = () => createElement("span", null, usePreferredLanguage("ru"));
     expect(renderToString(createElement(ServerProbe))).toBe("<span>ru</span>");
 
     Object.defineProperty(navigator, "language", {

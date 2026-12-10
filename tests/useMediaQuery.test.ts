@@ -6,6 +6,9 @@ import { renderHook } from "vitest-browser-react";
 
 (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
 
+const Probe = () =>
+  createElement("span", null, String(useMediaQuery("(min-width: 800px)", { defaultValue: true })));
+
 describe("useMediaQuery", () => {
   afterEach(() => {
     vi.restoreAllMocks();
@@ -31,13 +34,6 @@ describe("useMediaQuery", () => {
   });
 
   it("returns defaultValue during SSR", () => {
-    const Probe = () =>
-      createElement(
-        "span",
-        null,
-        String(useMediaQuery("(min-width: 800px)", { defaultValue: true })),
-      );
-
     expect(renderToString(createElement(Probe))).toBe("<span>true</span>");
   });
 });

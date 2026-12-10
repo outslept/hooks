@@ -48,7 +48,6 @@ export default defineConfig({
       // These fail on the existing code. Re-enable one rule per commit and delete it from this list.
       files: ["**/*"],
       rules: {
-        "unicorn/consistent-function-scoping": "off",
         "@nkzw/no-instanceof": "off",
         "@nkzw/require-use-effect-arguments": "off",
         "import/no-namespace": "off",

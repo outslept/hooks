@@ -6,9 +6,10 @@ import { renderHook } from "vitest-browser-react";
 
 (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
 
+const ServerProbe = () => createElement("span", null, String(useHydrated()));
+
 describe("useHydrated", () => {
   it("returns false during SSR and true on the client across rerenders", async () => {
-    const ServerProbe = () => createElement("span", null, String(useHydrated()));
     expect(renderToString(createElement(ServerProbe))).toBe("<span>false</span>");
 
     const { result, rerender } = await renderHook(() => useHydrated());

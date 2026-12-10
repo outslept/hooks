@@ -17,6 +17,15 @@ const PASSAGE =
   "React hooks compose browser APIs into declarative primitives with live bounding client rect coordinates.";
 const SAMPLE_PHRASE = "declarative primitives";
 
+const clearSelection = () => {
+  const selection = window.getSelection();
+  if (!selection) {
+    return;
+  }
+  selection.removeAllRanges();
+  document.dispatchEvent(new Event("selectionchange"));
+};
+
 export default function UseTextSelectionDemo() {
   const [scope, setScope] = useState<ScopeMode>("scoped");
   const passageRef = useRef<HTMLParagraphElement>(null);
@@ -46,15 +55,6 @@ export default function UseTextSelectionDemo() {
     }
     selection.removeAllRanges();
     selection.addRange(range);
-    document.dispatchEvent(new Event("selectionchange"));
-  };
-
-  const clearSelection = () => {
-    const selection = window.getSelection();
-    if (!selection) {
-      return;
-    }
-    selection.removeAllRanges();
     document.dispatchEvent(new Event("selectionchange"));
   };
 

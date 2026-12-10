@@ -26,6 +26,16 @@ export interface UseWindowScrollReturn extends WindowScrollPosition {
   scrollTo: (xOrOptions: number | ScrollToOptions, y?: number) => void;
 }
 
+const readPosition = (): WindowScrollPosition => {
+  if (typeof window === "undefined") {
+    return { x: 0, y: 0 };
+  }
+  return {
+    x: window.scrollX,
+    y: window.scrollY,
+  };
+};
+
 /**
  * Tracks the window scroll position (`x`, `y`) and provides a `scrollTo` helper.
  *
@@ -40,16 +50,6 @@ export interface UseWindowScrollReturn extends WindowScrollPosition {
  */
 export function useWindowScroll(options: UseWindowScrollOptions = {}): UseWindowScrollReturn {
   const { initializeWithValue = true, throttleMs = 0 } = options;
-
-  const readPosition = (): WindowScrollPosition => {
-    if (typeof window === "undefined") {
-      return { x: 0, y: 0 };
-    }
-    return {
-      x: window.scrollX,
-      y: window.scrollY,
-    };
-  };
 
   const [position, setPosition] = useState<WindowScrollPosition>(() =>
     initializeWithValue ? readPosition() : { x: 0, y: 0 },

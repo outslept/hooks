@@ -16,6 +16,10 @@ const FOCUS_OPTIONS: Array<DemoSegmentedOption<boolean>> = [
   { label: ":focus-visible", value: true, id: "visible" },
 ];
 
+// mousedown (not pointerdown) is what moves focus, so that is the event to cancel:
+// the buttons must not steal focus from the input they control.
+const keepFocus = (e: React.MouseEvent) => e.preventDefault();
+
 export default function UseFocusDemo() {
   const inputRef = useRef<HTMLInputElement>(null);
   const [focusVisible, setFocusVisible] = useState<boolean>(false);
@@ -25,10 +29,6 @@ export default function UseFocusDemo() {
     focusVisible,
     onFocus: () => setFocusCount((c) => c + 1),
   });
-
-  // mousedown (not pointerdown) is what moves focus, so that is the event to cancel:
-  // the buttons must not steal focus from the input they control.
-  const keepFocus = (e: React.MouseEvent) => e.preventDefault();
 
   return (
     <Card className="w-full max-w-80">

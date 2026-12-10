@@ -3,6 +3,8 @@ import type { AnimationFrameInfo } from "@/hooks/useAnimationFrame";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 
+const noop = () => {};
+
 describe("useAnimationFrame", () => {
   beforeEach(() => {
     vi.useFakeTimers();
@@ -177,7 +179,7 @@ describe("useAnimationFrame", () => {
 
   it("stopping from inside the frame callback prevents scheduling the next frame", async () => {
     const cb = vi.fn();
-    let stopLoop = () => {};
+    let stopLoop = noop;
 
     const { result, act } = await renderHook(() => {
       const controls = useAnimationFrame((info) => {

@@ -15,6 +15,15 @@ const MODE_OPTIONS: Array<DemoSegmentedOption<boolean>> = [
   { label: "once: true", value: true, id: "once" },
 ];
 
+const dispatchSyntheticKey = () => {
+  window.dispatchEvent(
+    new KeyboardEvent("keydown", {
+      key: "Enter",
+      bubbles: true,
+    }),
+  );
+};
+
 export default function UseEventListenerDemo() {
   const targetRef = useRef<HTMLButtonElement>(null);
   const [once, setOnce] = useState<boolean>(false);
@@ -49,15 +58,6 @@ export default function UseEventListenerDemo() {
     targetRef,
     { once },
   );
-
-  const dispatchSyntheticKey = () => {
-    window.dispatchEvent(
-      new KeyboardEvent("keydown", {
-        key: "Enter",
-        bubbles: true,
-      }),
-    );
-  };
 
   const hasCaptured = count > 0;
 

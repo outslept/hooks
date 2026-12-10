@@ -33,6 +33,18 @@ const SOURCE_OPTIONS: Array<{ label: string; value: SourceKey }> = SOURCES.map((
   value: item.key,
 }));
 
+const fireConfetti = () => {
+  const win = window as unknown as {
+    confetti?: (opts: Record<string, unknown>) => void;
+  };
+  win.confetti?.({
+    particleCount: 65,
+    spread: 60,
+    origin: { y: 0.65 },
+    disableForReducedMotion: true,
+  });
+};
+
 export default function UseScriptDemo() {
   const [sourceKey, setSourceKey] = useState<SourceKey>("idle");
   const activeSource = SOURCES.find((s) => s.key === sourceKey) ?? SOURCES[0];
@@ -40,18 +52,6 @@ export default function UseScriptDemo() {
   const status = useScript(activeSource.src, {
     removeOnUnmount: true,
   });
-
-  const fireConfetti = () => {
-    const win = window as unknown as {
-      confetti?: (opts: Record<string, unknown>) => void;
-    };
-    win.confetti?.({
-      particleCount: 65,
-      spread: 60,
-      origin: { y: 0.65 },
-      disableForReducedMotion: true,
-    });
-  };
 
   return (
     <Card className="w-full max-w-80">

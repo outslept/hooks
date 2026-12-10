@@ -6,6 +6,8 @@ import { renderHook } from "vitest-browser-react";
 
 (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
 
+const ServerProbe = () => createElement("span", null, String(useOnline()));
+
 describe("useOnline", () => {
   const originalOnLine = Object.getOwnPropertyDescriptor(navigator, "onLine");
 
@@ -18,7 +20,6 @@ describe("useOnline", () => {
   });
 
   it("returns true during SSR and tracks navigator.onLine across online/offline events", async () => {
-    const ServerProbe = () => createElement("span", null, String(useOnline()));
     expect(renderToString(createElement(ServerProbe))).toBe("<span>true</span>");
 
     Object.defineProperty(navigator, "onLine", {

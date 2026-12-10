@@ -33,6 +33,10 @@ const ACTIVITY_EVENTS: ReadonlyArray<keyof WindowEventMap> = [
 
 const THROTTLE_MS = 150;
 
+const triggerWake = () => {
+  window.dispatchEvent(new Event("mousemove"));
+};
+
 export default function UseIdleDemo() {
   const [timeoutMs, setTimeoutMs] = useState<number>(3000);
   const isIdle = useIdle(timeoutMs, { throttleMs: THROTTLE_MS });
@@ -87,10 +91,6 @@ export default function UseIdleDemo() {
       cancel();
     }
   }, [isIdle, cancel]);
-
-  const triggerWake = () => {
-    window.dispatchEvent(new Event("mousemove"));
-  };
 
   const selectTimeout = (value: number) => {
     setTimeoutMs(value);
