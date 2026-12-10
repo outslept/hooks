@@ -43,20 +43,18 @@ export function useSpinDelay(loading: boolean, options: SpinDelayOptions = {}): 
     return "DELAY";
   });
 
+  // DISPLAY: shown, minimum visible time still running. EXPIRE: minimum time elapsed, stays
+  // shown only while loading continues. The minimum is counted from the moment the spinner
+  // appears, so a long load never holds the spinner after it finishes.
   if (loading && state === "IDLE") {
     setState(safeDelay === 0 ? "DISPLAY" : "DELAY");
   } else if (loading && state === "DELAY" && safeDelay === 0) {
     setState("DISPLAY");
   } else if (!loading && state === "DELAY") {
     setState("IDLE");
-  } else if (!loading && state === "DISPLAY") {
-    setState(safeMinDuration === 0 ? "IDLE" : "EXPIRE");
-  } else if (!loading && state === "EXPIRE" && safeMinDuration === 0) {
+  } else if (!loading && (state === "EXPIRE" || (state === "DISPLAY" && safeMinDuration === 0))) {
     setState("IDLE");
-  } else if (loading && state === "EXPIRE") {
-    setState("DISPLAY");
   }
-
   useEffect(() => {
     if (state === "DELAY") {
       const id = setTimeout(() => {
@@ -66,16 +64,14 @@ export function useSpinDelay(loading: boolean, options: SpinDelayOptions = {}): 
         clearTimeout(id);
       };
     }
-
-    if (state === "EXPIRE") {
+    if (state === "DISPLAY") {
       const id = setTimeout(() => {
-        setState("IDLE");
+        setState("EXPIRE");
       }, safeMinDuration);
       return () => {
         clearTimeout(id);
       };
     }
-
     return undefined;
   }, [state, safeDelay, safeMinDuration]);
 
