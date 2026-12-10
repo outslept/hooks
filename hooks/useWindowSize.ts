@@ -59,8 +59,8 @@ export function useWindowSize(options: UseWindowSizeOptions = {}): WindowSize {
   );
 
   const updateSize = useEventCallback(() => {
+    const next = readSize();
     setWindowSize((prev) => {
-      const next = readSize();
       if (prev.width === next.width && prev.height === next.height) {
         return prev;
       }
