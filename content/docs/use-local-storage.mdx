@@ -5,7 +5,7 @@ description: Persists and synchronizes state with window.localStorage across com
 
 <HookPreview name="useLocalStorage" />
 
-The `useLocalStorage` hook synchronizes React state with `window.localStorage` using `useSyncExternalStore`, automatically updating all subscribed components in the current tab as well as across other open tabs via the `storage` event.
+The `useLocalStorage` hook synchronizes React state with `window.localStorage`, automatically updating all subscribed components in the current tab as well as across other open tabs via the `storage` event.
 
 ## Installation
 
@@ -64,6 +64,16 @@ const [tags, setTags] = useLocalStorage<Set<string>>("saved-tags", new Set(), {
   serializer: (set) => JSON.stringify(Array.from(set)),
   deserializer: (raw) => new Set(JSON.parse(raw)),
   onError: (err) => console.error("Storage error:", err),
+});
+```
+
+### Server-rendered pages
+
+By default the first client render reads `localStorage` right away. The server can only render the initial value, so a different stored value causes a hydration mismatch. Pass `initializeWithValue: false` to render the initial value first and apply the stored value right after mount.
+
+```tsx
+const [theme, setTheme] = useLocalStorage("theme", "light", {
+  initializeWithValue: false,
 });
 ```
 

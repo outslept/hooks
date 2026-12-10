@@ -9,7 +9,7 @@ export interface StorageOptions<T> {
   serializer?: (value: T) => string;
   /** Custom deserializer function (default: `JSON.parse`) */
   deserializer?: (value: string) => T;
-  /** Read from storage immediately on initial client render (default: `true`) */
+  /** Read storage during the first client render; set to `false` on server-rendered pages so that render matches the server and the stored value is applied after mount (default: `true`) */
   initializeWithValue?: boolean;
   /** Callback invoked when reading, writing, or parsing storage throws an error */
   onError?: (error: unknown) => void;

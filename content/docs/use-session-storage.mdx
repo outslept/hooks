@@ -56,6 +56,16 @@ const [visitedIds, setVisitedIds] = useSessionStorage<Set<number>>("visited-ids"
 });
 ```
 
+### Server-rendered pages
+
+By default the first client render reads `sessionStorage` right away. The server can only render the initial value, so a different stored value causes a hydration mismatch. Pass `initializeWithValue: false` to render the initial value first and apply the stored value right after mount.
+
+```tsx
+const [draft, setDraft] = useSessionStorage("form-draft", "", {
+  initializeWithValue: false,
+});
+```
+
 ## API Reference
 
 ### `StorageOptions`
