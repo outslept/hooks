@@ -17,7 +17,7 @@ interface ProfilePreset {
   rtt?: number;
 }
 
-const PROFILES: readonly ProfilePreset[] = [
+const PROFILES: ReadonlyArray<ProfilePreset> = [
   { id: "system", label: "system" },
   { id: "4g", label: "4g", effectiveType: "4g", downlink: 10, rtt: 50 },
   { id: "3g", label: "3g", effectiveType: "3g", downlink: 1.6, rtt: 300 },
@@ -32,7 +32,7 @@ const PROFILES: readonly ProfilePreset[] = [
 
 type ProfileId = (typeof PROFILES)[number]["id"];
 
-const PROFILE_OPTIONS: DemoSegmentedOption<ProfileId>[] = PROFILES.map((item) => ({
+const PROFILE_OPTIONS: Array<DemoSegmentedOption<ProfileId>> = PROFILES.map((item) => ({
   label: item.label,
   value: item.id,
 }));

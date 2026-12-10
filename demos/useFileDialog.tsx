@@ -17,7 +17,7 @@ const PRESETS: Record<PresetId, { accept: string; multiple: boolean }> = {
   single: { accept: "*", multiple: false },
 };
 
-const PRESET_OPTIONS: DemoSegmentedOption<PresetId>[] = [
+const PRESET_OPTIONS: Array<DemoSegmentedOption<PresetId>> = [
   { label: "* (multi)", value: "any" },
   { label: "image/*", value: "image" },
   { label: "single", value: "single" },

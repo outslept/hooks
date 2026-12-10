@@ -10,7 +10,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 const COOKIE_NAME = "demo_consent_tier";
 const TIERS = ["essential", "analytics", "marketing"] as const;
 
-const TIER_OPTIONS: DemoSegmentedOption<string | null>[] = TIERS.map((tier) => ({
+const TIER_OPTIONS: Array<DemoSegmentedOption<string | null>> = TIERS.map((tier) => ({
   label: tier,
   value: tier,
 }));

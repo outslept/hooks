@@ -29,7 +29,7 @@ export interface UsePaginationReturn {
   /** Total number of pages */
   totalPages: number;
   /** Sequence of page numbers and `'ellipsis'` markers for rendering pagination controls */
-  items: PaginationItem[];
+  items: Array<PaginationItem>;
   /** Whether a previous page exists (`page > 1`) */
   hasPrevPage: boolean;
   /** Whether a next page exists (`page < totalPages`) */
@@ -50,7 +50,7 @@ export interface UsePaginationReturn {
   lastPage: () => void;
 }
 
-function createRange(start: number, end: number): number[] {
+function createRange(start: number, end: number): Array<number> {
   if (end < start) {
     return [];
   }
@@ -102,7 +102,7 @@ export function usePagination(options: UsePaginationOptions = {}): UsePagination
 
   const page = Math.min(Math.max(1, Math.floor(rawPage)), totalPages);
 
-  const items = useMemo<PaginationItem[]>(() => {
+  const items = useMemo<Array<PaginationItem>>(() => {
     const totalPageNumbers = safeBoundaryCount * 2 + safeSiblingCount * 2 + 3;
 
     if (totalPageNumbers >= totalPages) {
@@ -126,7 +126,7 @@ export function usePagination(options: UsePaginationOptions = {}): UsePagination
       firstEndPage !== undefined ? firstEndPage - 2 : totalPages - 1,
     );
 
-    const result: PaginationItem[] = [...startPages];
+    const result: Array<PaginationItem> = [...startPages];
 
     if (siblingsStart > safeBoundaryCount + 2) {
       result.push("ellipsis");

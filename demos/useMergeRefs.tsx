@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 
 type CallbackMode = "attached" | "detached";
 
-const MODE_OPTIONS: DemoSegmentedOption<CallbackMode>[] = [
+const MODE_OPTIONS: Array<DemoSegmentedOption<CallbackMode>> = [
   { label: "3rd: on", value: "attached" },
   { label: "3rd: off", value: "detached" },
 ];

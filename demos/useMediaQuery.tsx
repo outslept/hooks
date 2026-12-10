@@ -39,7 +39,7 @@ const CATEGORIES = [
 
 type CategoryId = (typeof CATEGORIES)[number]["id"];
 
-const CATEGORY_OPTIONS: DemoSegmentedOption<CategoryId>[] = CATEGORIES.map((item) => ({
+const CATEGORY_OPTIONS: Array<DemoSegmentedOption<CategoryId>> = CATEGORIES.map((item) => ({
   label: item.label,
   value: item.id,
 }));

@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 
 type InitialSlot = "1" | "2";
 
-const INITIAL_OPTIONS: DemoSegmentedOption<InitialSlot>[] = [
+const INITIAL_OPTIONS: Array<DemoSegmentedOption<InitialSlot>> = [
   { label: "init #1", value: "1" },
   { label: "init #2", value: "2" },
 ];

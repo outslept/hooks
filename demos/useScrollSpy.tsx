@@ -45,7 +45,7 @@ const ZONES = [
 
 type ZoneKey = (typeof ZONES)[number]["key"];
 
-const ZONE_OPTIONS: { label: string; value: ZoneKey }[] = ZONES.map((zone) => ({
+const ZONE_OPTIONS: Array<{ label: string; value: ZoneKey }> = ZONES.map((zone) => ({
   label: zone.label,
   value: zone.key,
 }));

@@ -9,7 +9,7 @@ import { useScreenOrientation } from "@/hooks/useScreenOrientation";
 
 type LockTarget = "portrait" | "landscape";
 
-const LOCK_TARGETS: { label: string; value: LockTarget }[] = [
+const LOCK_TARGETS: Array<{ label: string; value: LockTarget }> = [
   { label: "portrait", value: "portrait" },
   { label: "landscape", value: "landscape" },
 ];

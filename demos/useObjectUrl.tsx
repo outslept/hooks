@@ -17,7 +17,7 @@ const PATTERNS = [
 
 type PatternId = (typeof PATTERNS)[number]["id"];
 
-const PATTERN_OPTIONS: DemoSegmentedOption<PatternId>[] = PATTERNS.map((item) => ({
+const PATTERN_OPTIONS: Array<DemoSegmentedOption<PatternId>> = PATTERNS.map((item) => ({
   label: item.label,
   value: item.id,
 }));

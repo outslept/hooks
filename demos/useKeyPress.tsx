@@ -7,7 +7,7 @@ import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { useKeyPress } from "@/hooks/useKeyPress";
 import { Card, CardContent } from "@/components/ui/card";
 
-const PREVENT_OPTIONS: DemoSegmentedOption<boolean>[] = [
+const PREVENT_OPTIONS: Array<DemoSegmentedOption<boolean>> = [
   { id: "prevent", label: "preventDefault", value: true },
   { id: "default", label: "default", value: false },
 ];

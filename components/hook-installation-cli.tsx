@@ -48,8 +48,8 @@ export function HookInstallationCli({
   items,
   defaultManager = "pnpm",
 }: {
-  commands?: PackageManagerCommand[];
-  items?: PackageManagerCommand[];
+  commands?: Array<PackageManagerCommand>;
+  items?: Array<PackageManagerCommand>;
   defaultManager?: string;
 }) {
   const list = React.useMemo(() => items ?? commands ?? [], [items, commands]);

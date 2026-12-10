@@ -9,7 +9,7 @@ export interface UseInfiniteScrollOptions {
   /** Margin around the root element used to trigger loading early (default: `'0px 0px 200px 0px'`) */
   rootMargin?: string;
   /** Intersection ratio threshold(s) to trigger `onLoadMore` (default: `0`) */
-  threshold?: number | number[];
+  threshold?: number | Array<number>;
   /** Whether more items are available to load (default: `true`) */
   hasMore?: boolean;
   /** Whether the intersection observer is active (default: `true`) */

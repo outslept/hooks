@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
-const FOCUS_OPTIONS: DemoSegmentedOption<boolean>[] = [
+const FOCUS_OPTIONS: Array<DemoSegmentedOption<boolean>> = [
   { label: "all focus", value: false, id: "all" },
   { label: ":focus-visible", value: true, id: "visible" },
 ];

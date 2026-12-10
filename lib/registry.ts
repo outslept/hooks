@@ -22,9 +22,9 @@ export interface RegistryItem {
   type: RegistryItemType;
   title: string;
   description: string;
-  categories?: string[];
-  registryDependencies?: string[];
-  files: RegistryFile[];
+  categories?: Array<string>;
+  registryDependencies?: Array<string>;
+  files: Array<RegistryFile>;
 }
 
 function escapeRegExp(value: string): string {
@@ -41,7 +41,7 @@ export function toKebabCase(str: string): string {
 function extractHookMetadata(
   content: string,
   hookName: string,
-): { description: string; categories?: string[] } {
+): { description: string; categories?: Array<string> } {
   const escapedName = escapeRegExp(hookName);
   const hookJsdocRegex = new RegExp(
     `\\/\\*\\*((?:(?!\\*\\/)[\\s\\S])*?)\\*\\/\\s*export\\s+(?:async\\s+)?(?:function|const)\\s+${escapedName}\\b`,
@@ -53,8 +53,8 @@ function extractHookMetadata(
   }
 
   const lines = match[1].split("\n").map((line) => line.replace(/^\s*\*\s?/, "").trim());
-  const descriptionParts: string[] = [];
-  const categories: string[] = [];
+  const descriptionParts: Array<string> = [];
+  const categories: Array<string> = [];
   let seenTag = false;
 
   for (const line of lines) {
@@ -85,7 +85,7 @@ function importsEventTarget(content: string): boolean {
   return /\bfrom\s+['"](?:@\/lib\/event-target|\.\.\/lib\/event-target)['"]/.test(content);
 }
 
-function extractDependencies(content: string, selfName: string): string[] {
+function extractDependencies(content: string, selfName: string): Array<string> {
   const deps = new Set<string>();
 
   if (importsEventTarget(content)) {
@@ -103,13 +103,13 @@ function extractDependencies(content: string, selfName: string): string[] {
   return Array.from(deps);
 }
 
-function buildRegistryItems(): RegistryItem[] {
+function buildRegistryItems(): Array<RegistryItem> {
   const files = fs
     .readdirSync(HOOKS_DIR)
     .filter((file) => file.endsWith(".ts") && file !== "index.ts")
     .sort((a, b) => a.localeCompare(b));
 
-  const hookItems: RegistryItem[] = files.map((file) => {
+  const hookItems: Array<RegistryItem> = files.map((file) => {
     const hookName = path.basename(file, ".ts");
     const fullPath = path.join(HOOKS_DIR, file);
     const content = fs.readFileSync(fullPath, "utf-8");

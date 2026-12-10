@@ -16,7 +16,7 @@ const TOOLS = [
 
 type LoopMode = "loop" | "clamp";
 
-const LOOP_MODES: { label: string; value: LoopMode }[] = [
+const LOOP_MODES: Array<{ label: string; value: LoopMode }> = [
   { label: "loop", value: "loop" },
   { label: "clamp", value: "clamp" },
 ];

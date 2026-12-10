@@ -3,7 +3,7 @@ import type { GuideLink } from "@/components/doc-sidebar";
 import { getHookGroups } from "@/lib/hook-index";
 import { gitConfig } from "@/lib/shared";
 
-const guide: GuideLink[] = [
+const guide: Array<GuideLink> = [
   { label: "overview", href: "/" },
   { label: "llms.txt", href: "/llms.txt" },
   {

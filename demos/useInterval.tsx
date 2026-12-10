@@ -7,7 +7,7 @@ import { useInterval } from "@/hooks/useInterval";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
-const DELAY_OPTIONS: DemoSegmentedOption<number | null>[] = [
+const DELAY_OPTIONS: Array<DemoSegmentedOption<number | null>> = [
   { id: "null", label: "null", value: null },
   { id: "200", label: "200", value: 200 },
   { id: "500", label: "500", value: 500 },

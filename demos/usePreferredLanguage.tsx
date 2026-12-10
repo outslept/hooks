@@ -9,7 +9,7 @@ import { DemoScreen, DemoSegmented, DemoStats, usePulse } from "@/components/dem
 
 type ModeId = "system" | "en-US" | "de-DE" | "ja-JP";
 
-const MODES: { label: string; value: ModeId }[] = [
+const MODES: Array<{ label: string; value: ModeId }> = [
   { label: "system", value: "system" },
   { label: "en-US", value: "en-US" },
   { label: "de-DE", value: "de-DE" },

@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 import type { HookGroup } from "@/lib/hook-index";
 
 interface BrowseValue {
-  items: SortedResult[];
+  items: Array<SortedResult>;
   groupByUrl: ReadonlyMap<string, string>;
 }
 
@@ -24,11 +24,11 @@ export function DocSearchProvider({
   groups,
   children,
 }: {
-  groups: HookGroup[];
+  groups: Array<HookGroup>;
   children: React.ReactNode;
 }) {
   const value = React.useMemo<BrowseValue>(() => {
-    const items: SortedResult[] = [];
+    const items: Array<SortedResult> = [];
     const groupByUrl = new Map<string, string>();
     for (const group of groups) {
       for (const hook of group.hooks) {

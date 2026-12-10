@@ -69,7 +69,7 @@ export const Steps = React.forwardRef<HTMLDivElement, StepsProps>(function Steps
   const ctx = React.useMemo<StepsContextValue>(() => ({ size }), [size]);
 
   let headerNode: React.ReactNode = null;
-  const stepNodes: React.ReactNode[] = [];
+  const stepNodes: Array<React.ReactNode> = [];
   for (const child of React.Children.toArray(children)) {
     if (React.isValidElement(child) && child.type === StepsHeader && !headerNode) {
       headerNode = child;
@@ -168,8 +168,8 @@ export const Step = React.forwardRef<HTMLDivElement, StepProps>(function Step(
   const textSize = size === "compact" ? "text-xs" : "text-ui";
   const iconNode = showIcon && icon ? renderStepIcon(icon, size) : null;
 
-  const sourceNodes: React.ReactNode[] = [];
-  const otherNodes: React.ReactNode[] = [];
+  const sourceNodes: Array<React.ReactNode> = [];
+  const otherNodes: Array<React.ReactNode> = [];
   for (const child of React.Children.toArray(children)) {
     if (React.isValidElement(child) && child.type === StepSource) {
       sourceNodes.push(child);
@@ -224,7 +224,7 @@ export const Step = React.forwardRef<HTMLDivElement, StepProps>(function Step(
 
 export interface StepDetailsProps {
   summary: React.ReactNode;
-  details?: string[];
+  details?: Array<string>;
   defaultOpen?: boolean;
   children?: React.ReactNode;
   className?: string;

@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
-const MODE_OPTIONS: DemoSegmentedOption<boolean>[] = [
+const MODE_OPTIONS: Array<DemoSegmentedOption<boolean>> = [
   { label: "stable", value: true, id: "stable" },
   { label: "inline", value: false, id: "inline" },
 ];

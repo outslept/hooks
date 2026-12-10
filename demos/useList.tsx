@@ -16,7 +16,7 @@ interface ListNode {
 
 const MAX_SLOTS = 4;
 
-const INITIAL_ITEMS: ListNode[] = [
+const INITIAL_ITEMS: Array<ListNode> = [
   { id: 1, label: "C-03", rev: 1 },
   { id: 2, label: "A-01", rev: 1 },
   { id: 3, label: "B-02", rev: 1 },
@@ -24,7 +24,7 @@ const INITIAL_ITEMS: ListNode[] = [
 
 type InsertMode = "push" | "prepend";
 
-const INSERT_OPTIONS: DemoSegmentedOption<InsertMode>[] = [
+const INSERT_OPTIONS: Array<DemoSegmentedOption<InsertMode>> = [
   { label: "push()", value: "push" },
   { label: "insertAt(0)", value: "prepend" },
 ];

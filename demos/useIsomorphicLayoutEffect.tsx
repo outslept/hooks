@@ -16,7 +16,7 @@ const PRESETS = [
 
 type SizeId = "12" | "14" | "16";
 
-const SIZE_OPTIONS: DemoSegmentedOption<SizeId>[] = [
+const SIZE_OPTIONS: Array<DemoSegmentedOption<SizeId>> = [
   { label: "12px", value: "12" },
   { label: "14px", value: "14" },
   { label: "16px", value: "16" },

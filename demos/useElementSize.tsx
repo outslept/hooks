@@ -11,7 +11,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 type BoxMode = "border-box" | "content-box";
 
-const BOX_MODES: DemoSegmentedOption<BoxMode>[] = [
+const BOX_MODES: Array<DemoSegmentedOption<BoxMode>> = [
   { label: "border-box", value: "border-box" },
   { label: "content-box", value: "content-box" },
 ];

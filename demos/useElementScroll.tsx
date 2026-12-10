@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
-const THROTTLE_OPTIONS: DemoSegmentedOption<number>[] = [
+const THROTTLE_OPTIONS: Array<DemoSegmentedOption<number>> = [
   { label: "0ms", value: 0, id: "0" },
   { label: "80ms", value: 80, id: "80" },
 ];

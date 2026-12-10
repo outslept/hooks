@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
-const STATE_OPTIONS: DemoSegmentedOption<boolean>[] = [
+const STATE_OPTIONS: Array<DemoSegmentedOption<boolean>> = [
   { label: "interactive", value: false, id: "interactive" },
   { label: "inert", value: true, id: "inert" },
 ];

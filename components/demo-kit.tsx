@@ -206,7 +206,7 @@ interface DemoStat {
   value: ReactNode;
 }
 
-export function DemoStats({ items }: { items: readonly DemoStat[] }) {
+export function DemoStats({ items }: { items: ReadonlyArray<DemoStat> }) {
   return (
     <dl
       className={cn(
@@ -261,7 +261,7 @@ export interface DemoSegmentedOption<T> {
 interface DemoSegmentedProps<T> {
   /** Accessible name; also rendered as a visible label when `showLabel` is set. */
   label: string;
-  options: readonly DemoSegmentedOption<T>[];
+  options: ReadonlyArray<DemoSegmentedOption<T>>;
   value: T;
   onChange: (value: T) => void;
   showLabel?: boolean;

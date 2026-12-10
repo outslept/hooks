@@ -14,7 +14,7 @@ interface Packet {
   text: string;
 }
 
-const LISTENER_MODES: DemoSegmentedOption<boolean>[] = [
+const LISTENER_MODES: Array<DemoSegmentedOption<boolean>> = [
   { id: "listening", label: "listening", value: true },
   { id: "closed", label: "closed", value: false },
 ];

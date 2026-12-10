@@ -5,7 +5,7 @@ import { DemoLabel, DemoPanel, DemoReadout, DemoSegmented } from "@/components/d
 import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Card, CardContent } from "@/components/ui/card";
 
-const SIZE_OPTIONS: DemoSegmentedOption<number>[] = [
+const SIZE_OPTIONS: Array<DemoSegmentedOption<number>> = [
   { label: "64px", value: 64 },
   { label: "128px", value: 128 },
   { label: "256px", value: 256 },

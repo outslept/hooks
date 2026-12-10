@@ -75,12 +75,12 @@ function cleanLeadingDash(value?: string): string | undefined {
 
 interface ParsedTags {
   map: Record<string, string>;
-  params: ParameterNode[];
+  params: Array<ParameterNode>;
 }
 
-function parseTags(tags?: RawTag[] | Record<string, string>): ParsedTags {
+function parseTags(tags?: Array<RawTag> | Record<string, string>): ParsedTags {
   const map: Record<string, string> = {};
-  const params: ParameterNode[] = [];
+  const params: Array<ParameterNode> = [];
 
   if (!tags) {
     return { map, params };
@@ -113,8 +113,8 @@ function parseTags(tags?: RawTag[] | Record<string, string>): ParsedTags {
   return { map: tags, params };
 }
 
-function splitTopLevelParams(paramList: string): string[] {
-  const result: string[] = [];
+function splitTopLevelParams(paramList: string): Array<string> {
+  const result: Array<string> = [];
   let current = "";
   let depth = 0;
 
@@ -144,8 +144,8 @@ function splitTopLevelParams(paramList: string): string[] {
 
 function extractFunctionParameters(
   typeStr: string,
-  jsdocParams: ParameterNode[],
-): ParameterNode[] | undefined {
+  jsdocParams: Array<ParameterNode>,
+): Array<ParameterNode> | undefined {
   const fnMatch = typeStr.match(/^(?:<[^>]+>\s*)?\((.*)\)\s*=>\s*(.+)$/s);
   if (!fnMatch) {
     return jsdocParams.length > 0 ? jsdocParams : undefined;
@@ -263,7 +263,7 @@ function isInputInterface(interfaceName?: string): boolean {
 
 function mapDocEntryToTypeNode(entry: DocEntry, interfaceName?: string): TypeNode {
   const { map: tags, params: jsdocParams } = parseTags(
-    entry.tags as RawTag[] | Record<string, string> | undefined,
+    entry.tags as Array<RawTag> | Record<string, string> | undefined,
   );
 
   const { description, defaultValue } = extractDefaultAndCleanDescription(entry.description, tags);
@@ -313,7 +313,7 @@ export async function AutoTypeTable({
     },
     name,
     options,
-  )) as GeneratedDoc[];
+  )) as Array<GeneratedDoc>;
 
   const showInterfaceTitle = !name && output.length > 1;
 

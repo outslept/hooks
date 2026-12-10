@@ -10,7 +10,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 const COUNT_START = 15;
 
-const INTERVAL_OPTIONS: DemoSegmentedOption<number>[] = [
+const INTERVAL_OPTIONS: Array<DemoSegmentedOption<number>> = [
   { label: "1000ms", value: 1000 },
   { label: "200ms", value: 200 },
 ];

@@ -5,7 +5,7 @@ import { renderHook } from "vitest-browser-react";
 
 (globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true;
 
-function createDataTransfer(files: File[]): DataTransfer {
+function createDataTransfer(files: Array<File>): DataTransfer {
   const dt = new DataTransfer();
   for (const file of files) {
     dt.items.add(file);

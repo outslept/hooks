@@ -11,7 +11,7 @@ const MIN = 0;
 const MAX = 10;
 const INITIAL = 5;
 
-const STEP_OPTIONS: DemoSegmentedOption<number>[] = [
+const STEP_OPTIONS: Array<DemoSegmentedOption<number>> = [
   { label: "±1", value: 1 },
   { label: "±3", value: 3 },
 ];

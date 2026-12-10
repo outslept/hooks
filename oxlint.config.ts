@@ -65,7 +65,6 @@ export default defineConfig({
         "quality/no-unsafe-dictionary-type": "off",
         "react/button-has-type": "off",
         "react/set-state-in-effect": "off",
-        "typescript/array-type": "off",
         "typescript/await-thenable": "off",
         "typescript/no-empty-object-type": "off",
         "typescript/no-misused-promises": "off",

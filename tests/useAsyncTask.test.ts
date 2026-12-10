@@ -175,7 +175,7 @@ describe("useAsyncTask", () => {
   it("aborts a pending run when superseded by a newer run and ignores the stale resolution", async () => {
     const firstDeferred = createDeferred<string>();
     const secondDeferred = createDeferred<string>();
-    const signals: AbortSignal[] = [];
+    const signals: Array<AbortSignal> = [];
     const onSuccess = vi.fn();
 
     const { result, act } = await renderHook(() =>

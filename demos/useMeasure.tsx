@@ -17,7 +17,7 @@ const PRESETS = [
 
 type ModeId = "content-box" | "border-box" | "off";
 
-const MODE_OPTIONS: DemoSegmentedOption<ModeId>[] = [
+const MODE_OPTIONS: Array<DemoSegmentedOption<ModeId>> = [
   { label: "content", value: "content-box" },
   { label: "border", value: "border-box" },
   { label: "off", value: "off" },

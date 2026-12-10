@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 
 const TICKS = Array.from({ length: 60 }, (_, i) => i);
 
-const FPS_OPTIONS: DemoSegmentedOption<number | undefined>[] = [
+const FPS_OPTIONS: Array<DemoSegmentedOption<number | undefined>> = [
   { id: "max", label: "max", value: undefined },
   { label: "60", value: 60 },
   { label: "30", value: 30 },

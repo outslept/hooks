@@ -16,7 +16,7 @@ interface CheckoutDraft {
 const STORAGE_KEY = "ohooks-demo-session-draft";
 const COUPON_PRESETS = ["REACT2025", "SHIPFREE", "VIP50"] as const;
 
-const STEPS: { label: string; value: number; id: string }[] = [1, 2, 3].map((step) => ({
+const STEPS: Array<{ label: string; value: number; id: string }> = [1, 2, 3].map((step) => ({
   label: `step ${step}`,
   value: step,
   id: String(step),

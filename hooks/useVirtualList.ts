@@ -29,7 +29,7 @@ export interface UseVirtualListOptions {
 /** Virtualized items, layout props, and scroll controls returned by `useVirtualList`. */
 export interface UseVirtualListReturn<T> {
   /** Slice of items currently within the visible viewport plus overscan. */
-  virtualItems: VirtualItem<T>[];
+  virtualItems: Array<VirtualItem<T>>;
   /** Total pixel height of all items combined. */
   totalHeight: number;
   /** Style props to spread onto the inner positioning wrapper element. */
@@ -40,7 +40,7 @@ export interface UseVirtualListReturn<T> {
   scrollToIndex: (index: number, behavior?: ScrollBehavior) => void;
 }
 
-function findStartIndex(offsets: readonly number[], scrollTop: number): number {
+function findStartIndex(offsets: ReadonlyArray<number>, scrollTop: number): number {
   let low = 0;
   let high = offsets.length - 1;
   while (low <= high) {
@@ -76,7 +76,7 @@ function findStartIndex(offsets: readonly number[], scrollTop: number): number {
  * ```
  */
 export function useVirtualList<T>(
-  items: readonly T[],
+  items: ReadonlyArray<T>,
   options: UseVirtualListOptions,
 ): UseVirtualListReturn<T> {
   const { containerTarget, itemHeight, overscan = 5 } = options;
@@ -162,7 +162,7 @@ export function useVirtualList<T>(
     };
   }, [items.length, itemHeight]);
 
-  const virtualItems = useMemo<VirtualItem<T>[]>(() => {
+  const virtualItems = useMemo<Array<VirtualItem<T>>>(() => {
     const count = items.length;
     if (count === 0) {
       return [];
@@ -175,7 +175,7 @@ export function useVirtualList<T>(
     }
     const startIndex = Math.max(0, rawStartIndex - overscan);
     const endIndex = Math.min(count - 1, rawEndIndex + overscan);
-    const result: VirtualItem<T>[] = [];
+    const result: Array<VirtualItem<T>> = [];
     for (let i = startIndex; i <= endIndex; i += 1) {
       result.push({
         index: i,

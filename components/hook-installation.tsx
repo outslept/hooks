@@ -47,7 +47,7 @@ function dependencyName(url: string): string {
 
 // The manual steps must list exactly what the CLI would install, so they walk the same
 // registry graph. Dependencies come before dependents: the order the files get created in.
-function collectItems(name: string, seen = new Set<string>()): RegistryItem[] {
+function collectItems(name: string, seen = new Set<string>()): Array<RegistryItem> {
   const item = getRegistryItemByName(name);
   if (!item || seen.has(item.name)) {
     return [];
@@ -57,7 +57,7 @@ function collectItems(name: string, seen = new Set<string>()): RegistryItem[] {
   return [...dependencies.flatMap((url) => collectItems(dependencyName(url), seen)), item];
 }
 
-function toManualFiles(items: RegistryItem[]): ManualFile[] {
+function toManualFiles(items: Array<RegistryItem>): Array<ManualFile> {
   return items.flatMap((item) =>
     item.files.flatMap((file) =>
       file.content ? [{ title: file.path, code: file.content.trim() }] : [],
@@ -68,7 +68,7 @@ function toManualFiles(items: RegistryItem[]): ManualFile[] {
 function resolveManualFiles(
   name: string,
   explicitCode?: string,
-): { mainFile: ManualFile; dependencyFiles: ManualFile[] } {
+): { mainFile: ManualFile; dependencyFiles: Array<ManualFile> } {
   const fallbackTitle = `hooks/${kebabToCamel(name)}.ts`;
 
   if (explicitCode) {
@@ -96,7 +96,7 @@ export function HookInstallation({
   const { mainFile, dependencyFiles } = resolveManualFiles(name, code);
   const registryUrl = `${registryBaseUrl.replace(/\/$/, "")}/${name}.json`;
 
-  const commands: PackageManagerCommand[] = INSTALLERS.map(({ id, label, group, prefix }) => ({
+  const commands: Array<PackageManagerCommand> = INSTALLERS.map(({ id, label, group, prefix }) => ({
     id,
     label,
     group,

@@ -12,19 +12,19 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 const PAGE_SIZE = 6;
 const MAX_ITEMS = 100;
 
-const MODE_OPTIONS: DemoSegmentedOption<boolean>[] = [
+const MODE_OPTIONS: Array<DemoSegmentedOption<boolean>> = [
   { label: "auto", value: true, id: "auto" },
   { label: "manual", value: false, id: "manual" },
 ];
 
-function createPage(start: number, count: number): number[] {
+function createPage(start: number, count: number): Array<number> {
   return Array.from({ length: count }, (_, i) => start + i + 1);
 }
 
 export default function UseInfiniteScrollDemo() {
   const rootRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
-  const [items, setItems] = useState<number[]>(() => createPage(0, PAGE_SIZE));
+  const [items, setItems] = useState<Array<number>>(() => createPage(0, PAGE_SIZE));
   const [autoEnabled, setAutoEnabled] = useState<boolean>(true);
 
   const hasMore = items.length < MAX_ITEMS;

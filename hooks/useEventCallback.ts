@@ -15,7 +15,7 @@ import { useLatest } from "./useLatest";
  * });
  * ```
  */
-export function useEventCallback<T extends (...args: never[]) => unknown>(fn: T): T {
+export function useEventCallback<T extends (...args: Array<never>) => unknown>(fn: T): T {
   const fnRef = useLatest(fn);
 
   return useCallback((...args: Parameters<T>) => fnRef.current(...args), [fnRef]) as T;

@@ -16,7 +16,7 @@ import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
-const TIMEOUT_OPTIONS: DemoSegmentedOption<number>[] = [
+const TIMEOUT_OPTIONS: Array<DemoSegmentedOption<number>> = [
   { label: "1.5s", value: 1500, id: "1500" },
   { label: "3s", value: 3000, id: "3000" },
   { label: "5s", value: 5000, id: "5000" },

@@ -13,7 +13,7 @@ function TitleUpdater({ title }: { title: string }) {
   return null;
 }
 
-const MOUNT_MODES: DemoSegmentedOption<boolean>[] = [
+const MOUNT_MODES: Array<DemoSegmentedOption<boolean>> = [
   { id: "mounted", label: "mounted", value: true },
   { id: "unmounted", label: "unmounted", value: false },
 ];

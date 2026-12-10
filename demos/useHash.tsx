@@ -11,7 +11,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 const TABS = ["overview", "metrics", "settings"] as const;
 
-const HISTORY_OPTIONS: DemoSegmentedOption<boolean>[] = [
+const HISTORY_OPTIONS: Array<DemoSegmentedOption<boolean>> = [
   { label: "replace", value: true, id: "replace" },
   { label: "push", value: false, id: "push" },
 ];

@@ -10,7 +10,7 @@ export interface ThrottleOptions {
 }
 
 /** A throttled function with `cancel`, `flush`, and `isPending` control methods. */
-export interface ThrottledFunction<T extends (...args: never[]) => unknown> {
+export interface ThrottledFunction<T extends (...args: Array<never>) => unknown> {
   /** Invokes the throttled function. */
   (...args: Parameters<T>): ReturnType<T> | undefined;
   /** Cancels any pending trailing invocation and resets the timer. */
@@ -41,7 +41,7 @@ function getNow(): number {
  * }, 200);
  * ```
  */
-export function useThrottleCallback<T extends (...args: never[]) => unknown>(
+export function useThrottleCallback<T extends (...args: Array<never>) => unknown>(
   fn: T,
   wait: number,
   options: ThrottleOptions = {},

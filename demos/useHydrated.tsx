@@ -11,7 +11,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 type SnapshotMode = "client" | "ssr";
 
-const SNAPSHOT_OPTIONS: DemoSegmentedOption<SnapshotMode>[] = [
+const SNAPSHOT_OPTIONS: Array<DemoSegmentedOption<SnapshotMode>> = [
   { label: "client", value: "client" },
   { label: "ssr fallback", value: "ssr" },
 ];

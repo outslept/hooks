@@ -4,9 +4,9 @@ export interface UseHistoryStateReturn<T> {
   /** Current present state value */
   state: T;
   /** Array of previous state snapshots */
-  past: readonly T[];
+  past: ReadonlyArray<T>;
   /** Array of undone state snapshots available for redo */
-  future: readonly T[];
+  future: ReadonlyArray<T>;
   /** Whether there is at least one past state to undo to */
   canUndo: boolean;
   /** Whether there is at least one future state to redo to */
@@ -24,9 +24,9 @@ export interface UseHistoryStateReturn<T> {
 }
 
 interface HistorySnapshot<T> {
-  past: T[];
+  past: Array<T>;
   present: T;
-  future: T[];
+  future: Array<T>;
 }
 
 /**

@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
-const ACCURACY_OPTIONS: DemoSegmentedOption<boolean>[] = [
+const ACCURACY_OPTIONS: Array<DemoSegmentedOption<boolean>> = [
   { label: "standard", value: false, id: "standard" },
   { label: "highAccuracy", value: true, id: "high" },
 ];

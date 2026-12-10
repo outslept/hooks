@@ -12,7 +12,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 // 21 steps make the ratio update in 5% increments while scrolling.
 const THRESHOLDS = Array.from({ length: 21 }, (_, i) => Number((i / 20).toFixed(2)));
 
-const MODE_OPTIONS: DemoSegmentedOption<boolean>[] = [
+const MODE_OPTIONS: Array<DemoSegmentedOption<boolean>> = [
   { id: "live", label: "live", value: false },
   { id: "freeze", label: "freeze", value: true },
 ];

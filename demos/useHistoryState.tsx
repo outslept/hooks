@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
-const CAPACITY_OPTIONS: DemoSegmentedOption<number>[] = [
+const CAPACITY_OPTIONS: Array<DemoSegmentedOption<number>> = [
   { label: "cap 3", value: 3, id: "3" },
   { label: "cap 5", value: 5, id: "5" },
   { label: "cap 10", value: 10, id: "10" },

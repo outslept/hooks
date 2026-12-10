@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { DemoLabel, DemoSegmented, DemoStats } from "@/components/demo-kit";
 
-const AXES: { label: string; value: PointerDragAxis }[] = [
+const AXES: Array<{ label: string; value: PointerDragAxis }> = [
   { label: "both", value: "both" },
   { label: "x", value: "x" },
   { label: "y", value: "y" },

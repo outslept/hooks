@@ -9,8 +9,8 @@ import { DemoLabel, DemoPanel, DemoSegmented, DemoStats, usePulse } from "@/comp
 
 type StatusItem = "idle" | "queue" | "run" | "done";
 
-const STATUSES: StatusItem[] = ["idle", "queue", "run", "done"];
-const STATUS_OPTIONS: { label: string; value: StatusItem }[] = STATUSES.map((item) => ({
+const STATUSES: Array<StatusItem> = ["idle", "queue", "run", "done"];
+const STATUS_OPTIONS: Array<{ label: string; value: StatusItem }> = STATUSES.map((item) => ({
   label: item,
   value: item,
 }));

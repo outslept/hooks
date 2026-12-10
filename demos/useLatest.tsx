@@ -17,7 +17,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 type DelayMs = 1000 | 2000 | 3000;
 
-const DELAY_OPTIONS: DemoSegmentedOption<DelayMs>[] = [
+const DELAY_OPTIONS: Array<DemoSegmentedOption<DelayMs>> = [
   { id: "1000", label: "1s", value: 1000 },
   { id: "2000", label: "2s", value: 2000 },
   { id: "3000", label: "3s", value: 3000 },

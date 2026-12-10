@@ -4,9 +4,9 @@ import { useEventCallback } from "./useEventCallback";
 
 export interface UseListActions<T> {
   /** Standard React state setter for replacing or updating the array */
-  set: Dispatch<SetStateAction<T[]>>;
+  set: Dispatch<SetStateAction<Array<T>>>;
   /** Appends one or more items to the end of the list */
-  push: (...items: T[]) => void;
+  push: (...items: Array<T>) => void;
   /** Replaces the item at `index` (supports negative indices) */
   updateAt: (index: number, item: T) => void;
   /** Inserts an item at `index` (clamped to list bounds, supports negative indices) */
@@ -14,7 +14,7 @@ export interface UseListActions<T> {
   /** Removes the item at `index` (supports negative indices) */
   removeAt: (index: number) => void;
   /** Keeps only items that satisfy the predicate function */
-  filter: (predicate: (value: T, index: number, array: T[]) => boolean) => void;
+  filter: (predicate: (value: T, index: number, array: Array<T>) => boolean) => void;
   /** Sorts the list in place (immutably) using an optional comparator */
   sort: (compareFn?: (a: T, b: T) => number) => void;
   /** Empties the list */
@@ -35,13 +35,15 @@ export interface UseListActions<T> {
  * const [items, { push, removeAt, clear }] = useList<string>(['a', 'b']);
  * ```
  */
-export function useList<T>(initialValue: T[] | (() => T[]) = []): [T[], UseListActions<T>] {
-  const resolveInitial = (): T[] =>
-    typeof initialValue === "function" ? (initialValue as () => T[])() : initialValue;
+export function useList<T>(
+  initialValue: Array<T> | (() => Array<T>) = [],
+): [Array<T>, UseListActions<T>] {
+  const resolveInitial = (): Array<T> =>
+    typeof initialValue === "function" ? (initialValue as () => Array<T>)() : initialValue;
 
-  const [list, setList] = useState<T[]>(() => [...resolveInitial()]);
+  const [list, setList] = useState<Array<T>>(() => [...resolveInitial()]);
 
-  const push = useEventCallback((...items: T[]) => {
+  const push = useEventCallback((...items: Array<T>) => {
     if (items.length === 0) {
       return;
     }
@@ -83,9 +85,11 @@ export function useList<T>(initialValue: T[] | (() => T[]) = []): [T[], UseListA
     });
   });
 
-  const filter = useEventCallback((predicate: (value: T, index: number, array: T[]) => boolean) => {
-    setList((prev) => prev.filter(predicate));
-  });
+  const filter = useEventCallback(
+    (predicate: (value: T, index: number, array: Array<T>) => boolean) => {
+      setList((prev) => prev.filter(predicate));
+    },
+  );
 
   const sort = useEventCallback((compareFn?: (a: T, b: T) => number) => {
     setList((prev) => [...prev].sort(compareFn));

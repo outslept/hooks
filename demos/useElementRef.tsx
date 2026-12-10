@@ -10,7 +10,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 type TagOption = "div" | "section" | "article";
 
-const TAG_OPTIONS: DemoSegmentedOption<TagOption>[] = [
+const TAG_OPTIONS: Array<DemoSegmentedOption<TagOption>> = [
   { label: "<div>", value: "div" },
   { label: "<section>", value: "section" },
   { label: "<article>", value: "article" },

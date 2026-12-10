@@ -10,7 +10,7 @@ export interface DebounceOptions {
   maxWait?: number;
 }
 
-export interface DebouncedFunction<T extends (...args: never[]) => unknown> {
+export interface DebouncedFunction<T extends (...args: Array<never>) => unknown> {
   /** Invokes the debounced function */
   (...args: Parameters<T>): ReturnType<T> | undefined;
   /** Cancels any pending delayed invocation */
@@ -41,7 +41,7 @@ function getNow(): number {
  * }, 300);
  * ```
  */
-export function useDebounceCallback<T extends (...args: never[]) => unknown>(
+export function useDebounceCallback<T extends (...args: Array<never>) => unknown>(
   fn: T,
   delay: number,
   options: DebounceOptions = {},

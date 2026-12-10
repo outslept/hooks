@@ -13,7 +13,7 @@ export interface UseScrollSpyOptions {
   /** `IntersectionObserver` root margin (default: `'0px 0px -80% 0px'`). */
   rootMargin?: string;
   /** `IntersectionObserver` visibility threshold(s) (default: `0`). */
-  threshold?: number | number[];
+  threshold?: number | Array<number>;
   /** Top pixel offset subtracted when ranking visible sections (default: `0`). */
   offset?: number;
 }
@@ -47,7 +47,7 @@ function resolveSectionElement(target: ScrollSpyTarget): HTMLElement | null {
  * ```
  */
 export function useScrollSpy(
-  targets: readonly ScrollSpyTarget[],
+  targets: ReadonlyArray<ScrollSpyTarget>,
   options: UseScrollSpyOptions = {},
 ): string | null {
   const { root, rootMargin = "0px 0px -80% 0px", threshold = 0, offset = 0 } = options;

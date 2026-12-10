@@ -8,7 +8,7 @@ import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
-const GAP_OPTIONS: DemoSegmentedOption<boolean>[] = [
+const GAP_OPTIONS: Array<DemoSegmentedOption<boolean>> = [
   { id: "gap-true", label: "gap: true", value: true },
   { id: "gap-false", label: "gap: false", value: false },
 ];

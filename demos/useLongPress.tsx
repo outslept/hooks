@@ -14,7 +14,7 @@ const THRESHOLDS = [400, 700, 1000] as const;
 type Threshold = (typeof THRESHOLDS)[number];
 type HoldStatus = "idle" | "holding" | "triggered" | "canceled";
 
-const THRESHOLD_OPTIONS: DemoSegmentedOption<Threshold>[] = THRESHOLDS.map((ms) => ({
+const THRESHOLD_OPTIONS: Array<DemoSegmentedOption<Threshold>> = THRESHOLDS.map((ms) => ({
   id: String(ms),
   label: `${ms}ms`,
   value: ms,

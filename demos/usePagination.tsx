@@ -11,7 +11,7 @@ const TOTAL_ITEMS = 95;
 
 type PageSize = 5 | 10 | 20;
 
-const PAGE_SIZES: { label: string; value: PageSize; id: string }[] = [
+const PAGE_SIZES: Array<{ label: string; value: PageSize; id: string }> = [
   { label: "5/page", value: 5, id: "5" },
   { label: "10/page", value: 10, id: "10" },
   { label: "20/page", value: 20, id: "20" },

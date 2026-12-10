@@ -12,7 +12,7 @@ const INITIAL_JOBS = ["#101", "#102", "#103"] as const;
 
 type BatchSize = 1 | 2;
 
-const BATCHES: { label: string; value: BatchSize; id: string }[] = [
+const BATCHES: Array<{ label: string; value: BatchSize; id: string }> = [
   { label: "+1", value: 1, id: "1" },
   { label: "+2", value: 2, id: "2" },
 ];
@@ -25,7 +25,7 @@ export default function UseQueueDemo() {
   const nextIdRef = useRef(104);
 
   const handleEnqueue = () => {
-    const items: string[] = [];
+    const items: Array<string> = [];
     for (let i = 0; i < batchSize; i += 1) {
       items.push(`#${nextIdRef.current++}`);
     }

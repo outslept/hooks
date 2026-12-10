@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
-const RESET_OPTIONS: DemoSegmentedOption<number>[] = [
+const RESET_OPTIONS: Array<DemoSegmentedOption<number>> = [
   { label: "1500ms", value: 1500 },
   { label: "3000ms", value: 3000 },
 ];

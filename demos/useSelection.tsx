@@ -12,7 +12,7 @@ const FILES = ["useSelection.ts", "useBoolean.ts", "useStorage.ts", "useMedia.ts
 type FileItem = (typeof FILES)[number];
 
 type SelectionMode = "multi" | "single";
-const MODES: readonly DemoSegmentedOption<SelectionMode>[] = [
+const MODES: ReadonlyArray<DemoSegmentedOption<SelectionMode>> = [
   { label: "multi", value: "multi" },
   { label: "single", value: "single" },
 ];

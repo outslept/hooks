@@ -9,7 +9,7 @@ import { DemoLabel, DemoPanel, DemoSegmented, DemoStats, usePulse } from "@/comp
 
 type Step = 1 | 5 | 10;
 
-const STEPS: { label: string; value: Step; id: string }[] = [
+const STEPS: Array<{ label: string; value: Step; id: string }> = [
   { label: "±1", value: 1, id: "1" },
   { label: "±5", value: 5, id: "5" },
   { label: "±10", value: 10, id: "10" },

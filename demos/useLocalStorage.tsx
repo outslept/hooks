@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 
 const STORAGE_KEY = "demo-local-username";
 
-const PRESET_OPTIONS: DemoSegmentedOption<string>[] = [
+const PRESET_OPTIONS: Array<DemoSegmentedOption<string>> = [
   { label: "Ada", value: "Ada Lovelace" },
   { label: "Grace", value: "Grace Hopper" },
   { label: "Alan", value: "Alan Turing" },

@@ -9,7 +9,7 @@ export interface HookLink {
 
 export interface HookGroup {
   label: string;
-  hooks: HookLink[];
+  hooks: Array<HookLink>;
 }
 
 function toText(value: unknown): string {
@@ -18,8 +18,8 @@ function toText(value: unknown): string {
 
 // Separators in meta.json ("---State---") open a group; pages before the first separator
 // fall into an unlabeled one.
-export function getHookGroups(): HookGroup[] {
-  const groups: HookGroup[] = [];
+export function getHookGroups(): Array<HookGroup> {
+  const groups: Array<HookGroup> = [];
 
   const addGroup = (label: string): HookGroup => {
     const group: HookGroup = { label, hooks: [] };
@@ -35,7 +35,7 @@ export function getHookGroups(): HookGroup[] {
     group.hooks.push({ name: toText(name), url });
   };
 
-  const walk = (nodes: TreeNode[]) => {
+  const walk = (nodes: Array<TreeNode>) => {
     for (const node of nodes) {
       if (node.type === "separator") {
         addGroup(toText(node.name));

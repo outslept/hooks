@@ -12,7 +12,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 type SpaceId = "element" | "client" | "page" | "screen";
 
-const SPACE_OPTIONS: DemoSegmentedOption<SpaceId>[] = [
+const SPACE_OPTIONS: Array<DemoSegmentedOption<SpaceId>> = [
   { label: "element", value: "element" },
   { label: "client", value: "client" },
   { label: "page", value: "page" },

@@ -95,7 +95,7 @@ export function useInert(
       return;
     }
 
-    const affectedElements: HTMLElement[] = [];
+    const affectedElements: Array<HTMLElement> = [];
 
     if (trapSiblings) {
       const bodyChildren = Array.from(document.body.children);

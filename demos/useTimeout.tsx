@@ -16,7 +16,7 @@ import {
 import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { useTimeout } from "@/hooks/useTimeout";
 
-const DELAY_OPTIONS: readonly DemoSegmentedOption<number | null>[] = [
+const DELAY_OPTIONS: ReadonlyArray<DemoSegmentedOption<number | null>> = [
   { label: "1000ms", value: 1000 },
   { label: "2000ms", value: 2000 },
   { label: "null", value: null },

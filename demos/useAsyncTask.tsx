@@ -22,7 +22,7 @@ interface TaskPayload {
 
 const TASK_MS = 1500;
 
-const OUTCOMES: DemoSegmentedOption<boolean>[] = [
+const OUTCOMES: Array<DemoSegmentedOption<boolean>> = [
   { id: "resolve", label: "resolve", value: false },
   { id: "reject", label: "reject", value: true },
 ];

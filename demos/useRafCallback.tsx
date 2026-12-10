@@ -10,7 +10,7 @@ import { useRafCallback } from "@/hooks/useRafCallback";
 
 type ExecMode = "raf" | "flush" | "cancel";
 
-const MODES: { label: string; value: ExecMode }[] = [
+const MODES: Array<{ label: string; value: ExecMode }> = [
   { label: "raf", value: "raf" },
   { label: "flush", value: "flush" },
   { label: "cancel", value: "cancel" },
@@ -31,7 +31,7 @@ export default function UseRafCallbackDemo() {
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const nativeEvent = e.nativeEvent as PointerEvent & {
-      getCoalescedEvents?: () => PointerEvent[];
+      getCoalescedEvents?: () => Array<PointerEvent>;
     };
     const samples =
       typeof nativeEvent.getCoalescedEvents === "function"

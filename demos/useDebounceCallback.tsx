@@ -16,7 +16,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 type EdgeMode = "trailing" | "leading";
 
-const EDGE_MODES: DemoSegmentedOption<EdgeMode>[] = [
+const EDGE_MODES: Array<DemoSegmentedOption<EdgeMode>> = [
   { label: "trailing", value: "trailing" },
   { label: "leading", value: "leading" },
 ];

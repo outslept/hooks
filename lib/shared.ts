@@ -17,7 +17,7 @@ export const gitConfig = {
 // Structural on purpose: importing the page type from `@/lib/source` would
 // create a cycle, because the loader there reads `docsRoute` from this module.
 interface PageWithSlugs {
-  readonly slugs: readonly string[];
+  readonly slugs: ReadonlyArray<string>;
 }
 
 export function getPageImageUrl(page: PageWithSlugs) {

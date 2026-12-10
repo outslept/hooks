@@ -10,7 +10,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 type TargetMode = "element" | "document";
 
-const TARGET_OPTIONS: DemoSegmentedOption<TargetMode>[] = [
+const TARGET_OPTIONS: Array<DemoSegmentedOption<TargetMode>> = [
   { label: "element", value: "element" },
   { label: "document", value: "document" },
 ];

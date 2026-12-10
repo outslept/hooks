@@ -14,7 +14,7 @@ const VARIANTS = ["ocean", "amber", "violet"] as const;
 type Variant = (typeof VARIANTS)[number];
 type ModeId = "all" | "attr" | "off";
 
-const MODE_OPTIONS: DemoSegmentedOption<ModeId>[] = [
+const MODE_OPTIONS: Array<DemoSegmentedOption<ModeId>> = [
   { label: "all", value: "all" },
   { label: "attr", value: "attr" },
   { label: "off", value: "off" },

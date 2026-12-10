@@ -17,7 +17,7 @@ describe("useScreenOrientation", () => {
   });
 
   it("reads screen.orientation, preserves snapshot when unchanged, updates on change, and delegates lock/unlock", async () => {
-    const lockedModes: string[] = [];
+    const lockedModes: Array<string> = [];
     let unlockedCount = 0;
 
     const fakeOrientation = Object.assign(new EventTarget(), {

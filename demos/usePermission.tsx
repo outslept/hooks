@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { DemoReadout, DemoScreen, DemoSegmented, usePulse } from "@/components/demo-kit";
 
-const PERMISSIONS: { label: string; value: ExtendedPermissionName }[] = [
+const PERMISSIONS: Array<{ label: string; value: ExtendedPermissionName }> = [
   { label: "geo", value: "geolocation" },
   { label: "notify", value: "notifications" },
   { label: "camera", value: "camera" },

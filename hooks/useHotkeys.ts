@@ -58,7 +58,7 @@ function normalizeKeyName(key: string): string {
   return KEY_ALIASES[lower] ?? lower;
 }
 
-function tokenizeCombo(combo: string): string[] {
+function tokenizeCombo(combo: string): Array<string> {
   const trimmed = combo.trim().toLowerCase();
   if (!trimmed) {
     return [];
@@ -196,7 +196,7 @@ export function matchesHotkey(
  * ```
  */
 export function useHotkeys(
-  keys: string | readonly string[],
+  keys: string | ReadonlyArray<string>,
   callback: HotkeyCallback,
   options: UseHotkeysOptions = {},
 ): void {

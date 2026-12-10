@@ -9,7 +9,7 @@ export interface UseIntersectionObserverOptions {
   /** Margin around the `root` element (default: `'0px'`) */
   rootMargin?: string;
   /** Visibility ratio threshold(s) at which the observer callback fires (default: `0`) */
-  threshold?: number | number[];
+  threshold?: number | Array<number>;
   /** Stop observing once the target element has intersected at least once (default: `false`) */
   freezeOnceVisible?: boolean;
   /** Whether the observer is active (default: `true`) */

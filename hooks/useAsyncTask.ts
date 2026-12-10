@@ -24,7 +24,7 @@ export interface UseAsyncTaskOptions<TResult> {
   onAbort?: () => void;
 }
 
-export interface UseAsyncTaskReturn<TArgs extends unknown[], TResult> {
+export interface UseAsyncTaskReturn<TArgs extends Array<unknown>, TResult> {
   /** Current execution status of the task */
   status: AsyncTaskStatus;
   /** Resolved data from the latest successful run */
@@ -76,7 +76,7 @@ function isAbortException(error: unknown): boolean {
  * );
  * ```
  */
-export function useAsyncTask<TArgs extends unknown[], TResult>(
+export function useAsyncTask<TArgs extends Array<unknown>, TResult>(
   task: (context: AsyncTaskContext, ...args: TArgs) => Promise<TResult>,
   options: UseAsyncTaskOptions<TResult> = {},
 ): UseAsyncTaskReturn<TArgs, TResult> {

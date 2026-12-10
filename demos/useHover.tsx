@@ -8,7 +8,7 @@ import type { DemoSegmentedOption } from "@/components/demo-kit";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
-const DELAY_OPTIONS: DemoSegmentedOption<number>[] = [
+const DELAY_OPTIONS: Array<DemoSegmentedOption<number>> = [
   { label: "0ms", value: 0, id: "0" },
   { label: "150ms", value: 150, id: "150" },
   { label: "400ms", value: 400, id: "400" },

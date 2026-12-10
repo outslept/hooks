@@ -14,7 +14,7 @@ const KEYS = ["cache", "retry", "timeout", "workers"] as const;
 
 type ConfigKey = (typeof KEYS)[number];
 
-const KEY_OPTIONS: DemoSegmentedOption<ConfigKey>[] = KEYS.map((key) => ({
+const KEY_OPTIONS: Array<DemoSegmentedOption<ConfigKey>> = KEYS.map((key) => ({
   label: key,
   value: key,
 }));

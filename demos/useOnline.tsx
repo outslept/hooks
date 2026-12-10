@@ -9,7 +9,7 @@ import { DemoReadout, DemoScreen, DemoSegmented, DemoStats, usePulse } from "@/c
 
 type ModeId = "system" | "online" | "offline";
 
-const MODES: { label: string; value: ModeId }[] = [
+const MODES: Array<{ label: string; value: ModeId }> = [
   { label: "system", value: "system" },
   { label: "online", value: "online" },
   { label: "offline", value: "offline" },

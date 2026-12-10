@@ -7,7 +7,7 @@ import { resolveTargetElement } from "@/lib/event-target";
 
 export interface UseDropZoneOptions {
   /** Accepted MIME types or file extensions (e.g., `'image/*,.pdf'` or `['image/png', '.jpg']`) */
-  accept?: string | readonly string[];
+  accept?: string | ReadonlyArray<string>;
   /** Allow dropping multiple files at once (default: `true`) */
   multiple?: boolean;
   /** Disable drag-and-drop handling (default: `false`) */
@@ -15,9 +15,9 @@ export interface UseDropZoneOptions {
   /** Prevent default browser behavior for drops outside the drop zone (default: `false`) */
   preventDefaultForUnhandled?: boolean;
   /** Callback invoked when valid files are dropped */
-  onDrop?: (files: File[], event: DragEvent | ReactDragEvent) => void;
+  onDrop?: (files: Array<File>, event: DragEvent | ReactDragEvent) => void;
   /** Callback invoked when dropped files fail MIME/extension or `multiple` validation */
-  onDropRejected?: (rejectedFiles: File[], event: DragEvent | ReactDragEvent) => void;
+  onDropRejected?: (rejectedFiles: Array<File>, event: DragEvent | ReactDragEvent) => void;
   /** Callback invoked when a dragged item enters the drop zone */
   onDragEnter?: (event: DragEvent | ReactDragEvent) => void;
   /** Callback invoked while a dragged item moves over the drop zone */
@@ -43,7 +43,7 @@ export interface UseDropZoneReturn {
   /** Whether the currently dragged item violates `accept` or `multiple` rules */
   isInvalid: boolean;
   /** Array of files from the most recent valid drop */
-  files: File[];
+  files: Array<File>;
   /** Clears the `files` state array */
   clearFiles: () => void;
   /** Prop getter for binding drag-and-drop handlers directly onto a JSX element */
@@ -52,7 +52,7 @@ export interface UseDropZoneReturn {
   ) => DropZoneRootProps;
 }
 
-function normalizeAcceptList(accept?: string | readonly string[]): string[] {
+function normalizeAcceptList(accept?: string | ReadonlyArray<string>): Array<string> {
   if (!accept) {
     return [];
   }
@@ -63,7 +63,7 @@ function normalizeAcceptList(accept?: string | readonly string[]): string[] {
 function matchesMimeOrExtension(
   mimeType: string,
   fileName: string,
-  acceptRules: readonly string[],
+  acceptRules: ReadonlyArray<string>,
 ): boolean {
   if (acceptRules.length === 0) {
     return true;
@@ -95,7 +95,7 @@ function matchesMimeOrExtension(
 
 function isDataTransferInvalid(
   dataTransfer: DataTransfer | null,
-  acceptRules: readonly string[],
+  acceptRules: ReadonlyArray<string>,
   multiple: boolean,
 ): boolean {
   if (!dataTransfer) {
@@ -127,9 +127,9 @@ function isDataTransferInvalid(
 
 function partitionFiles(
   fileList: FileList | null | undefined,
-  acceptRules: readonly string[],
+  acceptRules: ReadonlyArray<string>,
   multiple: boolean,
-): { accepted: File[]; rejected: File[] } {
+): { accepted: Array<File>; rejected: Array<File> } {
   if (!fileList || fileList.length === 0) {
     return { accepted: [], rejected: [] };
   }
@@ -139,8 +139,8 @@ function partitionFiles(
     return { accepted: [], rejected: allFiles };
   }
 
-  const accepted: File[] = [];
-  const rejected: File[] = [];
+  const accepted: Array<File> = [];
+  const rejected: Array<File> = [];
 
   for (const file of allFiles) {
     if (matchesMimeOrExtension(file.type, file.name, acceptRules)) {
@@ -198,7 +198,7 @@ export function useDropZone(
 
   const [isOver, setIsOver] = useState<boolean>(false);
   const [isInvalid, setIsInvalid] = useState<boolean>(false);
-  const [files, setFiles] = useState<File[]>([]);
+  const [files, setFiles] = useState<Array<File>>([]);
 
   const dragCounterRef: { current: number } = useRef(0);
 

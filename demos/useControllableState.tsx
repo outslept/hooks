@@ -10,7 +10,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 type ControlMode = "controlled" | "uncontrolled";
 
-const MODES: DemoSegmentedOption<ControlMode>[] = [
+const MODES: Array<DemoSegmentedOption<ControlMode>> = [
   { label: "controlled", value: "controlled" },
   { label: "uncontrolled", value: "uncontrolled" },
 ];

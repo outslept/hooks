@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
-const DELAY_OPTIONS: DemoSegmentedOption<number>[] = [
+const DELAY_OPTIONS: Array<DemoSegmentedOption<number>> = [
   { label: "500ms", value: 500 },
   { label: "1200ms", value: 1200 },
 ];

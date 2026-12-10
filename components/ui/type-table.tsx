@@ -18,7 +18,7 @@ export interface TypeNode {
   required?: boolean;
   optional?: boolean;
   deprecated?: boolean;
-  parameters?: ParameterNode[];
+  parameters?: Array<ParameterNode>;
   returns?: React.ReactNode;
 }
 export interface TypeTableProps extends React.ComponentPropsWithoutRef<"div"> {

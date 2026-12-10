@@ -56,7 +56,7 @@ function writeCookieToDocument(name: string, value: string, attrs: CookieAttribu
     return;
   }
 
-  const segments: string[] = [`${encodeURIComponent(name)}=${encodeURIComponent(value)}`];
+  const segments: Array<string> = [`${encodeURIComponent(name)}=${encodeURIComponent(value)}`];
 
   const path = attrs.path ?? "/";
   if (path) {

@@ -9,21 +9,21 @@ export interface UseSelectionOptions<T, TKey = T> {
   /** Allow selecting multiple items simultaneously (default: `true`). */
   multiple?: boolean | undefined;
   /** Controlled array of selected keys. */
-  value?: readonly TKey[] | undefined;
+  value?: ReadonlyArray<TKey> | undefined;
   /** Initial selected keys in uncontrolled mode (default: `[]`). */
-  defaultValue?: readonly TKey[] | undefined;
+  defaultValue?: ReadonlyArray<TKey> | undefined;
   /** Callback fired whenever the selected keys change. */
-  onChange?: ((selectedKeys: TKey[]) => void) | undefined;
+  onChange?: ((selectedKeys: Array<TKey>) => void) | undefined;
 }
 
 /** Selection state and actions returned by `useSelection`. */
 export interface UseSelectionReturn<T, TKey = T> {
   /** Array of currently selected item keys. */
-  selectedKeys: readonly TKey[];
+  selectedKeys: ReadonlyArray<TKey>;
   /** `Set` of currently selected item keys for O(1) lookups. */
   selectedSet: ReadonlySet<TKey>;
   /** Array of items from `items` whose keys are currently selected. */
-  selectedItems: T[];
+  selectedItems: Array<T>;
   /** Returns `true` if `key` is currently selected. */
   isSelected: (key: TKey) => boolean;
   /** Whether every item in `items` is selected. */
@@ -47,7 +47,7 @@ export interface UseSelectionReturn<T, TKey = T> {
   /** Selects all items if not all are selected, otherwise clears the selection. */
   toggleAll: () => void;
   /** Replaces the entire selection with `keys`. */
-  setSelectedKeys: (keys: TKey[]) => void;
+  setSelectedKeys: (keys: Array<TKey>) => void;
 }
 
 /**
@@ -66,7 +66,7 @@ export interface UseSelectionReturn<T, TKey = T> {
  * ```
  */
 export function useSelection<T, TKey = T>(
-  items: readonly T[],
+  items: ReadonlyArray<T>,
   options: UseSelectionOptions<T, TKey> = {},
 ): UseSelectionReturn<T, TKey> {
   const {
@@ -77,7 +77,7 @@ export function useSelection<T, TKey = T>(
     onChange,
   } = options;
 
-  const [selectedKeys = [], setSelectedKeysState] = useControllableState<TKey[]>({
+  const [selectedKeys = [], setSelectedKeysState] = useControllableState<Array<TKey>>({
     value: value ? [...value] : undefined,
     defaultValue: () => [...defaultValue],
     onChange,
@@ -180,7 +180,7 @@ export function useSelection<T, TKey = T>(
     }
   });
 
-  const setSelectedKeys = useEventCallback((keys: TKey[]) => {
+  const setSelectedKeys = useEventCallback((keys: Array<TKey>) => {
     setSelectedKeysState(multiple ? keys : keys.slice(0, 1));
   });
 

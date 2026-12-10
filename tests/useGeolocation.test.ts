@@ -19,7 +19,7 @@ describe("useGeolocation", () => {
     let successCb: PositionCallback | null = null;
     let errorCb: PositionErrorCallback | null = null;
     let watchCalls = 0;
-    const clearedIds: number[] = [];
+    const clearedIds: Array<number> = [];
 
     Object.defineProperty(navigator, "geolocation", {
       value: {

@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
-const MODE_OPTIONS: DemoSegmentedOption<boolean>[] = [
+const MODE_OPTIONS: Array<DemoSegmentedOption<boolean>> = [
   { label: "continuous", value: false, id: "continuous" },
   { label: "once: true", value: true, id: "once" },
 ];

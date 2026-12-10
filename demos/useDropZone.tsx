@@ -12,7 +12,7 @@ import { cn } from "@/lib/cn";
 
 type AcceptFilter = "*/*" | "image/*";
 
-const ACCEPT_OPTIONS: DemoSegmentedOption<AcceptFilter>[] = [
+const ACCEPT_OPTIONS: Array<DemoSegmentedOption<AcceptFilter>> = [
   { label: "*/*", value: "*/*" },
   { label: "image/*", value: "image/*" },
 ];

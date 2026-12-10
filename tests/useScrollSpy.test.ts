@@ -33,10 +33,10 @@ describe("useScrollSpy", () => {
 
   it("identifies the topmost visible section inside root across selector, id, ref, and element targets", async () => {
     const s2Ref = { current: s2 };
-    const defaultTargets: readonly ScrollSpyTarget[] = ["#sec-1", "sec-1", s2Ref, s2];
+    const defaultTargets: ReadonlyArray<ScrollSpyTarget> = ["#sec-1", "sec-1", s2Ref, s2];
 
     const { result, rerender } = await renderHook(
-      (props?: { targets: readonly ScrollSpyTarget[] }) =>
+      (props?: { targets: ReadonlyArray<ScrollSpyTarget> }) =>
         useScrollSpy(props?.targets ?? defaultTargets, {
           root: rootEl,
           rootMargin: "0px",

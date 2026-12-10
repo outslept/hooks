@@ -28,7 +28,7 @@ const SOURCES = [
 
 type SourceKey = (typeof SOURCES)[number]["key"];
 
-const SOURCE_OPTIONS: { label: string; value: SourceKey }[] = SOURCES.map((item) => ({
+const SOURCE_OPTIONS: Array<{ label: string; value: SourceKey }> = SOURCES.map((item) => ({
   label: item.key,
   value: item.key,
 }));

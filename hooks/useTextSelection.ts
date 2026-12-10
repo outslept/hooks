@@ -9,7 +9,7 @@ export interface TextSelectionState {
   /** Bounding client rectangle of the primary selection range, or `null` when empty. */
   rect: DOMRect | null;
   /** Cloned `Range` objects comprising the current selection. */
-  ranges: Range[];
+  ranges: Array<Range>;
   /** Underlying browser `Selection` object, or `null` when empty. */
   selection: Selection | null;
 }
@@ -31,7 +31,7 @@ function isSameRect(a: DOMRect | null, b: DOMRect | null): boolean {
   return a.top === b.top && a.left === b.left && a.width === b.width && a.height === b.height;
 }
 
-function isSameRanges(a: Range[], b: Range[]): boolean {
+function isSameRanges(a: Array<Range>, b: Array<Range>): boolean {
   if (a.length !== b.length) {
     return false;
   }
@@ -117,7 +117,7 @@ export function useTextSelection(target?: EventListenerTarget<HTMLElement>): Tex
         }
       }
 
-      const ranges: Range[] = [];
+      const ranges: Array<Range> = [];
       for (let i = 0; i < sel.rangeCount; i += 1) {
         ranges.push(sel.getRangeAt(i).cloneRange());
       }

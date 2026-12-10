@@ -195,8 +195,8 @@ function GroupSection({
 }
 
 interface SidebarPanelProps {
-  groups: HookGroup[];
-  guide: GuideLink[];
+  groups: Array<HookGroup>;
+  guide: Array<GuideLink>;
   onNavigate?: () => void;
 }
 
@@ -312,8 +312,8 @@ function SidebarPanel({ groups, guide, onNavigate }: SidebarPanelProps) {
 }
 
 export interface DocSidebarProps {
-  groups: HookGroup[];
-  guide: GuideLink[];
+  groups: Array<HookGroup>;
+  guide: Array<GuideLink>;
 }
 
 export function DocSidebar({ groups, guide }: DocSidebarProps) {

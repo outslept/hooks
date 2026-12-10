@@ -39,7 +39,7 @@ describe("useWakeLock", () => {
       configurable: true,
     });
 
-    const sentinels: FakeWakeLockSentinel[] = [];
+    const sentinels: Array<FakeWakeLockSentinel> = [];
     Object.defineProperty(navigator, "wakeLock", {
       value: {
         request: async () => {

@@ -5,7 +5,7 @@ import { useIsomorphicLayoutEffect } from "./useIsomorphicLayoutEffect";
 /** State and FIFO manipulation helpers returned by `useQueue`. */
 export interface UseQueueReturn<T> {
   /** Current items in the queue from front to back. */
-  queue: readonly T[];
+  queue: ReadonlyArray<T>;
   /** Number of items currently in the queue. */
   size: number;
   /** First item at the front of the queue, or `undefined` if empty. */
@@ -15,7 +15,7 @@ export interface UseQueueReturn<T> {
   /** Whether the queue contains zero items. */
   isEmpty: boolean;
   /** Appends one or more items to the back of the queue. */
-  enqueue: (...items: T[]) => void;
+  enqueue: (...items: Array<T>) => void;
   /** Removes and returns the item at the front of the queue. */
   dequeue: () => T | undefined;
   /** Returns the item at the front of the queue without removing it. */
@@ -41,19 +41,19 @@ export interface UseQueueReturn<T> {
 export function useQueue<T>(
   initialValue: ReadonlyArray<T> | (() => ReadonlyArray<T>) = [],
 ): UseQueueReturn<T> {
-  const resolveInitial = (): T[] => {
+  const resolveInitial = (): Array<T> => {
     const resolved = typeof initialValue === "function" ? initialValue() : initialValue;
     return [...resolved];
   };
 
-  const [queue, setQueue] = useState<T[]>(resolveInitial);
-  const queueRef = useRef<T[]>(queue);
+  const [queue, setQueue] = useState<Array<T>>(resolveInitial);
+  const queueRef = useRef<Array<T>>(queue);
 
   useIsomorphicLayoutEffect(() => {
     queueRef.current = queue;
   });
 
-  const enqueue = useEventCallback((...items: T[]) => {
+  const enqueue = useEventCallback((...items: Array<T>) => {
     if (items.length === 0) {
       return;
     }

@@ -3,7 +3,7 @@ import { useLatest } from "./useLatest";
 import { useUnmount } from "./useUnmount";
 
 /** A callback scheduled via `requestAnimationFrame` with control methods. */
-export interface RafScheduledFunction<T extends (...args: never[]) => unknown> {
+export interface RafScheduledFunction<T extends (...args: Array<never>) => unknown> {
   /** Schedules the callback to run on the next animation frame with the latest arguments. */
   (...args: Parameters<T>): void;
   /** Cancels any pending animation frame invocation. */
@@ -28,7 +28,7 @@ export interface RafScheduledFunction<T extends (...args: never[]) => unknown> {
  * });
  * ```
  */
-export function useRafCallback<T extends (...args: never[]) => unknown>(
+export function useRafCallback<T extends (...args: Array<never>) => unknown>(
   fn: T,
 ): RafScheduledFunction<T> {
   const fnRef = useLatest(fn);

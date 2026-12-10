@@ -16,7 +16,7 @@ const PRESETS = [
 
 type PresetKey = (typeof PRESETS)[number]["key"];
 
-const PRESET_OPTIONS: { label: string; value: PresetKey }[] = PRESETS.map((preset) => ({
+const PRESET_OPTIONS: Array<{ label: string; value: PresetKey }> = PRESETS.map((preset) => ({
   label: preset.key,
   value: preset.key,
 }));

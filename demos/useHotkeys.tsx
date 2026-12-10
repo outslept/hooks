@@ -11,7 +11,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 type EventMode = "keydown" | "keyup";
 
-const EVENT_OPTIONS: DemoSegmentedOption<EventMode>[] = [
+const EVENT_OPTIONS: Array<DemoSegmentedOption<EventMode>> = [
   { label: "keydown", value: "keydown" },
   { label: "keyup", value: "keyup" },
 ];
