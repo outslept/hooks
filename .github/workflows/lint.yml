@@ -28,6 +28,8 @@ jobs:
         uses: ./.github/actions/setup
       - name: check formatting
         run: pnpm format:check
+      - name: generate route types
+        run: pnpm exec next typegen
       - name: run linter
         run: pnpm lint
       - name: run typecheck
