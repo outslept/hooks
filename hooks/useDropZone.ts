@@ -6,7 +6,7 @@ import { useLatest } from "./useLatest";
 import { resolveTargetElement } from "@/lib/event-target";
 
 export interface UseDropZoneOptions {
-  /** Accepted MIME types or file extensions (e.g., `'image/*,.pdf'` or `['image/png', '.jpg']`) */
+  /** Accepted MIME types or file extensions; extensions are only enforced on drop because browsers hide file names during a drag (e.g., `'image/*,.pdf'` or `['image/png', '.jpg']`) */
   accept?: string | ReadonlyArray<string>;
   /** Allow dropping multiple files at once (default: `true`) */
   multiple?: boolean;
@@ -40,7 +40,7 @@ export interface DropZoneRootProps extends HTMLAttributes<HTMLElement> {
 export interface UseDropZoneReturn {
   /** Whether a dragged item is currently hovering over the drop zone */
   isOver: boolean;
-  /** Whether the currently dragged item violates `accept` or `multiple` rules */
+  /** Whether the dragged items already violate `accept` or `multiple`; type mismatches show up during the drag only when `accept` has no extension rules */
   isInvalid: boolean;
   /** Array of files from the most recent valid drop */
   files: Array<File>;

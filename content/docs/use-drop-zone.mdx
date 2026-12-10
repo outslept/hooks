@@ -34,8 +34,11 @@ Spread `getRootProps()` onto your container element when you do not already have
 const { isOver, files, getRootProps } = useDropZone({
   accept: ["image/*", ".pdf"],
   multiple: true,
-  onDrop: (accepted, rejected) => {
-    console.log("Accepted:", accepted, "Rejected:", rejected);
+  onDrop: (accepted) => {
+    console.log("Accepted:", accepted);
+  },
+  onDropRejected: (rejected) => {
+    console.log("Rejected:", rejected);
   },
 });
 
@@ -48,9 +51,23 @@ return (
     }}
   >
     <p>{isOver ? "Release to drop files" : "Drag images or PDFs here"}</p>
-    {files && <p>{files.length} file(s) selected</p>}
+    {files.length > 0 && <p>{files.length} file(s) selected</p>}
   </div>
 );
+```
+
+### Filtering by MIME type and extension
+
+Rules in `accept` are matched on drop against the file's MIME type and name. While a file is dragged, browsers expose only its MIME type, so an extension rule such as `.csv` cannot be checked until the drop. When `accept` contains an extension rule, `isInvalid` stays `false` during the drag for types that no MIME rule accepts, and files that fail the check on drop go to `onDropRejected`. With MIME rules only, `isInvalid` turns `true` as soon as an unsupported type is dragged over the zone. With `multiple: false`, dropping more than one file rejects all of them.
+
+```tsx
+const { isOver, isInvalid } = useDropZone({
+  accept: ["text/csv", ".csv"],
+  multiple: false,
+  onDropRejected: (rejected) => {
+    console.log("Rejected:", rejected);
+  },
+});
 ```
 
 ### Attaching to an existing `RefObject`
