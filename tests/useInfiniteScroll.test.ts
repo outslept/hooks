@@ -1,6 +1,6 @@
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 import type { UseInfiniteScrollOptions } from "@/hooks/useInfiniteScroll";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
 
 Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
@@ -14,11 +14,9 @@ describe("useInfiniteScroll", () => {
     rootEl.style.width = "100px";
     rootEl.style.height = "100px";
     rootEl.style.overflow = "auto";
-
     sentinel = document.createElement("div");
     sentinel.style.width = "50px";
     sentinel.style.height = "50px";
-
     rootEl.append(sentinel);
     document.body.append(rootEl);
   });
@@ -38,7 +36,7 @@ describe("useInfiniteScroll", () => {
     });
     let callCount = 0;
 
-    const { result, act, unmount } = await renderHook(() =>
+    const { result, rerender, act, unmount } = await renderHook((props?: { hasMore: boolean }) =>
       useInfiniteScroll(
         sentinel,
         () => {
@@ -50,6 +48,7 @@ describe("useInfiniteScroll", () => {
           root: rootEl,
           rootMargin: "0px 0px 100px 0px",
           threshold: [0, 0.5],
+          hasMore: props?.hasMore ?? true,
         },
       ),
     );
@@ -65,11 +64,77 @@ describe("useInfiniteScroll", () => {
     });
     expect(callCount).toBe(1);
 
+    // The sentinel never leaves the viewport here, so end the feed before the page finishes
+    // to keep the call count deterministic.
+    await rerender({ hasMore: false });
     await act(async () => {
       resolveLoad();
       await loadGate;
     });
     expect(result.current.isLoading).toBe(false);
+    expect(callCount).toBe(1);
+
+    await unmount();
+  });
+
+  it("loads the next page after a finished load while the sentinel is still visible", async () => {
+    let callCount = 0;
+
+    const { result, rerender, unmount } = await renderHook((props?: { hasMore: boolean }) =>
+      useInfiniteScroll(
+        sentinel,
+        () => {
+          callCount += 1;
+        },
+        { root: rootEl, rootMargin: "0px", hasMore: props?.hasMore ?? true },
+      ),
+    );
+
+    await expect.poll(() => callCount).toBeGreaterThanOrEqual(3);
+
+    // The sentinel stays visible, so end the feed explicitly.
+    await rerender({ hasMore: false });
+    await expect.poll(() => result.current.isLoading).toBe(false);
+
+    await unmount();
+  });
+
+  it("pauses automatic loading after a failure, reports it, and resumes on a manual retry", async () => {
+    const failure = new Error("network down");
+    const onError = vi.fn();
+    let shouldFail = true;
+    let callCount = 0;
+
+    const { result, act, unmount } = await renderHook(() =>
+      useInfiniteScroll(
+        sentinel,
+        () => {
+          callCount += 1;
+          if (shouldFail) {
+            throw failure;
+          }
+        },
+        { root: rootEl, rootMargin: "0px", onError },
+      ),
+    );
+
+    await expect.poll(() => result.current.error).toBe(failure);
+    expect(onError).toHaveBeenCalledWith(failure);
+    expect(callCount).toBe(1);
+
+    await act(async () => {
+      await new Promise((resolve) => {
+        setTimeout(resolve, 100);
+      });
+    });
+    expect(callCount).toBe(1);
+
+    shouldFail = false;
+    await act(async () => {
+      await result.current.loadMore();
+    });
+    expect(callCount).toBeGreaterThanOrEqual(2);
+    expect(result.current.error).toBeNull();
 
     await unmount();
   });
@@ -130,7 +195,6 @@ describe("useInfiniteScroll", () => {
     expect(result.current.isLoading).toBe(true);
 
     await unmount();
-
     await act(async () => {
       resolveLoad();
       await loadGate;

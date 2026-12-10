@@ -14,12 +14,16 @@ export interface UseInfiniteScrollOptions {
   hasMore?: boolean;
   /** Whether the intersection observer is active (default: `true`) */
   enabled?: boolean;
+  /** Callback invoked when `onLoadMore` throws or rejects; automatic loading stays paused until `loadMore` is called */
+  onError?: (error: Error) => void;
 }
 
 export interface UseInfiniteScrollReturn {
   /** Whether `onLoadMore` is currently executing */
   isLoading: boolean;
-  /** Manually triggers `onLoadMore` if not already loading and `hasMore` is `true` */
+  /** Error from the last failed `onLoadMore` call, or `null`; automatic loading is paused while it is set */
+  error: Error | null;
+  /** Manually triggers `onLoadMore` if not already loading and `hasMore` is `true`; clears `error` and never rejects */
   loadMore: () => Promise<void>;
 }
 
@@ -29,8 +33,8 @@ export interface UseInfiniteScrollReturn {
  * @category DOM
  * @param sentinelTarget - Sentinel DOM element or React ref placed at the end of the list
  * @param onLoadMore - Callback invoked to fetch or append the next page of items
- * @param options - Intersection observer options, `hasMore` flag, and `enabled` state
- * @returns `isLoading` state and manual `loadMore` trigger function
+ * @param options - Intersection observer options, `hasMore` flag, `enabled` state, and `onError` callback
+ * @returns `isLoading` and `error` state with a manual `loadMore` trigger function
  *
  * @example
  * ```tsx
@@ -50,12 +54,15 @@ export function useInfiniteScroll(
     threshold = 0,
     hasMore = true,
     enabled = true,
+    onError,
   } = options;
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [error, setError] = useState<Error | null>(null);
   const isLoadingRef: { current: boolean } = useRef(false);
   const isMountedRef: { current: boolean } = useRef(true);
   const onLoadMoreRef = useLatest(onLoadMore);
+  const onErrorRef = useLatest(onError);
   const thresholdRef = useLatest(threshold);
 
   useEffect(() => {
@@ -69,43 +76,52 @@ export function useInfiniteScroll(
     if (isLoadingRef.current || !hasMore || !enabled) {
       return;
     }
-
     isLoadingRef.current = true;
     setIsLoading(true);
-
+    setError(null);
     try {
       await onLoadMoreRef.current();
+    } catch (error) {
+      const failure =
+        error instanceof Error ? error : new Error("onLoadMore failed", { cause: error });
+      if (isMountedRef.current) {
+        setError(failure);
+      }
+      onErrorRef.current?.(failure);
     } finally {
       isLoadingRef.current = false;
       if (isMountedRef.current) {
         setIsLoading(false);
       }
     }
-  }, [hasMore, enabled, onLoadMoreRef]);
+  }, [hasMore, enabled, onLoadMoreRef, onErrorRef]);
 
   const thresholdKey = Array.isArray(threshold) ? threshold.join(",") : String(threshold);
+  // An observer only reports changes, so one that lives across loads stays silent while the sentinel
+  // remains in view. A fresh observer reports the current state right away, which keeps pages coming
+  // until the sentinel leaves the viewport. After a failure the same retry would loop forever, so
+  // observation stays off until the caller retries through `loadMore`.
+  const isPaused = isLoading || error !== null;
 
   useEffect(() => {
     if (
       !enabled ||
       !hasMore ||
+      isPaused ||
       typeof window === "undefined" ||
       typeof IntersectionObserver === "undefined"
     ) {
       return;
     }
-
     const sentinel = resolveTargetElement(sentinelTarget);
     if (!sentinel) {
       return;
     }
-
     const rootElement = resolveTargetElement(root);
-
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        if (entry?.isIntersecting && !isLoadingRef.current) {
+        if (entry?.isIntersecting) {
           void loadMore();
         }
       },
@@ -115,16 +131,25 @@ export function useInfiniteScroll(
         threshold: thresholdRef.current,
       },
     );
-
     observer.observe(sentinel);
-
     return () => {
       observer.disconnect();
     };
-  }, [sentinelTarget, root, rootMargin, thresholdKey, thresholdRef, hasMore, enabled, loadMore]);
+  }, [
+    sentinelTarget,
+    root,
+    rootMargin,
+    thresholdKey,
+    thresholdRef,
+    hasMore,
+    enabled,
+    isPaused,
+    loadMore,
+  ]);
 
   return {
     isLoading,
+    error,
     loadMore,
   };
 }
