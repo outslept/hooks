@@ -9,21 +9,21 @@ import { SizeStep, useSize } from "@/context/size-context";
 const checkboxVariants = cva(
   [
     "group/checkbox relative inline-flex shrink-0 items-center justify-center select-none outline-none",
-    "border border-border-hover bg-control shadow-control",
+    "border border-border-hover bg-control",
     "transition-[transform,background-color,border-color,box-shadow,opacity] duration-150 ease-out",
     "enabled:active:scale-[0.92] motion-reduce:transition-none motion-reduce:active:scale-100",
-    "pointer-hover:data-[unchecked]:hover:border-foreground/40",
+    "pointer-hover:data-[unchecked]:hover:border-foreground/40 pointer-hover:data-[unchecked]:hover:bg-accent",
     "aria-invalid:data-[unchecked]:border-destructive/85",
-    "data-[checked]:border-primary data-[checked]:bg-primary data-[checked]:text-primary-foreground",
-    "data-[indeterminate]:border-primary data-[indeterminate]:bg-primary data-[indeterminate]:text-primary-foreground",
-    "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background",
+    "data-[checked]:border-link data-[checked]:bg-mark data-[checked]:text-mark-foreground",
+    "data-[indeterminate]:border-link data-[indeterminate]:bg-mark data-[indeterminate]:text-mark-foreground",
+    "focus-visible:border-border-focus focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background",
     "disabled:pointer-events-none disabled:opacity-50 data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
   ],
   {
     variants: {
       size: {
-        default: "size-4 rounded-xs",
-        compact: "size-3.5 rounded-2xs",
+        default: "size-4",
+        compact: "size-3.5",
       },
     },
     defaultVariants: {

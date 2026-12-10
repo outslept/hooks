@@ -7,7 +7,7 @@ import { useSize, type SizeStep } from "@/context/size-context";
 
 export const inputShellVariants = cva(
   [
-    "group/input relative inline-flex w-full items-center bg-control text-foreground shadow-control outline-none",
+    "group/input relative inline-flex w-full items-center bg-control text-foreground outline-none",
     "border border-border",
     "transition-[border-color,box-shadow,background-color,opacity] duration-150 ease-out",
     "pointer-hover:hover:border-border-hover",
@@ -21,8 +21,8 @@ export const inputShellVariants = cva(
   {
     variants: {
       size: {
-        default: "h-9 rounded-lg px-3 text-base pointer-hover:text-ui",
-        compact: "h-7 rounded-md px-2.5 text-base pointer-hover:text-xs",
+        default: "h-9 px-3 text-base pointer-hover:text-ui",
+        compact: "h-7 px-2.5 text-base pointer-hover:text-xs",
       },
     },
     defaultVariants: {
@@ -88,7 +88,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
           disabled={disabled}
           onChange={onChange}
           className={cn(
-            "h-full w-full min-w-0 flex-1 bg-transparent tabular-nums outline-none placeholder:text-muted-foreground/70",
+            "h-full w-full min-w-0 flex-1 bg-transparent tabular-nums outline-none placeholder:text-muted-foreground",
             "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
           )}
           {...props}
@@ -101,7 +101,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
             aria-label="Decrease value"
             onClick={() => triggerStep("down")}
             className={cn(
-              "inline-flex items-center justify-center rounded-xs text-muted-foreground select-none",
+              "inline-flex items-center justify-center text-muted-foreground select-none",
               "transition-[transform,background-color,color] duration-150 ease-out",
               "pointer-hover:hover:bg-accent pointer-hover:hover:text-foreground",
               "active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100",
@@ -119,7 +119,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
             aria-label="Increase value"
             onClick={() => triggerStep("up")}
             className={cn(
-              "inline-flex items-center justify-center rounded-xs text-muted-foreground select-none",
+              "inline-flex items-center justify-center text-muted-foreground select-none",
               "transition-[transform,background-color,color] duration-150 ease-out",
               "pointer-hover:hover:bg-accent pointer-hover:hover:text-foreground",
               "active:scale-[0.94] motion-reduce:transition-none motion-reduce:active:scale-100",
@@ -196,7 +196,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
             strokeLinejoin="round"
           />
         </svg>
-        <span className={cn("truncate", fileName ? "text-foreground" : "text-muted-foreground/70")}>
+        <span className={cn("truncate", fileName ? "text-foreground" : "text-muted-foreground")}>
           {fileName || props.placeholder || "No file chosen"}
         </span>
       </label>
@@ -211,11 +211,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
       onChange={onChange}
       data-slot="input"
       data-size={size}
-      className={cn(
-        inputShellVariants({ size }),
-        "placeholder:text-muted-foreground/70",
-        className,
-      )}
+      className={cn(inputShellVariants({ size }), "placeholder:text-muted-foreground", className)}
       {...props}
     />
   );
