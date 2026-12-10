@@ -5,7 +5,7 @@ description: Triggers an asynchronous onLoadMore callback when a sentinel elemen
 
 <HookPreview name="useInfiniteScroll" />
 
-The `useInfiniteScroll` hook observes a sentinel element with `IntersectionObserver`, invokes `onLoadMore` when it enters the viewport (with configurable `distance` pre-fetching), and prevents duplicate concurrent calls while a page is loading.
+The `useInfiniteScroll` hook observes a sentinel element with `IntersectionObserver`, invokes `onLoadMore` when it enters the viewport and loads the next page again while the sentinel stays in view. It prevents duplicate concurrent calls, and if `onLoadMore` fails it pauses until you retry with `loadMore`.
 
 ## Installation
 
@@ -41,7 +41,7 @@ const { isLoading, error } = useInfiniteScroll(
     setItems((prev) => [...prev, ...nextBatch]);
     if (nextBatch.length === 0) setHasMore(false);
   },
-  { hasMore, distance: "200px" },
+  { hasMore, rootMargin: "0px 0px 400px 0px" },
 );
 
 return (
@@ -60,7 +60,7 @@ return (
 
 ### Reverse infinite scroll for chat history
 
-Set `direction: "top"` and provide a scrollable container `root` ref to load older messages when the user scrolls near the top.
+Place the sentinel at the top of a scrollable container, pass the container as `root`, and extend the top margin so older messages load before the user reaches the first one.
 
 ```tsx
 const chatContainerRef = useRef<HTMLDivElement>(null);
@@ -68,9 +68,27 @@ const topSentinelRef = useRef<HTMLDivElement>(null);
 
 const { isLoading } = useInfiniteScroll(topSentinelRef, loadOlderMessages, {
   root: chatContainerRef,
-  direction: "top",
+  rootMargin: "120px 0px 0px 0px",
   hasMore: hasOlderMessages,
 });
+```
+
+### Handling failures
+
+If `onLoadMore` throws or rejects, the hook stores the error in `error`, calls `onError`, and stops loading automatically. Without the pause, a persistent failure would be retried in a tight loop while the sentinel is visible. Call `loadMore` to retry. It clears `error`, and automatic loading resumes after a successful load.
+
+```tsx
+const { error, loadMore } = useInfiniteScroll(sentinelRef, fetchNextPage, {
+  hasMore: hasNextPage,
+  onError: (err) => console.error("Failed to load the next page:", err),
+});
+
+return (
+  <div>
+    <div ref={sentinelRef} />
+    {error && <button onClick={loadMore}>Retry</button>}
+  </div>
+);
 ```
 
 ## API Reference
