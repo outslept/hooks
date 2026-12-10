@@ -120,6 +120,11 @@ export function useFocus<T extends HTMLElement = HTMLElement>(
       onBlurRef.current?.(event);
     };
 
+    // An element focused before this effect ran (for example via autoFocus) never fires a focus event for these listeners.
+    const syncFocusedState = () => {
+      setIsFocused(checkIsTargetFocused(target, focusVisible));
+    };
+    syncFocusedState();
     element.addEventListener("focus", handleFocus);
     element.addEventListener("blur", handleBlur);
 

@@ -73,4 +73,19 @@ describe("useFocus", () => {
     expect(result.current.isFocused).toBe(true);
     expect(onFocus).toHaveBeenCalledTimes(1);
   });
+
+  it("picks up an element that received focus before the listeners were attached", async () => {
+    const input = document.createElement("input");
+    document.body.append(input);
+    let hasFocusedInput = false;
+    const { result } = await renderHook(() => {
+      const value = useFocus(input);
+      if (!hasFocusedInput) {
+        hasFocusedInput = true;
+        input.focus();
+      }
+      return value;
+    });
+    expect(result.current.isFocused).toBe(true);
+  });
 });
