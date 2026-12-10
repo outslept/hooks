@@ -1,13 +1,13 @@
 import { createHighlights } from "fumadocs-core/highlight/highlights";
 import { rehypeCodeFromHighlighter } from "fumadocs-core/mdx-plugins/rehype-code.core";
 import { defineConfig } from "fumadocs-mdx/config";
-import { pierreDark, pierreLight } from "@pierre/highlights/themes";
+import { eclatDark, eclatLight } from "./lib/eclat-theme";
 import { rehypeDocSections } from "./lib/rehype-doc-sections.mjs";
 
 const highlighter = createHighlights({
   themes: {
-    light: pierreLight,
-    dark: pierreDark,
+    light: eclatLight,
+    dark: eclatDark,
   },
 });
 
