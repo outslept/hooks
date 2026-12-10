@@ -101,7 +101,7 @@ export function HookInstallationCli({
   return (
     <div
       data-slot="hook-installation-cli"
-      className="not-prose flex h-9 w-full items-stretch overflow-clip rounded-squircle border border-border bg-code text-foreground"
+      className="not-prose flex h-9 w-full items-stretch overflow-clip border border-border bg-code text-foreground"
     >
       <span
         aria-hidden="true"
@@ -113,7 +113,7 @@ export function HookInstallationCli({
         tabIndex={0}
         role="group"
         aria-label="Install command"
-        className="scroll-fade-x scrollbar-none flex min-w-0 flex-1 items-center overflow-x-auto px-2 font-mono text-xs whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        className="scroll-fade-x scrollbar-none flex min-w-0 flex-1 items-center overflow-x-auto px-2 font-mono text-xs whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus"
       >
         <span className="text-muted-foreground select-all">
           {prefix}
