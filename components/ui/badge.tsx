@@ -21,8 +21,7 @@ const badgeVariants = cva(
         code: "font-mono bg-subtle text-foreground ring-1 ring-inset ring-border",
         accent: "bg-accent text-link ring-1 ring-inset ring-link/25",
         destructive: "bg-destructive/10 text-destructive ring-1 ring-inset ring-destructive/20",
-        warning:
-          "bg-warning/10 text-[color-mix(in_oklab,var(--surface-warning)_55%,var(--surface-foreground))] ring-1 ring-inset ring-warning/25",
+        warning: "bg-warning/10 text-warning-text ring-1 ring-inset ring-warning/25",
       },
       size: {
         default: "h-5 gap-1 px-1.5 text-xs [&_svg:not([class*='size-'])]:size-3",

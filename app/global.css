@@ -175,6 +175,7 @@
   --color-destructive-foreground: var(--surface-destructive-foreground);
   --color-warning: var(--surface-warning);
   --color-warning-foreground: var(--surface-warning-foreground);
+  --color-warning-text: color-mix(in oklab, var(--surface-warning) 55%, var(--surface-foreground));
   --color-success: var(--surface-success);
   --color-control: var(--surface-control);
   --color-code: var(--surface-code);
@@ -192,6 +193,7 @@
   --color-border-focus: var(--border-focus);
   --color-input: var(--border-default);
   --color-ring: var(--ring-focus);
+  --color-focus: var(--ring-focus);
   --color-outline-inset: var(--outline-inset);
 
   --shadow-2xs: var(--shadow-2xs);

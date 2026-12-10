@@ -95,7 +95,7 @@ function TypeRow({ name, field }: { name: string; field: TypeNode }) {
         </code>
         {field.required && <span className={LABEL}>required</span>}
         {field.deprecated && (
-          <span className="font-mono text-2xs font-bold text-warning lowercase select-none">
+          <span className="font-mono text-2xs font-bold text-warning-text lowercase select-none">
             deprecated
           </span>
         )}
