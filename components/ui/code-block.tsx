@@ -6,7 +6,7 @@ import { cn } from "cn";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useSize, type SizeStep } from "@/context/size-context";
 
-export type IconComponent = React.ComponentType<{ className?: string }>;
+import type { IconComponent } from "@/components/ui/icon";
 
 export interface CodeBlockProps extends React.HTMLAttributes<HTMLDivElement> {
   title?: string;

@@ -7,7 +7,7 @@ import { ChevronRight } from "lucide-react";
 import { cn } from "cn";
 import { useSize, type SizeStep } from "@/context/size-context";
 
-export type IconComponent = React.ComponentType<{ className?: string }>;
+import type { IconComponent } from "@/components/ui/icon";
 export type StepStatus = "complete" | "active" | "pending";
 
 interface StepsContextValue {
@@ -44,6 +44,7 @@ function renderStepIcon(
   if (!showIcon || !icon) {
     return (
       <span
+        aria-hidden="true"
         className={cn(
           "rounded-full transition-[transform,background-color] duration-200 ease-out",
           size === "compact" ? "size-1.5" : "size-2",
@@ -241,6 +242,7 @@ export const Step = React.forwardRef<HTMLDivElement, StepProps>(function Step(
       ref={forwardedRef}
       data-slot="step"
       data-status={status}
+      aria-current={isActive ? "step" : undefined}
       inert={isPending || undefined}
       className={cn(
         "grid transition-[grid-template-rows,opacity] duration-220 ease-out motion-reduce:transition-none",
@@ -268,6 +270,7 @@ export const Step = React.forwardRef<HTMLDivElement, StepProps>(function Step(
             </div>
             {!isLast && (
               <div
+                aria-hidden="true"
                 className={cn(
                   "w-px flex-1 bg-border transition-opacity duration-200 ease-out",
                   size === "compact" ? "my-0.5" : "my-1",
@@ -300,8 +303,7 @@ export const Step = React.forwardRef<HTMLDivElement, StepProps>(function Step(
                 className={cn(
                   isActive && [
                     "inline-block bg-[length:220%_100%] bg-clip-text text-transparent",
-                    "bg-[linear-gradient(110deg,#52525b_35%,#18181b_50%,#52525b_65%)]",
-                    "dark:bg-[linear-gradient(110deg,#a1a1aa_35%,#ffffff_50%,#a1a1aa_65%)]",
+                    "bg-[linear-gradient(110deg,var(--color-muted-foreground)_35%,var(--color-foreground)_50%,var(--color-muted-foreground)_65%)]",
                     "animate-shimmer motion-reduce:animate-none",
                   ],
                 )}

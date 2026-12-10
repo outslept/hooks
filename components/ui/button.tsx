@@ -6,6 +6,7 @@ import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 import { useSizeContext, type SizeStep } from "@/context/size-context";
 import { cn } from "cn";
+import type { IconComponent } from "@/components/ui/icon";
 
 export const buttonVariants = cva(
   [
@@ -77,10 +78,6 @@ export const buttonVariants = cva(
 export type ButtonSize = "default" | "compact" | "icon" | "icon-compact";
 export type LegacyButtonSize = "sm" | "md" | "lg";
 
-export type IconComponent = React.ComponentType<{
-  className?: string;
-  "aria-hidden"?: boolean | "true" | "false";
-}>;
 export type IconProp = IconComponent | React.ReactNode;
 
 function renderIconSlot(icon: IconProp | undefined) {

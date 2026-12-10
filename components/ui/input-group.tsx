@@ -4,7 +4,7 @@ import * as React from "react";
 import { cn } from "cn";
 import { useSize, type SizeStep } from "@/context/size-context";
 
-export type IconComponent = React.ComponentType<{ className?: string }>;
+import type { IconComponent } from "@/components/ui/icon";
 
 interface InputGroupContextValue {
   size: SizeStep;
