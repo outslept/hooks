@@ -13,7 +13,7 @@ export default function Error({
       <p className="mt-2 text-muted-foreground">
         {error.digest ? `Reference: ${error.digest}` : "This page failed to render."}
       </p>
-      <button className="mt-6 underline" onClick={reset}>
+      <button type="button" className="mt-6 underline" onClick={reset}>
         Try again
       </button>
     </main>

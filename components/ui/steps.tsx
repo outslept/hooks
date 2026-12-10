@@ -331,7 +331,7 @@ export const StepImage = React.forwardRef<HTMLElement, StepImageProps>(function 
       {...props}
     >
       <div className="relative w-fit max-w-xs overflow-hidden border border-border bg-muted">
-        {/* next/image requires explicit dimensions, which are unknown for arbitrary step content. */}
+        {/* oxlint-disable-next-line nextjs/no-img-element -- next/image requires explicit dimensions, which are unknown for arbitrary step content */}
         <img
           src={src}
           alt={alt}

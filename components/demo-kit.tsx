@@ -226,14 +226,14 @@ export function DemoStats({ items }: { items: ReadonlyArray<DemoStat> }) {
   );
 }
 
-interface DemoChipProps extends ComponentProps<"button"> {
+interface DemoChipProps extends Omit<ComponentProps<"button">, "type"> {
   pressed: boolean;
 }
 
-export function DemoChip({ pressed, className, type = "button", ...props }: DemoChipProps) {
+export function DemoChip({ pressed, className, ...props }: DemoChipProps) {
   return (
     <button
-      type={type}
+      type="button"
       aria-pressed={pressed}
       className={cn(
         "inline-flex h-7 min-w-0 items-center justify-center gap-1 border px-2 font-mono text-2xs outline-none",

@@ -61,9 +61,11 @@ function ResultRow({ item, id, active, query, group, onActivate, onSelect }: Res
   const highlight = useHighlightQuery(query);
 
   return (
+    // oxlint-disable-next-line jsx-a11y/click-events-have-key-events -- keyboard input is handled by the combobox input via aria-activedescendant; options are never focused
     <div
       id={id}
       role="option"
+      tabIndex={-1}
       aria-selected={active}
       data-active={active ? "" : undefined}
       // Focus stays in the input: pressing a row must not blur the combobox.
