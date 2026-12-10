@@ -135,17 +135,18 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
             )}
             {...props}
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-1 top-0 z-0 rounded-lg bg-accent transition-[transform,height,opacity] duration-150 ease-out-expo"
-              style={{
-                height: `${highlight.height}px`,
-                transform: `translateY(${highlight.top}px)`,
-                opacity: highlight.visible ? 1 : 0,
-              }}
-            />
             <SelectHighlightContext.Provider value={contextValue}>
               <BaseSelect.List className="relative z-10 flex flex-col gap-0.5 outline-none">
+                {/* Lives in the list so it shares the items' offset parent (offsetTop is list-relative). */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 z-0 rounded-lg bg-accent transition-[transform,height,opacity] duration-150 ease-out-expo motion-reduce:transition-none"
+                  style={{
+                    height: `${highlight.height}px`,
+                    transform: `translateY(${highlight.top}px)`,
+                    opacity: highlight.visible ? 1 : 0,
+                  }}
+                />
                 {children}
               </BaseSelect.List>
             </SelectHighlightContext.Provider>

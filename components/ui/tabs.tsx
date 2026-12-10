@@ -134,7 +134,7 @@ const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
           "relative z-10 inline-flex items-center justify-center whitespace-nowrap font-sans font-medium transition-colors duration-150 ease-out-cubic select-none outline-none",
           "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background",
           "data-disabled:pointer-events-none data-disabled:opacity-40",
-          "text-muted-foreground pointer-hover:hover:text-foreground data-selected:text-foreground",
+          "text-muted-foreground pointer-hover:hover:text-foreground data-active:text-foreground",
           variant === "pill" && [
             "h-full rounded-[calc(var(--radius-lg)-2px)]",
             isCompact ? "px-2.5 text-xs" : "px-3 text-compact",
