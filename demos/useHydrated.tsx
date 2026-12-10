@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { RotateCcwIcon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { useHydrated } from "@/hooks/useHydrated";
 import { Badge } from "@/components/ui/badge";

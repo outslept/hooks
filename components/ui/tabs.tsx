@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { useSize, type SizeStep } from "@/context/size-context";
 
 type TabsVariant = "pill" | "underline";

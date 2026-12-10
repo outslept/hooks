@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { useKeyPress } from "@/hooks/useKeyPress";
 import { Card, CardContent } from "@/components/ui/card";
 

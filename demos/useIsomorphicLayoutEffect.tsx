@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { KeyboardIcon, RotateCcwIcon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { useEventListener } from "@/hooks/useEventListener";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

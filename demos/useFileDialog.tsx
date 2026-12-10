@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { FolderOpenIcon, RotateCcwIcon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { useFileDialog } from "@/hooks/useFileDialog";
 import { Badge } from "@/components/ui/badge";

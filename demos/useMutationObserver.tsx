@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { Code2, Plus } from "lucide-react";
 import { useMutationObserver } from "@/hooks/useMutationObserver";
 import { Badge } from "@/components/ui/badge";

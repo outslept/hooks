@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { PlusIcon, Redo2Icon, RotateCcwIcon, Trash2Icon, Undo2Icon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { useHistoryState } from "@/hooks/useHistoryState";
 import { Badge } from "@/components/ui/badge";

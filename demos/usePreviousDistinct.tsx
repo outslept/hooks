@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { ArrowRight, RefreshCw, StepForward } from "lucide-react";
 import { usePreviousDistinct } from "@/hooks/usePreviousDistinct";
 import { Badge } from "@/components/ui/badge";

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { MousePointerIcon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { useHover } from "@/hooks/useHover";
 import { Badge } from "@/components/ui/badge";

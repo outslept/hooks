@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Popover as BasePopover } from "@base-ui/react/popover";
 
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 const Popover = BasePopover.Root;
 

@@ -6,7 +6,7 @@ import { useAsyncTask } from "@/hooks/useAsyncTask";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 interface TaskPayload {
   id: number;

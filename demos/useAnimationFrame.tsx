@@ -4,7 +4,7 @@ import * as React from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { useAnimationFrame } from "@/hooks/useAnimationFrame";
 import { Card, CardAction, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 const TICKS = Array.from({ length: 60 }, (_, i) => i);
 const FPS_OPTIONS: Array<{ label: string; value: number | undefined }> = [

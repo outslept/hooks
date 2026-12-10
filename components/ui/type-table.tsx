@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
 import { ChevronDown } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 export interface ParameterNode {

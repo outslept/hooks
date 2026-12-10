@@ -4,7 +4,7 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { useSize, type SizeStep } from "@/context/size-context";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 const badgeVariants = cva(
   [

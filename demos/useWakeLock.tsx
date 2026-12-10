@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Lock, Sun, Unlock } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { useWakeLock } from "@/hooks/useWakeLock";

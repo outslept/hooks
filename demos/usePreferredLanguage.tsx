@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { Languages } from "lucide-react";
 import { usePreferredLanguage } from "@/hooks/usePreferredLanguage";
 import { Badge } from "@/components/ui/badge";

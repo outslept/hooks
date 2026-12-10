@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { Check, Loader2, Play, Square } from "lucide-react";
 
 import { Button } from "@/components/ui/button";

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { RefreshCwIcon, RotateCcwIcon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { useFirstMountState } from "@/hooks/useFirstMountState";
 import { Badge } from "@/components/ui/badge";

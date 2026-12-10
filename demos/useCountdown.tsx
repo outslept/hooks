@@ -7,7 +7,7 @@ import { useCountdown } from "@/hooks/useCountdown";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 const COUNT_START = 15;
 const INTERVAL_OPTIONS = [

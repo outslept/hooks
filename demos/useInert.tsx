@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { LockIcon, PlusIcon, UnlockIcon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { useInert } from "@/hooks/useInert";
 import { Badge } from "@/components/ui/badge";

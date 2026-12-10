@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { MinusIcon, PlusIcon, RotateCcwIcon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { Badge } from "@/components/ui/badge";

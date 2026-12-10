@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { PowerIcon, PowerOffIcon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { useElementRef } from "@/hooks/useElementRef";
 import { Badge } from "@/components/ui/badge";

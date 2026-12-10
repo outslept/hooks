@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { useSize, type SizeStep } from "@/context/size-context";
 
 import type { IconComponent } from "@/components/ui/icon";

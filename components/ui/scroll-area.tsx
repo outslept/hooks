@@ -3,7 +3,7 @@
 import * as React from "react";
 import { ScrollArea as BaseScrollArea } from "@base-ui/react/scroll-area";
 import { cva } from "class-variance-authority";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 export type ScrollAreaOrientation = "vertical" | "horizontal" | "both";
 

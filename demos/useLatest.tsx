@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { Clock, Plus } from "lucide-react";
 import { useLatest } from "@/hooks/useLatest";
 import { Button } from "@/components/ui/button";

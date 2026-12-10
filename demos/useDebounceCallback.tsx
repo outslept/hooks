@@ -7,7 +7,7 @@ import { useDebounceCallback } from "@/hooks/useDebounceCallback";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 type EdgeMode = "trailing" | "leading";
 

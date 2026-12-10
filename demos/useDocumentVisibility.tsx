@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { EyeIcon, EyeOffIcon, RotateCcwIcon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { useDocumentVisibility } from "@/hooks/useDocumentVisibility";
 import { Badge } from "@/components/ui/badge";

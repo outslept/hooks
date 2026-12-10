@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { Crosshair } from "lucide-react";
 import { useMouse } from "@/hooks/useMouse";
 import { Badge } from "@/components/ui/badge";

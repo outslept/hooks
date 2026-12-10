@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { Sparkles, Trash2 } from "lucide-react";
 import { useObjectUrl } from "@/hooks/useObjectUrl";
 import { Badge } from "@/components/ui/badge";

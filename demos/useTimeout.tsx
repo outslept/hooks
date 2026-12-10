@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { RotateCcw, Square } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";

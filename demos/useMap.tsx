@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { Plus, RotateCcw, Trash2 } from "lucide-react";
 import { useMap } from "@/hooks/useMap";
 import { Badge } from "@/components/ui/badge";

@@ -4,7 +4,7 @@ import { Check, RefreshCw, X } from "lucide-react";
 import { useBoolean } from "@/hooks/useBoolean";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 export function UseBooleanDemo() {
   const { value, setValue, setTrue, setFalse, toggle } = useBoolean(true);

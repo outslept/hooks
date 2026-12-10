@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ArrowDownIcon, Loader2Icon, RotateCcwIcon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 import { Badge } from "@/components/ui/badge";

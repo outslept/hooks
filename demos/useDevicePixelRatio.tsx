@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useDevicePixelRatio } from "@/hooks/useDevicePixelRatio";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 const CSS_SIZES = [64, 128, 256] as const;
 

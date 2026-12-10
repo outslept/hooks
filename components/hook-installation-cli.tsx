@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Check, Copy } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import {
   Select,
   SelectContent,

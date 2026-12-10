@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { Lock, Unlock } from "lucide-react";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 import { Badge } from "@/components/ui/badge";

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { MaximizeIcon, MinimizeIcon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { useFullscreen } from "@/hooks/useFullscreen";
 import { Badge } from "@/components/ui/badge";

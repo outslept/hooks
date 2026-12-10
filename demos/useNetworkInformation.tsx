@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { DatabaseZap } from "lucide-react";
 import { useNetworkInformation, type EffectiveConnectionType } from "@/hooks/useNetworkInformation";
 import { Badge } from "@/components/ui/badge";

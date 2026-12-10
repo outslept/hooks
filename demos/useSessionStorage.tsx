@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { RefreshCw, Trash2 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";

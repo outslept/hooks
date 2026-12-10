@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { ShieldCheck } from "lucide-react";
 import { usePermission, type ExtendedPermissionName } from "@/hooks/usePermission";
 import { Button } from "@/components/ui/button";

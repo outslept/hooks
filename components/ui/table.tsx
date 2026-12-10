@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useSize, type SizeStep } from "@/context/size-context";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 const TableContext = React.createContext<{ size: SizeStep }>({ size: "default" });
 

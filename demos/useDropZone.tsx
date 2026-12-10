@@ -2,7 +2,7 @@
 
 import { type DragEvent as ReactDragEvent, useState } from "react";
 import { FileCodeIcon, ImageIcon, RotateCcwIcon, UploadIcon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { useDropZone } from "@/hooks/useDropZone";
 import { Badge } from "@/components/ui/badge";

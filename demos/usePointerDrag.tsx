@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { RotateCcw } from "lucide-react";
 import { usePointerDrag, type PointerDragAxis } from "@/hooks/usePointerDrag";
 import { Badge } from "@/components/ui/badge";

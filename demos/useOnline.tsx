@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { Wifi, WifiOff } from "lucide-react";
 import { useOnline } from "@/hooks/useOnline";
 import { Badge } from "@/components/ui/badge";

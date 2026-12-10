@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { CrosshairIcon, EyeOffIcon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { useFocus } from "@/hooks/useFocus";
 import { Badge } from "@/components/ui/badge";

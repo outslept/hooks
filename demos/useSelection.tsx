@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { Check, CheckSquare, Minus, RotateCcw, Square } from "lucide-react";
 
 import { Button } from "@/components/ui/button";

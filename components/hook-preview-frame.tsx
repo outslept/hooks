@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 interface HookPreviewFrameProps extends ComponentPropsWithoutRef<"div"> {
   children: ReactNode;

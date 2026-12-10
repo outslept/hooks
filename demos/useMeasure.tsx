@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { Maximize2 } from "lucide-react";
 import { useMeasure } from "@/hooks/useMeasure";
 import { Badge } from "@/components/ui/badge";

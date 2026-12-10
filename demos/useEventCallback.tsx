@@ -2,7 +2,7 @@
 
 import { memo, useEffect, useRef, useState } from "react";
 import { PlayIcon, RefreshCwIcon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { useEventCallback } from "@/hooks/useEventCallback";
 import { Badge } from "@/components/ui/badge";

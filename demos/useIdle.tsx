@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIcon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { useIdle } from "@/hooks/useIdle";
 import { useThrottleCallback } from "@/hooks/useThrottleCallback";

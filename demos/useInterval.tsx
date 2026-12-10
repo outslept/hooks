@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { useInterval } from "@/hooks/useInterval";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { useThrottleValue } from "@/hooks/useThrottleValue";

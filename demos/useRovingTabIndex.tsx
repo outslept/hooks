@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { AlignCenter, AlignJustify, AlignLeft, AlignRight, Ban, Crosshair } from "lucide-react";
 
 import { Button } from "@/components/ui/button";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { Repeat } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";

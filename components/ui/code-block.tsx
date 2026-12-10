@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Check, ChevronDown, Code, Copy } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useSize, type SizeStep } from "@/context/size-context";
 
@@ -330,6 +330,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
                 >
                   <span className="relative inline-grid items-center justify-items-center">
                     <span
+                      aria-hidden={!isCollapsed}
                       className={cn(
                         "col-start-1 row-start-1 inline-flex items-center gap-1.5",
                         "transition-[opacity,transform,filter] duration-180 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
@@ -343,6 +344,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
                     </span>
 
                     <span
+                      aria-hidden={isCollapsed}
                       className={cn(
                         "col-start-1 row-start-1 inline-flex items-center gap-1.5",
                         "transition-[opacity,transform,filter] duration-180 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",

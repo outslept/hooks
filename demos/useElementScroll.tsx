@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownIcon, ArrowUpIcon, MinusIcon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { useElementScroll } from "@/hooks/useElementScroll";
 import { Badge } from "@/components/ui/badge";

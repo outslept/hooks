@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { LocateFixedIcon, LocateOffIcon } from "lucide-react";
-import { cn } from "cn";
+import { cn } from "@/lib/cn";
 
 import { useGeolocation } from "@/hooks/useGeolocation";
 import { Badge } from "@/components/ui/badge";
