@@ -1,4 +1,4 @@
-import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock";
+import { HighlightedCode } from "@/components/highlighted-code";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Steps, Step } from "@/components/ui/steps";
 import {
@@ -106,7 +106,7 @@ export function HookInstallation({
   }));
 
   return (
-    <div className="my-6 [&_figure]:rounded-squircle [&_figure]:border-border [&_figure]:bg-code [&_figure]:shadow-none">
+    <div className="my-6">
       <Tabs defaultValue="cli" variant="underline">
         <TabsList>
           <TabsTrigger value="cli">CLI</TabsTrigger>
@@ -125,11 +125,13 @@ export function HookInstallation({
                 description="This hook relies on the following internal files."
               >
                 {dependencyFiles.map((dep) => (
-                  <DynamicCodeBlock
+                  <HighlightedCode
                     key={dep.title}
                     lang="ts"
                     code={dep.code}
-                    codeblock={{ title: dep.title }}
+                    title={dep.title}
+                    collapsible
+                    collapsedHeight={320}
                   />
                 ))}
               </Step>
@@ -138,10 +140,12 @@ export function HookInstallation({
               label="Copy and paste the hook into your project"
               description={`Create ${mainFile.title} and paste the source code below.`}
             >
-              <DynamicCodeBlock
+              <HighlightedCode
                 lang="ts"
                 code={mainFile.code}
-                codeblock={{ title: mainFile.title }}
+                title={mainFile.title}
+                collapsible
+                collapsedHeight={320}
               />
             </Step>
             <Step

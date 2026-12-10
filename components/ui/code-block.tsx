@@ -1,17 +1,16 @@
 "use client";
 
 import * as React from "react";
-import { Check, ChevronDown, Code, Copy } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { CopyButton } from "@/components/ui/copy-button";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { useSize, type SizeStep } from "@/context/size-context";
-
-import type { IconComponent } from "@/components/ui/icon";
 
 export interface CodeBlockProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** File name; replaces the language as the header caption. */
   title?: string;
   lang?: string;
-  icon?: IconComponent;
+  /** Raw source for the copy button; without it the rendered text is copied. */
   code?: string;
   collapsible?: boolean;
   defaultCollapsed?: boolean;
@@ -19,15 +18,15 @@ export interface CodeBlockProps extends React.HTMLAttributes<HTMLDivElement> {
   onCollapsedChange?: (collapsed: boolean) => void;
   collapsedHeight?: number;
   showLineNumbers?: boolean;
-  hideHeader?: boolean;
-  size?: SizeStep;
 }
+
+// Hiding a handful of lines behind a toggle is worse than just showing them.
+const COLLAPSE_SLACK = 32;
 
 export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(function CodeBlock(
   {
     title,
     lang,
-    icon: Icon,
     code,
     collapsible = false,
     defaultCollapsed = true,
@@ -35,15 +34,12 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
     onCollapsedChange,
     collapsedHeight = 220,
     showLineNumbers = true,
-    hideHeader = false,
-    size: sizeProp,
     className,
     children,
     ...props
   },
   forwardedRef,
 ) {
-  const { size } = useSize(sizeProp);
   const rootRef = React.useRef<HTMLDivElement | null>(null);
   const contentRef = React.useRef<HTMLDivElement | null>(null);
 
@@ -62,192 +58,95 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
   const [uncontrolledCollapsed, setUncontrolledCollapsed] =
     React.useState<boolean>(defaultCollapsed);
   const isCollapsed = controlledCollapsed ?? uncontrolledCollapsed;
-
   const [contentHeight, setContentHeight] = React.useState<number | null>(null);
-  const [isOverflowing, setIsOverflowing] = React.useState<boolean>(false);
-  const [copied, setCopied] = React.useState<boolean>(false);
-  const copyTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [isOverflowing, setIsOverflowing] = React.useState(false);
 
   // Content edits resize the observed element, so the observer alone keeps the metrics
   // current; depending on `children` would tear it down on every parent render.
   React.useLayoutEffect(() => {
     const el = contentRef.current;
     if (!el) return;
-
     const updateMetrics = () => {
       const fullHeight = el.scrollHeight;
       setContentHeight(fullHeight);
-      setIsOverflowing(fullHeight > collapsedHeight + 48);
+      setIsOverflowing(fullHeight > collapsedHeight + COLLAPSE_SLACK);
     };
-
     updateMetrics();
-
     const observer = new ResizeObserver(updateMetrics);
     observer.observe(el);
     return () => observer.disconnect();
   }, [collapsedHeight]);
 
-  React.useEffect(() => {
-    return () => {
-      if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
-    };
-  }, []);
-
   const toggleCollapsed = React.useCallback(() => {
     const next = !isCollapsed;
-
-    if (next && rootRef.current) {
-      const rect = rootRef.current.getBoundingClientRect();
-      if (rect.top < 64) {
-        rootRef.current.scrollIntoView({
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "auto"
-            : "smooth",
-          block: "nearest",
-        });
-      }
+    if (next && rootRef.current && rootRef.current.getBoundingClientRect().top < 64) {
+      rootRef.current.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "nearest",
+      });
     }
-
     if (controlledCollapsed === undefined) {
       setUncontrolledCollapsed(next);
     }
     onCollapsedChange?.(next);
   }, [isCollapsed, controlledCollapsed, onCollapsedChange]);
 
-  const handleCopy = React.useCallback(async () => {
-    const rawText = code ?? contentRef.current?.innerText?.trim() ?? "";
-    if (!rawText) return;
-
-    try {
-      await navigator.clipboard.writeText(rawText);
-      setCopied(true);
-      if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
-      copyTimeoutRef.current = setTimeout(() => {
-        setCopied(false);
-      }, 1800);
-    } catch {}
-  }, [code]);
+  const getText = React.useCallback(
+    () => code ?? contentRef.current?.innerText.trim() ?? "",
+    [code],
+  );
 
   const canCollapse = collapsible && isOverflowing;
-  const currentlyClipped = canCollapse && isCollapsed;
-  const showHeader = !hideHeader && Boolean(title || lang || Icon);
-  const iconSizeClass = size === "compact" ? "size-3.5" : "size-4";
-  const footerHeight = size === "compact" ? 32 : 36;
+  const clipped = canCollapse && isCollapsed;
+  const caption = title ?? lang;
 
-  const renderCopyButton = (floating: boolean) => (
-    <button
-      type="button"
-      onClick={handleCopy}
-      aria-label={copied ? "Copied" : "Copy code"}
-      title={copied ? "Copied" : "Copy code"}
-      className={cn(
-        "group/copy relative grid shrink-0 place-items-center leading-none text-muted-foreground select-none outline-none",
-        "transition-[transform,background-color,border-color,color,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
-        "active:scale-[0.95] motion-reduce:transition-none motion-reduce:active:scale-100",
-        "focus-visible:ring-2 focus-visible:ring-ring",
-        floating
-          ? [
-              "border border-border bg-code focus-visible:border-border-focus",
-              "pointer-hover:hover:bg-accent pointer-hover:hover:text-foreground",
-              size === "compact" ? "size-6.5" : "size-7.5",
-            ]
-          : [
-              "pointer-hover:hover:bg-accent pointer-hover:hover:text-foreground",
-              size === "compact" ? "size-6" : "size-7",
-            ],
-      )}
-    >
-      <Copy
-        aria-hidden="true"
-        strokeWidth={1.75}
-        className={cn(
-          "col-start-1 row-start-1 shrink-0 transition-[opacity,transform,filter] duration-180 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
-          iconSizeClass,
-          copied ? "scale-[0.85] opacity-0 blur-[2px]" : "scale-100 opacity-100 blur-0",
-        )}
-      />
-
-      <Check
-        aria-hidden="true"
-        strokeWidth={2.25}
-        className={cn(
-          "col-start-1 row-start-1 shrink-0 text-success transition-[opacity,transform,filter] duration-180 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
-          iconSizeClass,
-          copied ? "scale-100 opacity-100 blur-0" : "scale-[0.85] opacity-0 blur-[2px]",
-        )}
-      />
-    </button>
-  );
+  // Before the first measurement a collapsed block is already clamped, so the server-rendered
+  // page does not jump when the client takes over.
+  const measured = contentHeight !== null;
+  const maxHeight = !collapsible
+    ? undefined
+    : !measured
+      ? isCollapsed
+        ? collapsedHeight
+        : undefined
+      : canCollapse
+        ? isCollapsed
+          ? collapsedHeight
+          : (contentHeight ?? undefined)
+        : undefined;
 
   return (
     <div
       ref={setRefs}
       data-slot="code-block"
-      data-size={size}
+      data-lang={lang}
       data-line-numbers={showLineNumbers ? "true" : "false"}
-      data-collapsed={currentlyClipped ? "true" : "false"}
+      data-collapsed={clipped ? "true" : "false"}
       className={cn(
-        "not-prose group/code-block relative flex w-full flex-col overflow-hidden rounded-squircle",
+        "not-prose flex w-full flex-col overflow-clip rounded-squircle",
         "border border-border bg-code text-foreground",
         className,
       )}
       {...props}
     >
-      <span role="status" className="sr-only">
-        {copied ? "Copied to clipboard" : ""}
-      </span>
-      {showHeader ? (
-        <div
-          className={cn(
-            "flex items-center justify-between border-b border-border bg-code-header",
-            size === "compact" ? "h-7 px-2.5 text-xs" : "h-9 px-3 text-ui",
-          )}
-        >
-          <div className="flex min-w-0 items-center gap-2">
-            {Icon ? (
-              <Icon
-                aria-hidden="true"
-                className={cn("shrink-0 text-muted-foreground", iconSizeClass)}
-              />
-            ) : (
-              <Code
-                aria-hidden="true"
-                className={cn("shrink-0 text-muted-foreground", iconSizeClass)}
-              />
-            )}
-
-            {title && <span className="truncate font-medium text-foreground">{title}</span>}
-
-            {lang && (
-              <span className="border border-border px-1.5 py-0.5 font-mono text-3xs font-medium text-muted-foreground">
-                {lang}
-              </span>
-            )}
-          </div>
-
-          <div className="flex items-center gap-1">{renderCopyButton(false)}</div>
+      <div className="flex h-8 shrink-0 items-stretch border-b border-border bg-code-header">
+        <div className="flex min-w-0 flex-1 items-center px-3 font-mono text-xs">
+          {caption ? (
+            <span className={cn("truncate", title ? "text-foreground" : "text-muted-foreground")}>
+              {caption}
+            </span>
+          ) : null}
         </div>
-      ) : (
-        <div className=" absolute top-2.5 right-2.5 z-20 inline-flex items-center justify-center opacity-0 transition-opacity duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-focus-within/code-block:opacity-100 pointer-hover:group-hover/code-block:opacity-100">
-          {renderCopyButton(true)}
-        </div>
-      )}
+        <CopyButton label="code" getText={getText} className="border-l border-border" />
+      </div>
 
       <div
-        style={{
-          maxHeight: canCollapse
-            ? isCollapsed
-              ? `${collapsedHeight}px`
-              : contentHeight
-                ? `${contentHeight + footerHeight}px`
-                : undefined
-            : undefined,
-        }}
+        style={{ maxHeight }}
         className={cn(
           "relative w-full overflow-hidden",
           canCollapse && [
             "transition-[max-height] ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
-            isCollapsed ? "duration-190" : "duration-240",
+            isCollapsed ? "duration-200" : "duration-240",
           ],
         )}
       >
@@ -256,20 +155,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
           className="w-full"
           viewportClassName="scroll-fade-x overscroll-x-contain"
         >
-          <div
-            ref={contentRef}
-            className={cn(
-              "min-w-full w-fit font-mono",
-              size === "compact" ? "px-3 pt-3 text-xs/5" : "px-4 pt-3.5 text-ui/[22px]",
-              canCollapse
-                ? size === "compact"
-                  ? "pb-10"
-                  : "pb-11"
-                : size === "compact"
-                  ? "pb-3"
-                  : "pb-3.5",
-            )}
-          >
+          <div ref={contentRef} className="w-fit min-w-full px-4 py-3 font-mono text-ui/[22px]">
             {children ?? (
               <pre>
                 <code>
@@ -283,85 +169,38 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
             )}
           </div>
         </ScrollArea>
-
-        {canCollapse && (
-          <>
-            <div
-              aria-hidden="true"
-              className={cn(
-                "pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-code via-code/90 to-transparent",
-                "transition-opacity duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
-                size === "compact" ? "h-20" : "h-24",
-                isCollapsed ? "opacity-100" : "opacity-0",
-              )}
-            />
-
-            <div
-              className={cn(
-                "absolute inset-x-0 bottom-0 z-20 flex items-center justify-center",
-                "transition-[background-color,border-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
-                isCollapsed
-                  ? "border-t border-transparent bg-transparent"
-                  : "border-t border-border bg-code-header",
-                size === "compact" ? "h-8" : "h-9",
-              )}
-            >
-              <button
-                type="button"
-                onClick={toggleCollapsed}
-                aria-expanded={!isCollapsed}
-                className={cn(
-                  "group/collapse-btn flex size-full items-center justify-center select-none outline-none",
-                  "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-                )}
-              >
-                <span
-                  className={cn(
-                    "inline-flex items-center justify-center border px-3 font-medium text-muted-foreground",
-                    "transition-[transform,background-color,border-color,color] duration-160 ease-[cubic-bezier(0.23,1,0.32,1)]",
-                    "group-active/collapse-btn:scale-[0.97] motion-reduce:transition-none motion-reduce:group-active/collapse-btn:scale-100",
-                    "pointer-hover:group-hover/collapse-btn:text-foreground",
-                    isCollapsed
-                      ? "border-border bg-code pointer-hover:group-hover/collapse-btn:bg-accent"
-                      : "border-transparent bg-transparent pointer-hover:group-hover/collapse-btn:bg-accent",
-                    size === "compact" ? "h-6 text-2xs" : "h-6.5 text-xs",
-                  )}
-                >
-                  <span className="relative inline-grid items-center justify-items-center">
-                    <span
-                      aria-hidden={!isCollapsed}
-                      className={cn(
-                        "col-start-1 row-start-1 inline-flex items-center gap-1.5",
-                        "transition-[opacity,transform,filter] duration-180 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
-                        isCollapsed
-                          ? "translate-y-0 scale-100 opacity-100 blur-0"
-                          : "-translate-y-1 scale-95 opacity-0 blur-[2px]",
-                      )}
-                    >
-                      <span>Expand code</span>
-                      <ChevronDown aria-hidden="true" className="size-3.5 shrink-0" />
-                    </span>
-
-                    <span
-                      aria-hidden={isCollapsed}
-                      className={cn(
-                        "col-start-1 row-start-1 inline-flex items-center gap-1.5",
-                        "transition-[opacity,transform,filter] duration-180 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
-                        !isCollapsed
-                          ? "translate-y-0 scale-100 opacity-100 blur-0"
-                          : "translate-y-1 scale-95 opacity-0 blur-[2px]",
-                      )}
-                    >
-                      <span>Collapse code</span>
-                      <ChevronDown aria-hidden="true" className="size-3.5 shrink-0 rotate-180" />
-                    </span>
-                  </span>
-                </span>
-              </button>
-            </div>
-          </>
-        )}
+        <div
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-code to-transparent",
+            "transition-opacity duration-200 motion-reduce:transition-none",
+            clipped ? "opacity-100" : "opacity-0",
+          )}
+        />
       </div>
+
+      {canCollapse ? (
+        <button
+          type="button"
+          onClick={toggleCollapsed}
+          aria-expanded={!isCollapsed}
+          className={cn(
+            "flex h-8 w-full shrink-0 items-center justify-center gap-1.5 border-t border-border bg-code-header",
+            "font-mono text-xs text-muted-foreground outline-none select-none",
+            "pointer-hover:hover:bg-accent pointer-hover:hover:text-foreground",
+            "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+          )}
+        >
+          {isCollapsed ? "expand" : "collapse"}
+          <ChevronDown
+            aria-hidden="true"
+            className={cn(
+              "size-3.5 transition-transform duration-200 motion-reduce:transition-none",
+              !isCollapsed && "rotate-180",
+            )}
+          />
+        </button>
+      ) : null}
     </div>
   );
 });

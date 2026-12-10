@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import { DynamicCodeBlock } from "fumadocs-ui/components/dynamic-codeblock";
 import { demos } from "@/demos";
+import { HighlightedCode } from "@/components/highlighted-code";
 import { HookPreviewFrame } from "@/components/hook-preview-frame";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -30,9 +30,7 @@ export async function HookPreview({ name }: HookPreviewProps) {
         </HookPreviewFrame>
       </TabsContent>
       <TabsContent value="Code">
-        <div className="not-prose [&_figure]:my-0 [&_figure]:rounded-squircle [&_figure]:border-border [&_figure]:bg-code [&_figure]:shadow-none">
-          <DynamicCodeBlock lang="tsx" code={code.trim()} />
-        </div>
+        <HighlightedCode lang="tsx" code={code.trim()} />
       </TabsContent>
     </Tabs>
   );
