@@ -14,6 +14,9 @@ importers:
       '@pierre/highlights':
         specifier: ^0.5.2
         version: 0.5.2
+      class-variance-authority:
+        specifier: ^0.7.1
+        version: 0.7.1
       cn:
         specifier: ^0.5.2
         version: 0.5.2
@@ -63,9 +66,6 @@ importers:
       '@vitest/coverage-istanbul':
         specifier: ^5.1.0
         version: 5.1.0(vitest@5.1.0)
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       fumadocs-typescript:
         specifier: ^5.6.0
         version: 5.6.0(4fbb2577781a2b8fb9fc6a291cf48caf)
