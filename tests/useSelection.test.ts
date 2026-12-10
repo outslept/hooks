@@ -114,4 +114,17 @@ describe("useSelection", () => {
     expect(emptyResult.current.isNoneSelected).toBe(true);
     expect(emptyResult.current.isPartiallySelected).toBe(false);
   });
+
+  it("accumulates consecutive actions made before the next render", async () => {
+    const onChange = vi.fn();
+    const { result, act } = await renderHook(() =>
+      useSelection(ITEMS, { getKey: (item) => item.id, onChange }),
+    );
+    await act(async () => {
+      result.current.select("a");
+      result.current.select("b");
+    });
+    expect(result.current.selectedKeys).toEqual(["a", "b"]);
+    expect(onChange).toHaveBeenLastCalledWith(["a", "b"]);
+  });
 });
