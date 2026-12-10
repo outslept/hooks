@@ -2,8 +2,15 @@ import { useGeolocation } from "@/hooks/useGeolocation";
 import type { UseGeolocationOptions } from "@/hooks/useGeolocation";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
 
 Reflect.set(globalThis, "IS_REACT_ACT_ENVIRONMENT", true);
+
+function SupportProbe() {
+  const { isSupported, loading } = useGeolocation();
+  return createElement("span", null, `${isSupported}:${loading}`);
+}
 
 describe("useGeolocation", () => {
   const originalGeo = Object.getOwnPropertyDescriptor(navigator, "geolocation");
@@ -91,5 +98,9 @@ describe("useGeolocation", () => {
 
     await unmount();
     expect(clearedIds).toEqual([77, 77]);
+  });
+
+  it("renders as unsupported and not loading on the server", () => {
+    expect(renderToString(createElement(SupportProbe))).toContain("false:false");
   });
 });

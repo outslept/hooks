@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 export interface UseGeolocationOptions extends PositionOptions {
   /** Whether geolocation watching is active (default: `true`) */
@@ -28,6 +28,20 @@ export interface GeolocationState {
   timestamp: number | null;
   /** Latest `GeolocationPositionError`, or `null` */
   error: GeolocationPositionError | null;
+}
+
+type WatchState = Omit<GeolocationState, "isSupported">;
+
+function subscribeNever(): () => void {
+  return () => {};
+}
+
+function checkIsSupported(): boolean {
+  return typeof navigator !== "undefined" && "geolocation" in navigator;
+}
+
+function getServerSupported(): boolean {
+  return false;
 }
 
 const INITIAL_STATE: Omit<GeolocationState, "isSupported" | "loading"> = {
@@ -64,23 +78,14 @@ export function useGeolocation(options: UseGeolocationOptions = {}): Geolocation
     timeout = Infinity,
   } = options;
 
-  const isSupported = typeof navigator !== "undefined" && "geolocation" in navigator;
-
-  const [state, setState] = useState<GeolocationState>({
-    ...INITIAL_STATE,
-    isSupported,
-    loading: Boolean(enabled && isSupported),
-  });
-
-  const watchKey = `${isSupported}:${enabled}:${enableHighAccuracy}:${maximumAge}:${timeout}`;
+  // Support is read through useSyncExternalStore so the first client render matches the server HTML.
+  const isSupported = useSyncExternalStore(subscribeNever, checkIsSupported, getServerSupported);
+  const [state, setState] = useState<WatchState>(() => ({ ...INITIAL_STATE, loading: enabled }));
+  const watchKey = `${enabled}:${enableHighAccuracy}:${maximumAge}:${timeout}`;
   const [prevWatchKey, setPrevWatchKey] = useState(watchKey);
   if (prevWatchKey !== watchKey) {
     setPrevWatchKey(watchKey);
-    if (!isSupported || !enabled) {
-      if (state.loading) {
-        setState((prev) => ({ ...prev, loading: false }));
-      }
-    } else {
+    if (enabled) {
       setState((prev) => ({ ...prev, loading: true, error: null }));
     }
   }
@@ -93,7 +98,6 @@ export function useGeolocation(options: UseGeolocationOptions = {}): Geolocation
     const onSuccess = (position: GeolocationPosition): void => {
       const { coords, timestamp } = position;
       setState({
-        isSupported: true,
         loading: false,
         accuracy: coords.accuracy,
         altitude: coords.altitude,
@@ -126,5 +130,8 @@ export function useGeolocation(options: UseGeolocationOptions = {}): Geolocation
     };
   }, [isSupported, enabled, enableHighAccuracy, maximumAge, timeout]);
 
-  return state;
+  return useMemo(
+    () => ({ ...state, isSupported, loading: isSupported && enabled && state.loading }),
+    [state, isSupported, enabled],
+  );
 }
