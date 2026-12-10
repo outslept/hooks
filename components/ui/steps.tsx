@@ -1,24 +1,17 @@
 "use client";
-
 import * as React from "react";
 import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
-import { cva } from "class-variance-authority";
-import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useSize, type SizeStep } from "@/context/size-context";
-
 import type { IconComponent } from "@/components/ui/icon";
+
 export type StepStatus = "complete" | "active" | "pending";
 
 interface StepsContextValue {
   size: SizeStep;
-  open: boolean;
 }
 
-const StepsContext = React.createContext<StepsContextValue>({
-  size: "default",
-  open: true,
-});
+const StepsContext = React.createContext<StepsContextValue>({ size: "default" });
 
 function useStepsContext() {
   return React.useContext(StepsContext);
@@ -35,32 +28,11 @@ function isComponentType(icon: unknown): icon is IconComponent {
   return false;
 }
 
-function renderStepIcon(
-  icon: IconComponent | React.ReactNode | undefined,
-  showIcon: boolean,
-  status: StepStatus,
-  size: SizeStep,
-): React.ReactNode {
-  if (!showIcon || !icon) {
-    return (
-      <span
-        aria-hidden="true"
-        className={cn(
-          "rounded-full transition-[transform,background-color] duration-200 ease-out",
-          size === "compact" ? "size-1.5" : "size-2",
-          status === "active" ? "scale-110 bg-foreground" : "bg-muted-foreground",
-        )}
-      />
-    );
-  }
-
-  const iconSizeClass = size === "compact" ? "size-3.5" : "size-4";
-
+function renderStepIcon(icon: IconComponent | React.ReactNode, size: SizeStep): React.ReactNode {
   if (isComponentType(icon)) {
     const Icon = icon;
-    return <Icon className={cn("shrink-0", iconSizeClass)} />;
+    return <Icon className={cn("shrink-0", size === "compact" ? "size-3.5" : "size-4")} />;
   }
-
   return icon;
 }
 
@@ -91,13 +63,11 @@ export const Steps = React.forwardRef<HTMLDivElement, StepsProps>(function Steps
     [controlledOpen, onOpenChange],
   );
 
-  const ctx = React.useMemo<StepsContextValue>(() => ({ size, open: isOpen }), [size, isOpen]);
+  const ctx = React.useMemo<StepsContextValue>(() => ({ size }), [size]);
 
-  const childArray = React.Children.toArray(children);
   let headerNode: React.ReactNode = null;
   const stepNodes: React.ReactNode[] = [];
-
-  for (const child of childArray) {
+  for (const child of React.Children.toArray(children)) {
     if (React.isValidElement(child) && child.type === StepsHeader && !headerNode) {
       headerNode = child;
       continue;
@@ -105,22 +75,11 @@ export const Steps = React.forwardRef<HTMLDivElement, StepsProps>(function Steps
     stepNodes.push(child);
   }
 
-  let lastVisibleIndex = -1;
-  stepNodes.forEach((node, idx) => {
-    if (React.isValidElement<StepProps>(node) && node.props.status !== "pending") {
-      lastVisibleIndex = idx;
-    }
-  });
-
-  const enhancedSteps = stepNodes.map((node, idx) => {
-    if (!React.isValidElement<StepProps>(node) || node.type !== Step) {
-      return node;
-    }
-    if (node.props.isLast === undefined && idx === lastVisibleIndex) {
-      return React.cloneElement(node, { isLast: true });
-    }
-    return node;
-  });
+  const list = (
+    <div role="list" className="flex flex-col">
+      {stepNodes}
+    </div>
+  );
 
   return (
     <StepsContext.Provider value={ctx}>
@@ -130,7 +89,7 @@ export const Steps = React.forwardRef<HTMLDivElement, StepsProps>(function Steps
         onOpenChange={handleOpenChange}
         data-slot="steps"
         data-size={size}
-        className={cn("flex w-full flex-col", className)}
+        className={cn("flex w-full flex-col [counter-reset:step]", className)}
       >
         {headerNode}
         {headerNode ? (
@@ -145,12 +104,10 @@ export const Steps = React.forwardRef<HTMLDivElement, StepsProps>(function Steps
               "motion-reduce:transition-none",
             )}
           >
-            <div className={cn("flex flex-col", size === "compact" ? "pt-1.5" : "pt-2")}>
-              {enhancedSteps}
-            </div>
+            <div className="pt-2">{list}</div>
           </BaseCollapsible.Panel>
         ) : (
-          <div className="flex flex-col">{enhancedSteps}</div>
+          list
         )}
       </BaseCollapsible.Root>
     </StepsContext.Provider>
@@ -164,72 +121,53 @@ export interface StepsHeaderProps extends React.ComponentPropsWithoutRef<
 }
 
 export const StepsHeader = React.forwardRef<HTMLButtonElement, StepsHeaderProps>(
-  function StepsHeader({ children = "Thinking", className, ...props }, ref) {
+  function StepsHeader({ children = "steps", className, ...props }, ref) {
     const { size } = useStepsContext();
-
     return (
       <BaseCollapsible.Trigger
         ref={ref}
         data-slot="steps-header"
         className={cn(
-          "group/steps-header inline-flex w-fit items-center select-none font-medium text-muted-foreground outline-none",
-          "transition-[color,transform,opacity] duration-150 ease-out",
-          "pointer-hover:hover:text-foreground",
-          "active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100",
-          "focus-visible:ring-2 focus-visible:ring-ring",
-          size === "compact" ? "gap-1 text-xs" : "gap-1.5 text-ui",
+          "group/steps-header -ml-1.5 inline-flex w-fit items-center gap-1.5 px-1.5 py-0.5 font-bold text-muted-foreground lowercase outline-none select-none",
+          "pointer-hover:hover:bg-accent pointer-hover:hover:text-foreground",
+          "focus-visible:ring-2 focus-visible:ring-focus",
+          size === "compact" ? "text-xs" : "text-ui",
           className,
         )}
         {...props}
       >
+        <span aria-hidden="true" className="w-[1ch] text-center">
+          <span className="group-data-[panel-open]/steps-header:hidden">+</span>
+          <span className="hidden group-data-[panel-open]/steps-header:inline">−</span>
+        </span>
         <span>{children}</span>
-        <ChevronRight
-          aria-hidden="true"
-          className={cn(
-            "shrink-0 text-muted-foreground transition-transform duration-200 ease-out",
-            "group-data-[panel-open]/steps-header:rotate-90",
-            size === "compact" ? "size-3.5" : "size-4",
-          )}
-        />
       </BaseCollapsible.Trigger>
     );
   },
 );
 
-export interface StepProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface StepProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
   icon?: IconComponent | React.ReactNode;
   showIcon?: boolean;
   label: React.ReactNode;
   description?: React.ReactNode;
   status?: StepStatus;
-  delay?: number;
-  isLast?: boolean;
+  children?: React.ReactNode;
 }
 
 export const Step = React.forwardRef<HTMLDivElement, StepProps>(function Step(
-  {
-    icon,
-    showIcon = true,
-    label,
-    description,
-    status = "complete",
-    delay = 0.08,
-    isLast = false,
-    className,
-    children,
-    ...props
-  },
+  { icon, showIcon = true, label, description, status = "complete", className, children, ...props },
   forwardedRef,
 ) {
   const { size } = useStepsContext();
   const isPending = status === "pending";
   const isActive = status === "active";
+  const textSize = size === "compact" ? "text-xs" : "text-ui";
+  const iconNode = showIcon && icon ? renderStepIcon(icon, size) : null;
 
-  const childArray = React.Children.toArray(children);
   const sourceNodes: React.ReactNode[] = [];
   const otherNodes: React.ReactNode[] = [];
-
-  for (const child of childArray) {
+  for (const child of React.Children.toArray(children)) {
     if (React.isValidElement(child) && child.type === StepSource) {
       sourceNodes.push(child);
     } else {
@@ -240,95 +178,42 @@ export const Step = React.forwardRef<HTMLDivElement, StepProps>(function Step(
   return (
     <div
       ref={forwardedRef}
+      role="listitem"
       data-slot="step"
       data-status={status}
       aria-current={isActive ? "step" : undefined}
       inert={isPending || undefined}
+      // Hidden steps must not advance the counter, so they are display:none rather than invisible.
       className={cn(
-        "grid transition-[grid-template-rows,opacity] duration-220 ease-out motion-reduce:transition-none",
-        isPending
-          ? "pointer-events-none grid-rows-[0fr] opacity-0"
-          : "grid-rows-[1fr] opacity-100 [@starting-style]:grid-rows-[0fr] [@starting-style]:opacity-0",
+        "grid grid-cols-[4ch_minmax(0,1fr)] items-baseline gap-x-[1ch] py-3 [counter-increment:step]",
+        "first:pt-0 last:pb-0 not-first:border-t not-first:border-border",
+        "data-[status=pending]:hidden",
         className,
       )}
       {...props}
     >
-      <div className="overflow-hidden">
-        <div
-          className={cn("relative flex items-stretch", size === "compact" ? "gap-2" : "gap-2.5")}
-        >
-          <div className="flex flex-col items-center">
-            <div
-              className={cn(
-                "flex shrink-0 items-center justify-center text-muted-foreground [&_svg]:shrink-0",
-                size === "compact"
-                  ? "h-[18px] w-4 [&_svg]:size-3.5"
-                  : "h-[20px] w-4 [&_svg]:size-4",
-              )}
-            >
-              {renderStepIcon(icon, showIcon, status, size)}
-            </div>
-            {!isLast && (
-              <div
-                aria-hidden="true"
-                className={cn(
-                  "w-px flex-1 bg-border transition-opacity duration-200 ease-out",
-                  size === "compact" ? "my-0.5" : "my-1",
-                )}
-              />
-            )}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "inline-flex w-fit items-center justify-center px-[0.5ch] font-bold",
+          textSize,
+          isActive ? "bg-mark text-mark-foreground" : "text-muted-foreground",
+          !iconNode && "before:content-[counter(step,decimal-leading-zero)]",
+        )}
+      >
+        {iconNode}
+      </span>
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <div className={cn("font-semibold text-foreground", textSize)}>{label}</div>
+        {description && (
+          <div className={cn("text-muted-foreground", size === "compact" ? "text-2xs" : "text-xs")}>
+            {description}
           </div>
-
-          <div
-            style={{
-              transitionDelay: isPending ? "0s" : `${delay}s`,
-            }}
-            className={cn(
-              "flex min-w-0 flex-1 flex-col",
-              "transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none",
-              isPending
-                ? "translate-y-1 opacity-0"
-                : "translate-y-0 opacity-100 [@starting-style]:translate-y-1 [@starting-style]:opacity-0",
-              !isLast && (size === "compact" ? "pb-2.5" : "pb-3.5"),
-              size === "compact" ? "gap-1" : "gap-1.5",
-            )}
-          >
-            <div
-              className={cn(
-                "font-normal text-foreground/90",
-                size === "compact" ? "text-xs" : "text-ui",
-              )}
-            >
-              <span
-                className={cn(
-                  isActive && [
-                    "inline-block bg-[length:220%_100%] bg-clip-text text-transparent",
-                    "bg-[linear-gradient(110deg,var(--color-muted-foreground)_35%,var(--color-foreground)_50%,var(--color-muted-foreground)_65%)]",
-                    "animate-shimmer motion-reduce:animate-none",
-                  ],
-                )}
-              >
-                {label}
-              </span>
-            </div>
-
-            {description && (
-              <div
-                className={cn("text-muted-foreground", size === "compact" ? "text-2xs" : "text-xs")}
-              >
-                {description}
-              </div>
-            )}
-
-            {sourceNodes.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 pt-0.5">{sourceNodes}</div>
-            )}
-
-            {otherNodes.length > 0 && (
-              <div className="flex flex-col gap-1.5 pt-0.5">{otherNodes}</div>
-            )}
-          </div>
-        </div>
+        )}
+        {sourceNodes.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5">{sourceNodes}</div>
+        )}
+        {otherNodes.length > 0 && <div className="flex flex-col gap-1.5">{otherNodes}</div>}
       </div>
     </div>
   );
@@ -347,7 +232,6 @@ export const StepDetails = React.forwardRef<HTMLDivElement, StepDetailsProps>(fu
   ref,
 ) {
   const { size } = useStepsContext();
-
   return (
     <BaseCollapsible.Root
       ref={ref}
@@ -357,20 +241,18 @@ export const StepDetails = React.forwardRef<HTMLDivElement, StepDetailsProps>(fu
     >
       <BaseCollapsible.Trigger
         className={cn(
-          "group/step-details inline-flex w-fit items-center gap-1 text-muted-foreground select-none outline-none",
-          "transition-[color,transform] duration-150 ease-out",
-          "pointer-hover:hover:text-foreground",
-          "active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring",
+          "group/step-details -ml-1.5 inline-flex w-fit items-center gap-1.5 px-1.5 py-0.5 font-bold text-muted-foreground lowercase outline-none select-none",
+          "pointer-hover:hover:bg-accent pointer-hover:hover:text-foreground",
+          "focus-visible:ring-2 focus-visible:ring-focus",
           size === "compact" ? "text-2xs" : "text-xs",
         )}
       >
+        <span aria-hidden="true" className="w-[1ch] text-center">
+          <span className="group-data-[panel-open]/step-details:hidden">+</span>
+          <span className="hidden group-data-[panel-open]/step-details:inline">−</span>
+        </span>
         <span>{summary}</span>
-        <ChevronRight
-          aria-hidden="true"
-          className="size-3 shrink-0 transition-transform duration-180 ease-out group-data-[panel-open]/step-details:rotate-90"
-        />
       </BaseCollapsible.Trigger>
-
       <BaseCollapsible.Panel
         keepMounted
         className={cn(
@@ -383,7 +265,7 @@ export const StepDetails = React.forwardRef<HTMLDivElement, StepDetailsProps>(fu
       >
         <div
           className={cn(
-            "mt-1.5 flex flex-col gap-1 border border-border bg-muted px-2.5 py-2 text-muted-foreground",
+            "mt-1.5 flex flex-col gap-1 border-l border-border pl-3 text-muted-foreground",
             size === "compact" ? "text-2xs" : "text-xs",
           )}
         >
@@ -400,55 +282,26 @@ export const StepDetails = React.forwardRef<HTMLDivElement, StepDetailsProps>(fu
   );
 });
 
-const stepSourceVariants = cva(
-  [
-    "inline-flex items-center gap-1 font-medium select-none",
-    "bg-secondary text-secondary-foreground ring-1 ring-inset ring-border",
-    "transition-[opacity,transform] duration-180 ease-out",
-    "[@starting-style]:scale-95 [@starting-style]:opacity-0",
-    "motion-reduce:transition-none",
-  ],
-  {
-    variants: {
-      size: {
-        default: "h-5 px-1.5 text-2xs",
-        compact: "h-4.5 px-1.5 text-3xs",
-      },
-    },
-    defaultVariants: {
-      size: "default",
-    },
-  },
-);
-
 export interface StepSourceProps extends React.HTMLAttributes<HTMLSpanElement> {
   color?: string;
-  delay?: number;
   children: React.ReactNode;
 }
 
 export const StepSource = React.forwardRef<HTMLSpanElement, StepSourceProps>(function StepSource(
-  { color, delay = 0, className, style, children, ...props },
+  { color, className, style, children, ...props },
   ref,
 ) {
   const { size } = useStepsContext();
-
   return (
     <span
       ref={ref}
       data-slot="step-source"
-      style={{
-        ...style,
-        transitionDelay: delay ? `${delay}s` : undefined,
-        ...(color
-          ? {
-              backgroundColor: `color-mix(in oklab, ${color} 14%, transparent)`,
-              color: `color-mix(in oklab, ${color} 80%, var(--foreground))`,
-              boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${color} 28%, transparent)`,
-            }
-          : undefined),
-      }}
-      className={cn(stepSourceVariants({ size }), className)}
+      style={color ? { ...style, color } : style}
+      className={cn(
+        "inline-flex items-center bg-muted px-1.5 font-mono select-none",
+        size === "compact" ? "h-4.5 text-3xs" : "h-5 text-2xs",
+        className,
+      )}
       {...props}
     >
       {children}
@@ -460,37 +313,21 @@ export interface StepImageProps extends React.HTMLAttributes<HTMLElement> {
   src: string;
   alt?: string;
   caption?: string;
-  delay?: number;
 }
 
 export const StepImage = React.forwardRef<HTMLElement, StepImageProps>(function StepImage(
-  { src, alt = "", caption, delay = 0, className, style, ...props },
+  { src, alt = "", caption, className, ...props },
   ref,
 ) {
   const { size } = useStepsContext();
-
   return (
     <figure
       ref={ref}
       data-slot="step-image"
-      style={{
-        ...style,
-        transitionDelay: delay ? `${delay}s` : undefined,
-      }}
-      className={cn(
-        "flex flex-col gap-1",
-        "transition-[opacity,transform] duration-200 ease-out",
-        "[@starting-style]:scale-95 [@starting-style]:opacity-0",
-        "motion-reduce:transition-none",
-        className,
-      )}
+      className={cn("flex flex-col gap-1", className)}
       {...props}
     >
-      <div
-        className={cn(
-          "relative w-fit max-w-xs overflow-hidden rounded-squircle border border-border bg-muted",
-        )}
-      >
+      <div className="relative w-fit max-w-xs overflow-hidden border border-border bg-muted">
         {/* next/image requires explicit dimensions, which are unknown for arbitrary step content. */}
         <img
           src={src}
