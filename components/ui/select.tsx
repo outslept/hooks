@@ -7,9 +7,7 @@ import { cn } from "cn";
 import { useSize, type SizeStep } from "@/context/size-context";
 
 const Select = BaseSelect.Root;
-
 const SelectGroup = BaseSelect.Group;
-
 const SelectValue = BaseSelect.Value;
 
 interface SelectHighlightContextValue {
@@ -201,7 +199,14 @@ const SelectItem = React.forwardRef<HTMLDivElement, SelectItemProps>(
         {...props}
       >
         <BaseSelect.ItemText className="truncate">{children}</BaseSelect.ItemText>
-        <BaseSelect.ItemIndicator className="flex shrink-0 items-center justify-center text-foreground animate-in fade-in-0 zoom-in-75 duration-150">
+        <BaseSelect.ItemIndicator
+          className={cn(
+            "flex shrink-0 items-center justify-center text-foreground",
+            "transition-[transform,opacity] duration-150 ease-out-cubic",
+            "[@starting-style]:scale-75 [@starting-style]:opacity-0",
+            "motion-reduce:transition-none",
+          )}
+        >
           <Check className={isCompact ? "size-3.5 stroke-[2.25]" : "size-4 stroke-[2.25]"} />
         </BaseSelect.ItemIndicator>
       </BaseSelect.Item>
