@@ -2,19 +2,22 @@
 
 import { useRef, useState } from "react";
 import { MaximizeIcon, MinimizeIcon } from "lucide-react";
-import { cn } from "@/lib/cn";
-
 import { useFullscreen } from "@/hooks/useFullscreen";
-import { Badge } from "@/components/ui/badge";
+import {
+  DemoReadout,
+  DemoSegmented,
+  DemoStats,
+  type DemoSegmentedOption,
+} from "@/components/demo-kit";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
-const TARGET_OPTIONS = [
-  { label: "element", mode: "element" },
-  { label: "document", mode: "document" },
-] as const;
+type TargetMode = "element" | "document";
 
-type TargetMode = (typeof TARGET_OPTIONS)[number]["mode"];
+const TARGET_OPTIONS: DemoSegmentedOption<TargetMode>[] = [
+  { label: "element", value: "element" },
+  { label: "document", value: "document" },
+];
 
 export default function UseFullscreenDemo() {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -33,88 +36,39 @@ export default function UseFullscreenDemo() {
       ref={cardRef}
       className="w-full max-w-80 fullscreen:m-auto fullscreen:max-w-md fullscreen:justify-center"
     >
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <div
-            role="group"
-            aria-label="Fullscreen target"
-            className="flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {TARGET_OPTIONS.map((option) => {
-              const active = targetMode === option.mode;
-              return (
-                <button
-                  key={option.mode}
-                  type="button"
-                  onClick={() => {
-                    if (isFullscreen) {
-                      void exit();
-                    }
-                    setTargetMode(option.mode);
-                  }}
-                  className={cn(
-                    "rounded-[3px] px-1.5 py-0.5 font-mono text-3xs font-medium transition-all",
-                    active
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {option.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div
-          className={cn(
-            "flex items-center justify-between rounded-md border px-3.5 py-3 transition-colors",
-            isFullscreen ? "border-primary/35 bg-primary/5" : "border-border-subtle bg-subtle/35",
-          )}
-        >
-          <div className="flex flex-col gap-0.5">
-            <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-              Viewport State
-            </span>
-            <span className="font-mono text-sm font-semibold text-foreground uppercase">
-              {isFullscreen ? "Fullscreen Active" : "Standard Window"}
-            </span>
-          </div>
-
-          <Badge variant={isFullscreen ? "accent" : "secondary"} size="compact">
-            {targetMode}
-          </Badge>
-        </div>
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="Fullscreen target"
+          options={TARGET_OPTIONS}
+          value={targetMode}
+          onChange={(mode) => {
+            if (isFullscreen) {
+              void exit();
+            }
+            setTargetMode(mode);
+          }}
+        />
+        <DemoReadout
+          live
+          value={isFullscreen ? "fullscreen" : "windowed"}
+          caption="viewport state"
+        />
       </CardContent>
-
-      <div className="grid grid-cols-2 divide-x divide-border-subtle border-t border-border-subtle bg-subtle/20">
-        <div className="flex flex-col gap-0.5 px-3 py-2">
-          <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-            API Supported
-          </span>
-          <span className="font-mono text-xs font-medium text-foreground tabular-nums">
-            {String(isSupported)}
-          </span>
-        </div>
-        <div className="flex flex-col gap-0.5 px-3 py-2">
-          <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-            Enter Count
-          </span>
-          <span className="font-mono text-xs font-semibold text-primary tabular-nums">
-            {enterCount}
-          </span>
-        </div>
-      </div>
-
+      <DemoStats
+        items={[
+          { label: "api supported", value: String(isSupported) },
+          { label: "enter count", value: String(enterCount) },
+        ]}
+      />
       <CardFooter className="border-t">
         <Button
           variant="primary"
           size="compact"
+          leadingIcon={isFullscreen ? MinimizeIcon : MaximizeIcon}
           onClick={() => void toggle()}
           disabled={!isSupported}
           className="flex-1 font-mono"
         >
-          {isFullscreen ? <MinimizeIcon /> : <MaximizeIcon />}
           toggle()
         </Button>
         <Button
@@ -127,7 +81,7 @@ export default function UseFullscreenDemo() {
           enter()
         </Button>
         <Button
-          variant="tertiary"
+          variant="secondary"
           size="compact"
           onClick={() => void exit()}
           disabled={!isSupported || !isFullscreen}

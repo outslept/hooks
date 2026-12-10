@@ -2,17 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownIcon, ArrowUpIcon, MinusIcon } from "lucide-react";
-import { cn } from "@/lib/cn";
-
 import { useElementScroll } from "@/hooks/useElementScroll";
+import {
+  DemoMeter,
+  DemoSegmented,
+  getScrollBehavior,
+  type DemoSegmentedOption,
+} from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
-const THROTTLE_OPTIONS = [
-  { value: 0, label: "0ms" },
-  { value: 80, label: "80ms" },
-] as const;
+const THROTTLE_OPTIONS: DemoSegmentedOption<number>[] = [
+  { label: "0ms", value: 0, id: "0" },
+  { label: "80ms", value: 80, id: "80" },
+];
 
 const TRACK_HEIGHT = 420;
 const RULER_STEPS = [0, 70, 140, 210, 280, 350];
@@ -35,7 +39,6 @@ export default function UseElementScrollDemo() {
     };
 
     updateMaxScroll();
-
     const observer = new ResizeObserver(updateMaxScroll);
     observer.observe(el);
     return () => observer.disconnect();
@@ -45,62 +48,40 @@ export default function UseElementScrollDemo() {
     const el = containerRef.current;
     if (!el) return;
     const limit = Math.max(0, el.scrollHeight - el.clientHeight);
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    scrollTo({
-      top: Math.round(limit * fraction),
-      behavior: reduced ? "auto" : "smooth",
-    });
+    scrollTo({ top: Math.round(limit * fraction), behavior: getScrollBehavior() });
   };
 
   const progress = Math.min(1, Math.max(0, y / maxScroll));
 
   const statusLabel = isScrolling
     ? directions.bottom
-      ? "↓ DOWN"
+      ? "↓ down"
       : directions.top
-        ? "↑ UP"
-        : "SCROLL"
+        ? "↑ up"
+        : "scrolling"
     : arrived.top
-      ? "TOP"
+      ? "top"
       : arrived.bottom
-        ? "BOTTOM"
-        : "IDLE";
+        ? "bottom"
+        : "idle";
 
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="Throttle interval"
+          options={THROTTLE_OPTIONS}
+          value={throttleMs}
+          onChange={setThrottleMs}
+        />
+        <div className="relative h-32 w-full overflow-hidden border border-border bg-subtle">
           <div
-            role="group"
-            aria-label="Throttle interval"
-            className="flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
+            ref={containerRef}
+            tabIndex={0}
+            role="region"
+            aria-label="Scrollable ruler"
+            className="h-full w-full overflow-y-auto overscroll-contain outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
           >
-            {THROTTLE_OPTIONS.map((option) => {
-              const active = throttleMs === option.value;
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() => setThrottleMs(option.value)}
-                  className={cn(
-                    "rounded-[3px] px-1.5 py-0.5 font-mono text-3xs font-medium tabular-nums transition-all",
-                    active
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {option.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="relative h-32 w-full overflow-hidden rounded-md border border-border-subtle bg-subtle/35">
-          <div ref={containerRef} className="h-full w-full overflow-y-auto overscroll-contain">
             <div className="relative w-full" style={{ height: `${TRACK_HEIGHT}px` }}>
               {RULER_STEPS.map((step) => (
                 <div
@@ -110,7 +91,7 @@ export default function UseElementScrollDemo() {
                 >
                   <div className="flex items-center gap-1.5">
                     <span className="h-px w-2.5 bg-border" />
-                    <span className="font-mono text-3xs text-muted-foreground/70 tabular-nums">
+                    <span className="font-mono text-3xs text-muted-foreground tabular-nums">
                       {String(step).padStart(3, "0")}px
                     </span>
                   </div>
@@ -119,60 +100,50 @@ export default function UseElementScrollDemo() {
               ))}
             </div>
           </div>
-
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-3">
-            <div className="flex w-44 flex-col gap-2 rounded-md border border-border bg-card/90 px-3 py-2 shadow-xs backdrop-blur-xs">
+            <div className="flex w-44 flex-col gap-2 border border-border bg-card px-3 py-2">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-baseline gap-1 font-mono tabular-nums">
-                  <span className="text-2xs text-muted-foreground">y:</span>
+                  <span className="text-2xs text-muted-foreground">y</span>
                   <span className="text-sm font-semibold text-foreground">{Math.round(y)}px</span>
                 </div>
-                <Badge variant={isScrolling ? "accent" : "secondary"} size="compact">
+                <Badge variant={isScrolling ? "default" : "secondary"} size="compact">
                   {statusLabel}
                 </Badge>
               </div>
-
-              <div className="h-1 w-full overflow-hidden rounded-full bg-subtle">
-                <div
-                  className="h-full w-full origin-left bg-primary"
-                  style={{
-                    transform: `scale3d(${progress}, 1, 1)`,
-                  }}
-                />
-              </div>
+              <DemoMeter value={progress} />
             </div>
           </div>
         </div>
       </CardContent>
-
       <CardFooter className="border-t">
         <Button
           variant="secondary"
           size="compact"
+          leadingIcon={ArrowUpIcon}
           onClick={() => jumpTo(0)}
           disabled={arrived.top}
           className="flex-1"
         >
-          <ArrowUpIcon />
           Top
         </Button>
         <Button
           variant="secondary"
           size="compact"
+          leadingIcon={MinusIcon}
           onClick={() => jumpTo(0.5)}
           className="flex-1 font-mono tabular-nums"
         >
-          <MinusIcon />
           50%
         </Button>
         <Button
           variant="secondary"
           size="compact"
+          leadingIcon={ArrowDownIcon}
           onClick={() => jumpTo(1)}
           disabled={arrived.bottom}
           className="flex-1"
         >
-          <ArrowDownIcon />
           Bottom
         </Button>
       </CardFooter>

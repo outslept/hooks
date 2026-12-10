@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 import { RefreshCwIcon, RotateCcwIcon } from "lucide-react";
-import { cn } from "@/lib/cn";
-
 import { useFirstMountState } from "@/hooks/useFirstMountState";
+import { DemoReadout, DemoStats } from "@/components/demo-kit";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -19,56 +18,18 @@ function ProbeReadout({ instanceId, renderPass }: ProbeReadoutProps) {
 
   return (
     <>
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <Badge variant="code" size="compact" className="tabular-nums">
-            instance #{instanceId}
-          </Badge>
-        </div>
-
-        <div
-          className={cn(
-            "flex items-center justify-between rounded-md border px-3.5 py-3 transition-colors",
-            isFirstMount ? "border-primary/30 bg-primary/5" : "border-border-subtle bg-subtle/35",
-          )}
-        >
-          <div className="flex flex-col gap-0.5">
-            <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-              useFirstMountState()
-            </span>
-            <span className="font-mono text-lg font-semibold tracking-tight text-foreground">
-              {String(isFirstMount)}
-            </span>
-          </div>
-
-          <Badge
-            variant={isFirstMount ? "accent" : "secondary"}
-            size="compact"
-            className="uppercase"
-          >
-            {isFirstMount ? "First Pass" : "Updated"}
-          </Badge>
-        </div>
+      <CardContent className="flex flex-col gap-3">
+        <Badge variant="code" size="compact" className="w-fit tabular-nums">
+          instance #{instanceId}
+        </Badge>
+        <DemoReadout value={String(isFirstMount)} caption="first mount state" />
       </CardContent>
-
-      <div className="grid grid-cols-2 divide-x divide-border-subtle border-t border-border-subtle bg-subtle/20">
-        <div className="flex flex-col gap-0.5 px-3 py-2">
-          <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-            Render Pass
-          </span>
-          <span className="font-mono text-xs font-semibold text-foreground tabular-nums">
-            #{renderPass}
-          </span>
-        </div>
-        <div className="flex flex-col gap-0.5 px-3 py-2">
-          <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-            Mount Cycle
-          </span>
-          <span className="font-mono text-xs font-semibold text-primary tabular-nums">
-            #{instanceId}
-          </span>
-        </div>
-      </div>
+      <DemoStats
+        items={[
+          { label: "render pass", value: `#${renderPass}` },
+          { label: "mount cycle", value: `#${instanceId}` },
+        ]}
+      />
     </>
   );
 }
@@ -80,27 +41,26 @@ export default function UseFirstMountStateDemo() {
   return (
     <Card className="w-full max-w-80">
       <ProbeReadout key={instanceId} instanceId={instanceId} renderPass={renderPass} />
-
       <CardFooter className="border-t">
         <Button
           variant="primary"
           size="compact"
+          leadingIcon={RefreshCwIcon}
           onClick={() => setRenderPass((r) => r + 1)}
           className="flex-1"
         >
-          <RefreshCwIcon />
           Re-render
         </Button>
         <Button
           variant="secondary"
           size="compact"
+          leadingIcon={RotateCcwIcon}
           onClick={() => {
             setInstanceId((id) => id + 1);
             setRenderPass(1);
           }}
           className="flex-1"
         >
-          <RotateCcwIcon />
           Remount
         </Button>
       </CardFooter>

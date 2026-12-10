@@ -2,19 +2,23 @@
 
 import { useState } from "react";
 import { PlusIcon, Redo2Icon, RotateCcwIcon, Trash2Icon, Undo2Icon } from "lucide-react";
-import { cn } from "@/lib/cn";
-
 import { useHistoryState } from "@/hooks/useHistoryState";
-import { Badge } from "@/components/ui/badge";
+import {
+  DemoLabel,
+  DemoPanel,
+  DemoSegmented,
+  DemoStats,
+  type DemoSegmentedOption,
+} from "@/components/demo-kit";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
-const CAPACITY_OPTIONS = [
-  { label: "cap 3", value: 3 },
-  { label: "cap 5", value: 5 },
-  { label: "cap 10", value: 10 },
-] as const;
+const CAPACITY_OPTIONS: DemoSegmentedOption<number>[] = [
+  { label: "cap 3", value: 3, id: "3" },
+  { label: "cap 5", value: 5, id: "5" },
+  { label: "cap 10", value: 10, id: "10" },
+];
 
 export default function UseHistoryStateDemo() {
   const [capacity, setCapacity] = useState<number>(5);
@@ -35,48 +39,21 @@ export default function UseHistoryStateDemo() {
 
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <div
-            role="group"
-            aria-label="History capacity"
-            className="flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {CAPACITY_OPTIONS.map((option) => {
-              const active = capacity === option.value;
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() => setCapacity(option.value)}
-                  className={cn(
-                    "rounded-[3px] px-1.5 py-0.5 font-mono text-3xs font-medium tabular-nums transition-all",
-                    active
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {option.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between gap-2 rounded-md border border-border-subtle bg-subtle/35 px-3 py-2.5">
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="History capacity"
+          options={CAPACITY_OPTIONS}
+          value={capacity}
+          onChange={setCapacity}
+        />
+        <DemoPanel>
           <div className="flex min-w-0 flex-col gap-0.5">
-            <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-              Present Snapshot
-            </span>
+            <DemoLabel>present snapshot</DemoLabel>
             <span className="truncate font-mono text-xs font-semibold text-foreground">
               {state || "empty"}
             </span>
           </div>
-          <Badge variant="accent" size="compact" className="shrink-0">
-            present
-          </Badge>
-        </div>
-
+        </DemoPanel>
         <div className="flex items-center gap-1.5">
           <Input
             size="compact"
@@ -90,57 +67,43 @@ export default function UseHistoryStateDemo() {
           <Button
             variant="primary"
             size="compact"
+            leadingIcon={PlusIcon}
             onClick={commitStep}
             className="shrink-0 font-mono"
           >
-            <PlusIcon />
             Step
           </Button>
         </div>
       </CardContent>
-
-      <div className="grid grid-cols-2 divide-x divide-border-subtle border-t border-border-subtle bg-subtle/20">
-        <div className="flex min-w-0 flex-col gap-0.5 px-3 py-2">
-          <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase tabular-nums">
-            Past ({past.length}/{capacity})
-          </span>
-          <span className="truncate font-mono text-xs font-medium text-foreground">
-            {lastPast ?? "—"}
-          </span>
-        </div>
-        <div className="flex min-w-0 flex-col gap-0.5 px-3 py-2">
-          <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase tabular-nums">
-            Future ({future.length})
-          </span>
-          <span className="truncate font-mono text-xs font-medium text-foreground">
-            {nextFuture ?? "—"}
-          </span>
-        </div>
-      </div>
-
+      <DemoStats
+        items={[
+          { label: `past (${past.length}/${capacity})`, value: lastPast ?? "—" },
+          { label: `future (${future.length})`, value: nextFuture ?? "—" },
+        ]}
+      />
       <CardFooter className="border-t">
         <Button
           variant="secondary"
           size="compact"
+          leadingIcon={Undo2Icon}
           onClick={undo}
           disabled={!canUndo}
           className="flex-1"
         >
-          <Undo2Icon />
           Undo
         </Button>
         <Button
           variant="secondary"
           size="compact"
+          leadingIcon={Redo2Icon}
           onClick={redo}
           disabled={!canRedo}
           className="flex-1"
         >
-          <Redo2Icon />
           Redo
         </Button>
         <Button
-          variant="tertiary"
+          variant="secondary"
           size="icon-compact"
           onClick={clear}
           disabled={!hasHistory}
@@ -149,7 +112,7 @@ export default function UseHistoryStateDemo() {
           <Trash2Icon />
         </Button>
         <Button
-          variant="tertiary"
+          variant="secondary"
           size="icon-compact"
           onClick={() => {
             setStepCounter(2);
