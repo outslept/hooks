@@ -2,13 +2,15 @@ import { NextRequest, NextResponse } from "next/server";
 import { isMarkdownPreferred, rewritePath } from "fumadocs-core/negotiation";
 import { docsContentRoute, docsRoute } from "@/lib/shared";
 
+// A root docs route would otherwise yield "//*path", which never matches.
+const docsBase = docsRoute === "/" ? "" : docsRoute;
+
 const { rewrite: rewriteDocsMp } = rewritePath(
-  `${docsRoute}/*path`,
+  `${docsBase}/*path`,
   `${docsContentRoute}/*path/content.md`,
 );
-
 const { rewrite: rewriteSuffixMd } = rewritePath(
-  `${docsRoute}/*path.md`,
+  `${docsBase}/*path.md`,
   `${docsContentRoute}/*path/content.md`,
 );
 
@@ -30,12 +32,16 @@ const addVaryHeaders = (response: NextResponse) => {
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (isShadcnCliRequest(request) && !pathname.startsWith("/r/")) {
+  // With a root docs route the catch-all pattern matches every path, so registry files must bypass rewriting.
+  if (pathname.startsWith("/r/")) {
+    return addVaryHeaders(NextResponse.next());
+  }
+
+  if (isShadcnCliRequest(request)) {
     const segments = pathname.split("/").filter(Boolean);
     const lastSegment = segments[segments.length - 1];
     const targetItem = lastSegment || "all";
     const destination = targetItem.endsWith(".json") ? `/r/${targetItem}` : `/r/${targetItem}.json`;
-
     return addVaryHeaders(NextResponse.rewrite(new URL(destination, request.nextUrl)));
   }
 
@@ -47,7 +53,9 @@ export default function proxy(request: NextRequest) {
   }
 
   if (isMarkdownPreferred(request)) {
-    const result = rewriteDocsMp(pathname);
+    // "/*path" requires at least one segment, so the docs index needs its own rule.
+    const result =
+      pathname === docsRoute ? `${docsContentRoute}/content.md` : rewriteDocsMp(pathname);
     if (result) {
       return addVaryHeaders(NextResponse.rewrite(new URL(result, request.nextUrl)));
     }
