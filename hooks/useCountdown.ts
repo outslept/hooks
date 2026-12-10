@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useBoolean } from "./useBoolean";
 import { useEventCallback } from "./useEventCallback";
 import { useInterval } from "./useInterval";
@@ -85,20 +85,30 @@ export function useCountdown(options: UseCountdownOptions): UseCountdownReturn {
     setCount(countStart);
   });
 
+  const anchorRef: { current: number | null } = useRef(null);
+
+  useEffect(() => {
+    anchorRef.current = isRunning ? Date.now() : null;
+  }, [isRunning]);
+
   const tick = useEventCallback(() => {
     if (isCompleted) {
       stopRunning();
       onCompleteRef.current?.();
       return;
     }
-
-    const nextCount = isIncrement ? count + 1 : count - 1;
+    // Browsers throttle timers in background tabs, so the number of elapsed intervals comes from the clock
+    // instead of counting ticks; the count catches up as soon as a tick fires again.
+    const now = Date.now();
+    const anchor = anchorRef.current ?? now;
+    const elapsedSteps = Math.max(1, Math.floor((now - anchor) / Math.max(1, intervalMs)));
+    anchorRef.current = anchor + elapsedSteps * Math.max(1, intervalMs);
+    const remaining = isIncrement ? countStop - count : count - countStop;
+    const steps = Math.min(elapsedSteps, remaining);
+    const nextCount = isIncrement ? count + steps : count - steps;
     setCount(nextCount);
     onTickRef.current?.(nextCount);
-
-    const reachedEnd = isIncrement ? nextCount >= countStop : nextCount <= countStop;
-
-    if (reachedEnd) {
+    if (steps >= remaining) {
       stopRunning();
       onCompleteRef.current?.();
     }

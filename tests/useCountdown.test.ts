@@ -100,4 +100,18 @@ describe("useCountdown", () => {
     expect(result.current.isRunning).toBe(false);
     expect(onComplete).toHaveBeenCalledTimes(1);
   });
+
+  it("catches up on elapsed intervals when timers were delayed", async () => {
+    const onTick = vi.fn();
+    const { result, act } = await renderHook(() => useCountdown({ countStart: 10, onTick }));
+    await act(async () => {
+      result.current.start();
+    });
+    await act(async () => {
+      vi.setSystemTime(new Date(Date.now() + 4000));
+      vi.advanceTimersByTime(1000);
+    });
+    expect(result.current.count).toBe(5);
+    expect(onTick).toHaveBeenLastCalledWith(5);
+  });
 });
