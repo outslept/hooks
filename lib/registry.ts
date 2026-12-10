@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { appName, appUrl, registryBaseUrl } from "../lib/shared.ts";
+import { appName, appUrl, registryBaseUrl } from "./shared.ts";
 
 const ROOT_DIR = process.cwd();
 const HOOKS_DIR = path.join(ROOT_DIR, "hooks");
@@ -103,7 +103,7 @@ function extractDependencies(content: string, selfName: string): string[] {
   return Array.from(deps);
 }
 
-export function getAllRegistryItems(): RegistryItem[] {
+function buildRegistryItems(): RegistryItem[] {
   const files = fs
     .readdirSync(HOOKS_DIR)
     .filter((file) => file.endsWith(".ts") && file !== "index.ts")
@@ -209,4 +209,13 @@ export function getRegistryItemByName(rawName: string): RegistryItem | null {
   }
 
   return null;
+}
+
+// Hook sources only change between builds, so one scan per process is enough in
+// production. In development the files are edited constantly, so the scan stays live.
+let cachedItems: ReturnType<typeof buildRegistryItems> | undefined;
+
+export function getAllRegistryItems() {
+  if (process.env.NODE_ENV !== "production") return buildRegistryItems();
+  return (cachedItems ??= buildRegistryItems());
 }

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getRegistryCatalog } from "@/scripts/registry";
+import { getRegistryCatalog } from "@/lib/registry";
 
 export const revalidate = false;
 

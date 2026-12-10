@@ -1,4 +1,4 @@
-// Verifies what the site actually serves under /r: the output of scripts/registry.ts,
+// Verifies what the site actually serves under /r: the output of lib/registry.ts,
 // not a hand-maintained copy of it.
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -9,7 +9,7 @@ import {
   getRegistryCatalog,
   getRegistryItemByName,
   toKebabCase,
-} from "./registry.ts";
+} from "../lib/registry.ts";
 
 const ROOT = process.cwd();
 const EVENT_TARGET = "event-target";
