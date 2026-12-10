@@ -6,10 +6,8 @@ import { cva } from "class-variance-authority";
 import { ChevronRight } from "lucide-react";
 import { cn } from "cn";
 import { useSize, type SizeStep } from "@/context/size-context";
-import Image from "next/image";
 
 export type IconComponent = React.ComponentType<{ className?: string }>;
-
 export type StepStatus = "complete" | "active" | "pending";
 
 interface StepsContextValue {
@@ -134,7 +132,6 @@ export const Steps = React.forwardRef<HTMLDivElement, StepsProps>(function Steps
         className={cn("flex w-full flex-col", className)}
       >
         {headerNode}
-
         {headerNode ? (
           <BaseCollapsible.Panel
             keepMounted
@@ -269,7 +266,6 @@ export const Step = React.forwardRef<HTMLDivElement, StepProps>(function Step(
             >
               {renderStepIcon(icon, showIcon, status, size)}
             </div>
-
             {!isLast && (
               <div
                 className={cn(
@@ -494,9 +490,15 @@ export const StepImage = React.forwardRef<HTMLElement, StepImageProps>(function 
           "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-outline-inset",
         )}
       >
-        <Image src={src} alt={alt} className="max-h-44 w-auto object-cover" />
+        {/* next/image requires explicit dimensions, which are unknown for arbitrary step content. */}
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className="max-h-44 w-auto object-cover"
+        />
       </div>
-
       {caption && (
         <figcaption
           className={cn(
