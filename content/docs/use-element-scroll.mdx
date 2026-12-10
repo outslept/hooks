@@ -23,7 +23,7 @@ const { y, isScrolling, arrived, scrollTo } = useElementScroll(containerRef);
 
 ## Examples
 
-### Infinite Scroll Container
+### Infinite scroll container
 
 Check `arrived.bottom` together with an `offset.bottom` threshold to load more items when the user nears the bottom of a list.
 
@@ -42,7 +42,7 @@ useEffect(() => {
 return <div ref={listRef} style={{ height: 320, overflowY: "auto" }}></div>;
 ```
 
-### Scroll-to-Top Button inside a Container
+### Scroll-to-top button inside a container
 
 Use `y` to show a button after scrolling down and `scrollTo` to smoothly return to the top.
 

@@ -25,7 +25,7 @@ const handleSearch = useDebounceCallback((query: string) => {
 
 ## Examples
 
-### Leading Edge and `maxWait`
+### Leading edge and `maxWait`
 
 Configure `leading: true` to invoke immediately on the first call, or set `maxWait` to guarantee execution at regular intervals during continuous input.
 
@@ -41,7 +41,7 @@ const saveDraft = useDebounceCallback(
 return <textarea onChange={(e) => saveDraft(e.target.value)} placeholder="Type your draft..." />;
 ```
 
-### Flushing and Cancelling Pending Calls
+### Flushing and cancelling pending calls
 
 Call `.flush()` to immediately execute a pending invocation (for example, on form submit or blur) or `.cancel()` to discard it.
 

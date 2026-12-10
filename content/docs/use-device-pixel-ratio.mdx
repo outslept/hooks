@@ -23,7 +23,7 @@ const dpr = useDevicePixelRatio({ defaultValue: 1 });
 
 ## Examples
 
-### Scaling an HTML Canvas for Retina Displays
+### Scaling an HTML canvas for Retina displays
 
 Multiply the canvas backing store dimensions by `dpr` so drawings stay crisp on high-DPI screens.
 
@@ -35,7 +35,7 @@ const height = 150;
 return <canvas width={width * dpr} height={height * dpr} style={{ width, height }} />;
 ```
 
-### Selecting High-Resolution Assets
+### Selecting high-resolution assets
 
 Use `dpr` to pick appropriately scaled image URLs or icons based on the active screen density.
 

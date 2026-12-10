@@ -25,7 +25,7 @@ const handleSubmit = useEventCallback((data: FormData) => {
 
 ## Examples
 
-### Passing Stable Callbacks to Memoized Children
+### Passing stable callbacks to memoized children
 
 Pass the returned function to `React.memo` child components so they do not re-render when parent state changes.
 
@@ -44,7 +44,7 @@ return (
 );
 ```
 
-### Avoiding Effect Re-Subscriptions
+### Avoiding effect re-subscriptions
 
 Call an event callback inside `useEffect` without adding rapidly changing dependencies that would tear down and re-create a subscription.
 

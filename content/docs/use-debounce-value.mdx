@@ -23,7 +23,7 @@ const [debouncedQuery, setDebouncedQuery] = useDebounceValue(searchQuery, 300);
 
 ## Examples
 
-### Filtering a Search Input
+### Filtering a search input
 
 Pass a rapidly changing input state to `useDebounceValue` so expensive filtering or network requests only run after the user pauses typing.
 
@@ -40,7 +40,7 @@ useEffect(() => {
 return <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search..." />;
 ```
 
-### Flushing or Cancelling via the Setter
+### Flushing or cancelling via the setter
 
 Use the second tuple item to manually update, flush, or cancel pending value transitions.
 

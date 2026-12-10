@@ -27,7 +27,7 @@ const [open, setOpen, isControlled] = useControllableState({
 
 ## Examples
 
-### Building a Dual-Mode Switch Component
+### Building a dual-mode switch component
 
 Accept optional `checked`, `defaultChecked`, and `onCheckedChange` props and delegate state management to `useControllableState`.
 
@@ -53,7 +53,7 @@ export function Switch({ checked, defaultChecked = false, onCheckedChange }: Swi
 }
 ```
 
-### Functional Updates
+### Functional updates
 
 Like `useState`, the setter accepts an updater function that receives the current resolved value regardless of whether the state is controlled or uncontrolled.
 

@@ -25,7 +25,7 @@ const { isLoading } = useInfiniteScroll(sentinelRef, fetchNextPage, {
 
 ## Examples
 
-### Paginated Feed with a Bottom Sentinel
+### Paginated feed with a bottom sentinel
 
 Place an empty sentinel element at the bottom of your list and pass its ref to `useInfiniteScroll`.
 
@@ -58,7 +58,7 @@ return (
 );
 ```
 
-### Reverse Infinite Scroll for Chat History
+### Reverse infinite scroll for chat history
 
 Set `direction: "top"` and provide a scrollable container `root` ref to load older messages when the user scrolls near the top.
 

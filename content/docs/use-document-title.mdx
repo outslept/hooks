@@ -23,7 +23,7 @@ useDocumentTitle(`Inbox (${unreadCount})`, { restoreOnUnmount: true });
 
 ## Examples
 
-### Dynamic Notification Badge in Title
+### Dynamic notification badge in the title
 
 Include live state in the title string to reflect unread counts or background task status in the browser tab.
 
@@ -35,7 +35,7 @@ useDocumentTitle(unread > 0 ? `(${unread}) Messages` : "Messages");
 return <button onClick={() => setUnread(0)}>Mark all as read</button>;
 ```
 
-### Restoring the Previous Title on Unmount
+### Restoring the previous title on unmount
 
 Enable `restoreOnUnmount: true` inside modals, drawers, or temporary views so closing them restores the parent page's title.
 

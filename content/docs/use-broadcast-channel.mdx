@@ -23,7 +23,7 @@ const { lastMessage, postMessage } = useBroadcastChannel<string>("auth-channel")
 
 ## Examples
 
-### Syncing Auth State Across Tabs
+### Syncing auth state across tabs
 
 Use the `onMessage` callback to react immediately when another tab broadcasts an event such as signing out.
 
@@ -41,7 +41,7 @@ const { postMessage } = useBroadcastChannel<AuthMessage>("auth-channel", {
 return <button onClick={() => postMessage({ type: "LOGOUT" })}>Sign out everywhere</button>;
 ```
 
-### Closing the Channel
+### Closing the channel
 
 Call `close` to disconnect the tab from the channel when it no longer needs to receive updates.
 

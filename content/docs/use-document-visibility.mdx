@@ -24,7 +24,7 @@ const isHidden = visibility === "hidden";
 
 ## Examples
 
-### Pausing Media or Polling When Tab is Hidden
+### Pausing media or polling when the tab is hidden
 
 Check whether `visibility === "hidden"` to pause video playback, animations, or background polling while the user is away from the tab.
 
@@ -41,7 +41,7 @@ useEffect(() => {
 return <video ref={videoRef} src="/demo.mp4" controls />;
 ```
 
-### Refreshing Data When Returning to the Tab
+### Refreshing data when returning to the tab
 
 Run an effect when `visibility` transitions back to `"visible"` to fetch fresh data.
 

@@ -5,7 +5,7 @@ description: Returns false during server-side rendering and initial hydration, a
 
 <HookPreview name="useHydrated" />
 
-The `useHydrated` hook uses `useSyncExternalStore` to return `false` during server rendering and the initial hydration pass, and `true` once the component is hydrated in the browser—avoiding hydration mismatches without triggering cascading `useEffect` state updates.
+The `useHydrated` hook uses `useSyncExternalStore` to return `false` during server rendering and the initial hydration pass, and `true` once the component is hydrated in the browser. This avoids hydration mismatches without triggering cascading `useEffect` state updates.
 
 ## Installation
 

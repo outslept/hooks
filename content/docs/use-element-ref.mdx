@@ -23,7 +23,7 @@ const [ref, element] = useElementRef<HTMLDivElement>();
 
 ## Examples
 
-### Observing a Conditionally Rendered Element
+### Observing a conditionally rendered element
 
 Unlike `useRef`, `useElementRef` triggers a re-render when the node attaches so dependent `useEffect` hooks always receive the live element.
 
@@ -48,7 +48,7 @@ return (
 );
 ```
 
-### Composing with Other DOM Hooks
+### Composing with other DOM hooks
 
 Pass `element` directly to hooks or APIs that accept `Element | null` so subscriptions attach as soon as the node mounts.
 

@@ -3,45 +3,45 @@ title: Introduction
 description: A collection of React hooks distributed as open code via the shadcn CLI.
 ---
 
-**This is not a traditional hook library. It is how you build your own hooks collection.**
+ohooks is a way to build your own hooks collection: every hook is copied into your project as source code through the `shadcn` CLI.
 
-You know how traditional React hook libraries work: you install a package from npm, import a hook from `node_modules`, and hope its implementation matches your app's runtime, bundle budget, and TypeScript strictness.
+In a traditional hook library you install a package from npm, import a hook from `node_modules`, and hope its implementation matches your app's runtime, bundle budget, and TypeScript strictness.
 
-That works until you hit a hydration mismatch in Next.js, need to tweak how an event listener or storage serializer behaves, or want to change a return signature. **Often, you end up wrapping third-party hooks in boilerplate, fighting stale closures, or pulling in dozens of transitive dependencies just to use two utilities.**
+That works until you hit a hydration mismatch in Next.js, need to tweak how an event listener or storage serializer behaves, or want to change a return signature. Then you end up wrapping third-party hooks in boilerplate, fighting stale closures, or pulling in dozens of transitive dependencies to use two utilities.
 
-**ohooks** solves this by adopting the **Open Code** model and distributing every hook through the **`shadcn` Registry** ecosystem:
+ohooks distributes every hook as open code through the `shadcn` registry:
 
-- **Open Code:** The full TypeScript source of every hook lives directly in your repository. No black boxes.
-- **Zero External Dependencies:** Built exclusively on React primitives and standard Web APIs.
-- **Composable Primitives:** Hooks share a consistent architecture and automatically pull in internal hook dependencies when installed.
-- **Native `shadcn` Distribution:** Install, inspect, and search hooks using the `shadcn` CLI and `@ohooks` namespace.
-- **AI-Ready:** In-repo source code paired with `/llms.txt` and Markdown content negotiation for LLMs and coding agents.
+- The full TypeScript source of every hook lives in your repository.
+- Hooks depend only on React primitives and standard Web APIs.
+- Hooks share one architecture, and installing a hook also installs the internal hooks it depends on.
+- You install, inspect, and search hooks with the `shadcn` CLI and the `@ohooks` namespace.
+- The source sits in your repo, and `/llms.txt` plus Markdown content negotiation serve LLMs and coding agents.
 
 ## Open Code
 
-**ohooks** hands you the actual hook source code instead of hiding it behind a compiled npm package. When you add a hook, it is written directly to your configured `@hooks/` directory.
+When you add a hook, the CLI writes its source to your configured `@hooks/` directory instead of putting a compiled package in `node_modules`.
 
-- **Full Transparency:** Audit every `useEffect`, `useSyncExternalStore` subscription, and cleanup handler yourself.
-- **Effortless Customization:** Need custom event targets, a different storage event name, or a specialized debounce strategy? Edit the file in place.
-- **SSR & Concurrent Safe:** Hooks use `useSyncExternalStore`, `useIsomorphicLayoutEffect`, and stable ref patterns (`useLatest`, `useEventCallback`) to prevent tearing and hydration mismatches out of the box.
+- You can audit every `useEffect`, `useSyncExternalStore` subscription, and cleanup handler yourself.
+- Need custom event targets, a different storage event name, or a specialized debounce strategy? Edit the file in place.
+- Hooks use `useSyncExternalStore`, `useIsomorphicLayoutEffect`, and stable ref patterns (`useLatest`, `useEventCallback`) to prevent tearing and hydration mismatches in SSR and concurrent rendering.
 
-_In a traditional library, changing how `useLocalStorage` syncs across tabs requires forking the package. With ohooks, you open `hooks/useLocalStorage.ts` and edit it directly._
+In a traditional library, changing how `useLocalStorage` syncs across tabs requires forking the package. With ohooks, you open `hooks/useLocalStorage.ts` and edit it directly.
 
-## Composition & Dependency Resolution
+## Composition and dependency resolution
 
-Every hook in **ohooks** is designed around small, predictable primitives. Complex hooks compose foundational ones instead of duplicating logic:
+Complex hooks are built from smaller ones instead of duplicating logic:
 
 - `useDebounceValue` composes `useDebounceCallback` and `useUpdateEffect`.
 - `useDarkMode` composes `useLocalStorage`, `useMediaQuery`, and `useHydrated`.
 - `useCopyToClipboard` composes `useBoolean` and `useTimeout`.
 
-Because **ohooks** is powered by the `shadcn` registry specification, each hook declares its `registryDependencies`. When you install a higher-level hook, the CLI automatically resolves the dependency graph, performs topological sorting, deduplicates shared primitives, and writes every required file to your project.
+Each hook declares its `registryDependencies` in the `shadcn` registry specification. When you install a higher-level hook, the CLI resolves the dependency graph, sorts it topologically, deduplicates shared primitives, and writes every required file to your project.
 
-## Distribution (`shadcn` Registry)
+## Distribution (`shadcn` registry)
 
-**ohooks** runs as a standards-compliant `shadcn` code registry (`registry:hook`). Every item uses the `@hooks/` target placeholder, meaning the CLI reads your project's `components.json` and installs hooks into your exact `aliases.hooks` path—whether you use `src/hooks`, `app/hooks`, or a monorepo workspace package.
+ohooks runs as a standards-compliant `shadcn` code registry (`registry:hook`). Every item uses the `@hooks/` target placeholder, so the CLI reads your project's `components.json` and installs hooks into your `aliases.hooks` path, whether that is `src/hooks`, `app/hooks`, or a monorepo workspace package.
 
-### 1. Configure the `@ohooks` Namespace
+### 1. Configure the `@ohooks` namespace
 
 Add the `@ohooks` registry namespace to your project so you can reference hooks with `@ohooks/<hook-name>` instead of full URLs.
 
@@ -69,9 +69,9 @@ Or add it manually to your `components.json`:
 }
 ```
 
-### 2. Install Hooks
+### 2. Install hooks
 
-Once configured, you can install individual hooks, multiple hooks at once, or the entire 88-hook collection:
+Once configured, you can install individual hooks, several at once, or the entire 88-hook collection:
 
 ```bash
 # Install a single hook (automatically installs any required hook dependencies)
@@ -85,14 +85,13 @@ npx shadcn@latest add @ohooks/all
 ```
 
 <Callout>
-  **No namespace? No problem.** You can also install any hook directly via its registry URL without
-  modifying `components.json`: `npx shadcn@latest add
-  https://ohooks.vercel.app/r/use-local-storage.json`
+  Without the namespace you can still install any hook from its registry URL, with no changes to
+  `components.json`: `npx shadcn@latest add https://ohooks.vercel.app/r/use-local-storage.json`
 </Callout>
 
-### 3. Discover & Inspect from the CLI
+### 3. Discover and inspect from the CLI
 
-Because **ohooks** serves a full registry catalog (`/r/registry.json`) and individual `registry:hook` payloads, all standard `shadcn` discovery commands work out of the box:
+Because ohooks serves a full registry catalog (`/r/registry.json`) and individual `registry:hook` payloads, the standard `shadcn` discovery commands work:
 
 ```bash
 # List all available hooks in the registry

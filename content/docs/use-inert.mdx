@@ -23,7 +23,7 @@ useInert(modalRef, isOpen, { trapSiblings: true });
 
 ## Examples
 
-### Isolating an Open Modal (`trapSiblings: true`)
+### Isolating an open modal (`trapSiblings: true`)
 
 Pass `trapSiblings: true` so every sibling outside the modal becomes non-interactive and hidden from assistive technologies while the modal is open.
 
@@ -46,9 +46,9 @@ return (
 );
 ```
 
-### Disabling a Specific Section Directly
+### Disabling a specific section directly
 
-With `trapSiblings: false` (the default), `useInert` marks the target element itself as `inert`—useful for disabling a form or panel while saving.
+With `trapSiblings: false` (the default), `useInert` marks the target element itself as `inert`, which is useful for disabling a form or panel while saving.
 
 ```tsx
 const formRef = useRef<HTMLFormElement>(null);
