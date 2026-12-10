@@ -1,8 +1,14 @@
 import * as React from "react";
 import { cn } from "@/lib/cn";
+import { DocScrollSpy } from "@/components/doc-scroll-spy";
 
-export function DocFrame({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="doc-frame" className={cn("doc-frame", className)} {...props} />;
+export function DocFrame({ className, children, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div data-slot="doc-frame" className={cn("doc-frame", className)} {...props}>
+      <DocScrollSpy />
+      {children}
+    </div>
+  );
 }
 
 function slugify(value: string) {
