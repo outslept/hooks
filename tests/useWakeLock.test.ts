@@ -104,4 +104,40 @@ describe("useWakeLock", () => {
     expect(unsupported.current.isSupported).toBe(false);
     expect(unsupported.current.isLocked).toBe(false);
   });
+
+  it("does not request a second sentinel while a request is pending", async () => {
+    Object.defineProperty(document, "visibilityState", {
+      value: "visible",
+      configurable: true,
+    });
+    const sentinels: Array<FakeWakeLockSentinel> = [];
+    const resolvers: Array<() => void> = [];
+    let calls = 0;
+    Object.defineProperty(navigator, "wakeLock", {
+      value: {
+        request: () => {
+          calls += 1;
+          return new Promise<FakeWakeLockSentinel>((resolve) => {
+            resolvers.push(() => {
+              const sentinel = new FakeWakeLockSentinel();
+              sentinels.push(sentinel);
+              resolve(sentinel);
+            });
+          });
+        },
+      },
+      configurable: true,
+    });
+    const { result, act } = await renderHook(() => useWakeLock(true));
+    await act(async () => {
+      document.dispatchEvent(new Event("visibilitychange"));
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    expect(calls).toBe(1);
+    await act(async () => {
+      resolvers[0]?.();
+    });
+    await expect.poll(() => result.current.isLocked).toBe(true);
+    expect(sentinels).toHaveLength(1);
+  });
 });
