@@ -1,6 +1,7 @@
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useRef } from "react";
 import { useControllableState } from "./useControllableState";
 import { useEventCallback } from "./useEventCallback";
+import { useIsomorphicLayoutEffect } from "./useIsomorphicLayoutEffect";
 
 /** Configuration options for `useSelection`. */
 export interface UseSelectionOptions<T, TKey = T> {
@@ -78,10 +79,21 @@ export function useSelection<T, TKey = T>(
     onChange,
   } = options;
 
-  const [selectedKeys = [], setSelectedKeysState] = useControllableState<Array<TKey>>({
-    value: value ? [...value] : undefined,
+  const controlledKeys = useMemo(() => (value ? [...value] : undefined), [value]);
+  const [selectedKeys = [], setControlledKeys] = useControllableState<Array<TKey>>({
+    value: controlledKeys,
     defaultValue: () => [...defaultValue],
     onChange,
+  });
+  // Mirrors the latest keys so several actions in one handler accumulate instead of each
+  // one starting from the keys of the last render.
+  const latestKeysRef = useRef<Array<TKey>>(selectedKeys);
+  useIsomorphicLayoutEffect(() => {
+    latestKeysRef.current = selectedKeys;
+  });
+  const setSelectedKeysState = useEventCallback((next: Array<TKey>) => {
+    latestKeysRef.current = next;
+    setControlledKeys(next);
   });
 
   const itemKeys = useMemo(() => items.map((item) => getKey(item)), [items, getKey]);
@@ -110,77 +122,65 @@ export function useSelection<T, TKey = T>(
   );
 
   const select = useEventCallback((key: TKey) => {
-    if (selectedSet.has(key)) {
+    const current = latestKeysRef.current;
+    if (current.some((k) => Object.is(k, key))) {
       return;
     }
-    if (!multiple) {
-      setSelectedKeysState([key]);
-      return;
-    }
-    setSelectedKeysState([...selectedKeys, key]);
+    setSelectedKeysState(multiple ? [...current, key] : [key]);
   });
-
   const deselect = useEventCallback((key: TKey) => {
-    if (!selectedSet.has(key)) {
+    const current = latestKeysRef.current;
+    if (!current.some((k) => Object.is(k, key))) {
       return;
     }
-    setSelectedKeysState(selectedKeys.filter((k) => !Object.is(k, key)));
+    setSelectedKeysState(current.filter((k) => !Object.is(k, key)));
   });
-
   const toggle = useEventCallback((key: TKey) => {
-    if (selectedSet.has(key)) {
+    if (latestKeysRef.current.some((k) => Object.is(k, key))) {
       deselect(key);
     } else {
       select(key);
     }
   });
-
   const selectRange = useEventCallback((fromKey: TKey, toKey: TKey) => {
     if (!multiple) {
       select(toKey);
       return;
     }
-
     const startIndex = itemKeys.findIndex((k) => Object.is(k, fromKey));
     const endIndex = itemKeys.findIndex((k) => Object.is(k, toKey));
-
     if (startIndex === -1 || endIndex === -1) {
       return;
     }
-
     const low = Math.min(startIndex, endIndex);
     const high = Math.max(startIndex, endIndex);
-    const rangeKeys = itemKeys.slice(low, high + 1);
-
-    const nextSet = new Set<TKey>(selectedKeys);
-    for (const k of rangeKeys) {
+    const nextSet = new Set<TKey>(latestKeysRef.current);
+    for (const k of itemKeys.slice(low, high + 1)) {
       nextSet.add(k);
     }
     setSelectedKeysState(Array.from(nextSet));
   });
-
   const selectAll = useEventCallback(() => {
     if (!multiple) {
       return;
     }
     setSelectedKeysState([...itemKeys]);
   });
-
   const clear = useEventCallback(() => {
-    if (selectedKeys.length === 0) {
+    if (latestKeysRef.current.length === 0) {
       return;
     }
     setSelectedKeysState([]);
   });
-
   const toggleAll = useEventCallback(() => {
-    if (isAllSelected) {
+    const current = new Set<TKey>(latestKeysRef.current);
+    const allSelected = itemKeys.length > 0 && itemKeys.every((k) => current.has(k));
+    if (allSelected) {
       clear();
     } else {
       selectAll();
     }
   });
-
   const setSelectedKeys = useEventCallback((keys: Array<TKey>) => {
     setSelectedKeysState(multiple ? keys : keys.slice(0, 1));
   });
