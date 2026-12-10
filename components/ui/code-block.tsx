@@ -68,6 +68,8 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
   const [copied, setCopied] = React.useState<boolean>(false);
   const copyTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Content edits resize the observed element, so the observer alone keeps the metrics
+  // current; depending on `children` would tear it down on every parent render.
   React.useLayoutEffect(() => {
     const el = contentRef.current;
     if (!el) return;
@@ -83,7 +85,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
     const observer = new ResizeObserver(updateMetrics);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [collapsedHeight, children, code]);
+  }, [collapsedHeight]);
 
   React.useEffect(() => {
     return () => {
@@ -98,7 +100,9 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
       const rect = rootRef.current.getBoundingClientRect();
       if (rect.top < 64) {
         rootRef.current.scrollIntoView({
-          behavior: "smooth",
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
           block: "nearest",
         });
       }
@@ -190,6 +194,9 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
       )}
       {...props}
     >
+      <span role="status" className="sr-only">
+        {copied ? "Copied to clipboard" : ""}
+      </span>
       {showHeader ? (
         <div
           className={cn(
