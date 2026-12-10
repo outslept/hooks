@@ -23,7 +23,7 @@ const Table = React.forwardRef<HTMLTableElement, TableProps>(
           data-slot="table-container"
           data-size={size}
           className={cn(
-            "not-prose relative w-full overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-control",
+            "not-prose relative w-full overflow-hidden rounded-squircle border border-border bg-card text-card-foreground",
             containerClassName,
           )}
         >
@@ -53,7 +53,7 @@ const TableHeader = React.forwardRef<
   <thead
     ref={forwardedRef}
     data-slot="table-header"
-    className={cn("border-b border-border-subtle bg-muted/40 [&_tr]:border-b-0", className)}
+    className={cn("border-b border-border bg-muted [&_tr]:border-b-0", className)}
     {...props}
   />
 ));
@@ -79,10 +79,7 @@ const TableFooter = React.forwardRef<
   <tfoot
     ref={forwardedRef}
     data-slot="table-footer"
-    className={cn(
-      "border-t border-border-subtle bg-muted/30 font-medium [&>tr]:last:border-b-0",
-      className,
-    )}
+    className={cn("border-t border-border bg-muted font-medium [&>tr]:last:border-b-0", className)}
     {...props}
   />
 ));
@@ -94,9 +91,9 @@ const TableRow = React.forwardRef<HTMLTableRowElement, React.ComponentPropsWitho
       ref={forwardedRef}
       data-slot="table-row"
       className={cn(
-        "border-b border-border-subtle transition-colors duration-150 ease-out",
-        "pointer-hover:hover:bg-fluid-hover",
-        "data-[state=selected]:bg-fluid-selected",
+        "border-b border-border transition-colors duration-150 ease-out",
+        "not-data-[state=selected]:pointer-hover:hover:bg-accent",
+        "data-[state=selected]:bg-mark data-[state=selected]:font-semibold data-[state=selected]:text-mark-foreground",
         className,
       )}
       {...props}
@@ -114,7 +111,7 @@ const TableHead = React.forwardRef<HTMLTableCellElement, React.ComponentPropsWit
         ref={forwardedRef}
         data-slot="table-head"
         className={cn(
-          "align-middle font-medium whitespace-nowrap text-muted-foreground select-none",
+          "align-middle font-bold whitespace-nowrap text-muted-foreground lowercase select-none",
           size === "compact" ? "h-8 px-3 text-2xs" : "h-9 px-4 text-xs",
           className,
         )}

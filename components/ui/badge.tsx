@@ -8,18 +8,18 @@ import { cn } from "@/lib/cn";
 
 const badgeVariants = cva(
   [
-    "inline-flex w-fit shrink-0 items-center justify-center whitespace-nowrap rounded-md font-medium select-none",
+    "inline-flex w-fit shrink-0 items-center justify-center whitespace-nowrap font-medium select-none",
     "transition-[background-color,color,border-color,box-shadow] duration-150 ease-snappy",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow-control",
-        secondary: "bg-muted/80 text-foreground/85 ring-1 ring-inset ring-outline-inset",
+        default: "bg-primary text-primary-foreground",
+        secondary: "bg-muted text-foreground ring-1 ring-inset ring-border",
         outline: "bg-transparent text-foreground ring-1 ring-inset ring-border",
-        code: "font-mono bg-subtle text-foreground/90 ring-1 ring-inset ring-outline-inset",
-        accent: "font-mono bg-primary/10 text-primary ring-1 ring-inset ring-primary/20",
+        code: "font-mono bg-subtle text-foreground ring-1 ring-inset ring-border",
+        accent: "bg-accent text-link ring-1 ring-inset ring-link/25",
         destructive: "bg-destructive/10 text-destructive ring-1 ring-inset ring-destructive/20",
         warning: "bg-warning/10 text-warning ring-1 ring-inset ring-warning/25",
       },
