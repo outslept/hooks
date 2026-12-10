@@ -1,7 +1,6 @@
 import * as React from "react";
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
-
 import { AutoTypeTable, type AutoTypeTableProps } from "@/components/ui/auto-type-table";
 import { HookInstallation } from "@/components/hook-installation";
 import { HookPreview } from "@/components/hook-preview";
@@ -39,7 +38,6 @@ export function getMDXComponents(components?: MDXComponents) {
     TabsList,
     TabsTrigger,
     TabsContent,
-    Tab: TabsTrigger,
     Steps,
     StepsHeader,
     Step,
