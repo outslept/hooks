@@ -54,3 +54,7 @@ useUnmount(() => {
   sendTelemetry({ event: "wizard_closed", completedSteps });
 });
 ```
+
+## Notes
+
+In development, React Strict Mode mounts every component, unmounts it, and mounts it again to surface effects that do not clean up. `useUnmount` runs its callback during that simulated unmount, so the callback fires once right after the first mount, with the initial props and state. Production builds do not do this. Keep the callback idempotent, or guard one-time work such as sending telemetry.
