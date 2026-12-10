@@ -66,7 +66,7 @@ const [isObserving, setIsObserving] = useState(true);
 useMutationObserver(
   listRef,
   (records) => {
-    console.logAddedNodes(records.length);
+    console.log("Mutations:", records.length);
   },
   { childList: true, enabled: isObserving },
 );

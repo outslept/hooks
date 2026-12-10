@@ -5,7 +5,7 @@ description: Persists reactive state in window.sessionStorage with automatic ser
 
 <HookPreview name="useSessionStorage" />
 
-The `useSessionStorage` hook synchronizes React state with `window.sessionStorage` using `useSyncExternalStore`, keeping all components sharing the same key in sync within the current browser tab.
+The `useSessionStorage` hook synchronizes React state with `window.sessionStorage`, keeping all components sharing the same key in sync within the current browser tab.
 
 ## Installation
 
@@ -49,7 +49,9 @@ return (
 Pass `serializer` and `deserializer` functions when storing custom data structures in `sessionStorage`.
 
 ```tsx
-const [visitedIds, setVisitedIds] = useSessionStorage<number[]>("visited-ids", [], {
+const [visitedIds, setVisitedIds] = useSessionStorage<Set<number>>("visited-ids", new Set(), {
+  serializer: (value) => JSON.stringify([...value]),
+  deserializer: (raw) => new Set<number>(JSON.parse(raw)),
   onError: (error) => console.warn("SessionStorage error:", error),
 });
 ```
