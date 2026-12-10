@@ -89,8 +89,7 @@ export function useEventListener(
   const signal = isBooleanOptions ? undefined : options?.signal;
 
   useEffect(() => {
-    const defaultTarget = typeof window !== "undefined" ? window : null;
-    const targetElement = resolveTargetElement<EventTarget>(element, defaultTarget);
+    const targetElement = resolveTargetElement<EventTarget>(element, window);
 
     if (!targetElement || typeof targetElement.addEventListener !== "function") {
       return;
@@ -100,8 +99,9 @@ export function useEventListener(
       savedHandler.current(event);
     };
 
+    // Rebuilt from primitives so an inline options object does not resubscribe on every render.
     const listenerOptions: boolean | AddEventListenerOptions | undefined = isBooleanOptions
-      ? options
+      ? capture
       : capture !== undefined || once !== undefined || passive !== undefined || signal !== undefined
         ? {
             ...(capture !== undefined ? { capture } : {}),
@@ -116,7 +116,7 @@ export function useEventListener(
     return () => {
       targetElement.removeEventListener(eventName, listener, listenerOptions);
     };
-  }, [eventName, element, isBooleanOptions, options, capture, once, passive, signal, savedHandler]);
+  }, [eventName, element, isBooleanOptions, capture, once, passive, signal, savedHandler]);
 }
 
 export default useEventListener;

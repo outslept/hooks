@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import { KeyboardIcon, RotateCcwIcon } from "lucide-react";
 import { cn } from "cn";
-
 import { useEventListener } from "@/hooks/useEventListener";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,11 +23,7 @@ export default function UseEventListenerDemo() {
   const [count, setCount] = useState<number>(0);
 
   const pulseTarget = () => {
-    if (
-      targetRef.current &&
-      typeof window !== "undefined" &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (targetRef.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       targetRef.current.animate(
         [{ transform: "scale3d(0.98, 0.98, 1)" }, { transform: "scale3d(1, 1, 1)" }],
         {
@@ -79,42 +74,42 @@ export default function UseEventListenerDemo() {
   return (
     <Card className="w-full max-w-80">
       <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <div
-            role="group"
-            aria-label="Event listener options"
-            className="flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {MODE_OPTIONS.map((option) => {
-              const active = once === option.once;
-              return (
-                <button
-                  key={option.label}
-                  type="button"
-                  onClick={() => setOnce(option.once)}
-                  className={cn(
-                    "rounded-[3px] px-1.5 py-0.5 font-mono text-3xs font-medium transition-all",
-                    active
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {option.label}
-                </button>
-              );
-            })}
-          </div>
+        <div
+          role="group"
+          aria-label="Event listener options"
+          className="flex w-fit items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
+        >
+          {MODE_OPTIONS.map((option) => {
+            const active = once === option.once;
+
+            return (
+              <button
+                key={option.label}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setOnce(option.once)}
+                className={cn(
+                  "rounded-[3px] px-1.5 py-0.5 font-mono text-3xs font-medium",
+                  "transition-[background-color,color,box-shadow] duration-150 ease-out motion-reduce:transition-none",
+                  active
+                    ? "bg-control text-foreground shadow-control"
+                    : "text-muted-foreground pointer-hover:hover:text-foreground",
+                )}
+              >
+                {option.label}
+              </button>
+            );
+          })}
         </div>
 
         <button
           ref={targetRef}
           type="button"
-          className="flex flex-col items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-subtle/35 px-4 py-4 text-center transition-colors select-none hover:border-border-hover hover:bg-subtle/55"
+          className="flex flex-col items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-subtle/35 px-4 py-4 text-center transition-colors select-none pointer-hover:hover:border-border-hover pointer-hover:hover:bg-subtle/55"
         >
           <Badge variant={lastEvent ? "accent" : "secondary"} size="compact" className="font-mono">
             {lastEvent ? lastEvent.type : "tap pad or press any key"}
           </Badge>
-
           <span className="font-mono text-xl font-semibold tracking-tight text-foreground tabular-nums">
             {lastEvent ? lastEvent.detail : "idle"}
           </span>
