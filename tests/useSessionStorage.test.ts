@@ -64,4 +64,14 @@ describe("useSessionStorage", () => {
     expect(window.sessionStorage.getItem("custom-key")).toBe("num:25");
     expect(customResult.current[0]).toBe(25);
   });
+
+  it("lets consecutive functional updates compose within a single batch", async () => {
+    const { result, act } = await renderHook(() => useSessionStorage("counter-key", 0));
+    await act(async () => {
+      result.current[1]((previous) => previous + 1);
+      result.current[1]((previous) => previous + 1);
+    });
+    expect(result.current[0]).toBe(2);
+    expect(window.sessionStorage.getItem("counter-key")).toBe("2");
+  });
 });

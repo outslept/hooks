@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from "react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useEventCallback } from "./useEventCallback";
 import { useHydrated } from "./useHydrated";
 import { useLatest } from "./useLatest";
@@ -29,6 +29,8 @@ interface CustomStorageEventDetail {
   key: string;
   newValue: string | null;
   storageArea: Storage;
+  /** Id of the hook instance that wrote the value; it already holds the exact value and skips the echo */
+  source: string;
 }
 
 function resolveInitial<T>(initialValue: T | (() => T)): T {
@@ -50,6 +52,7 @@ export function useWebStorage<T>(
   } = options;
 
   const isHydrated = useHydrated();
+  const sourceId = useId();
   const serializerRef = useLatest(serializer);
   const deserializerRef = useLatest(deserializer);
   const initialValueRef = useLatest(initialValue);
@@ -73,7 +76,6 @@ export function useWebStorage<T>(
     if (!storage) {
       return fallback;
     }
-
     try {
       const raw = storage.getItem(key);
       if (raw === null) {
@@ -92,7 +94,6 @@ export function useWebStorage<T>(
     if (!initializeWithValue || typeof window === "undefined") {
       return fallback;
     }
-
     try {
       const storage = window[storageType];
       if (!storage) {
@@ -110,22 +111,29 @@ export function useWebStorage<T>(
     }
   });
 
+  // Updated synchronously with every state change so functional updaters called back to back
+  // in one batch see each other's result instead of the value from the last render.
+  const latestValueRef: { current: T } = useRef(storedValue);
+
+  const commitValue = useCallback((next: T) => {
+    latestValueRef.current = next;
+    setStoredValue(next);
+  }, []);
+
   useEffect(() => {
     const syncStoredValue = () => {
-      setStoredValue(readValue());
+      commitValue(readValue());
     };
     syncStoredValue();
-  }, [key, readValue]);
+  }, [key, readValue, commitValue]);
 
   const setValue: Dispatch<SetStateAction<T>> = useEventCallback((value: SetStateAction<T>) => {
     try {
-      const currentValue = isHydrated ? storedValue : readValue();
+      const currentValue = isHydrated ? latestValueRef.current : readValue();
       const nextValue =
         // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- typeof cannot exclude T from being a function, so the updater branch needs the assertion
         typeof value === "function" ? (value as (prevState: T) => T)(currentValue) : value;
-
-      setStoredValue(nextValue);
-
+      commitValue(nextValue);
       const storage = getStorage();
       if (storage) {
         const serialized = serializerRef.current(nextValue);
@@ -136,6 +144,7 @@ export function useWebStorage<T>(
               key,
               newValue: serialized,
               storageArea: storage,
+              source: sourceId,
             },
           }),
         );
@@ -148,8 +157,7 @@ export function useWebStorage<T>(
   const removeValue = useEventCallback(() => {
     try {
       const fallback = resolveInitial(initialValueRef.current);
-      setStoredValue(fallback);
-
+      commitValue(fallback);
       const storage = getStorage();
       if (storage) {
         storage.removeItem(key);
@@ -159,6 +167,7 @@ export function useWebStorage<T>(
               key,
               newValue: null,
               storageArea: storage,
+              source: sourceId,
             },
           }),
         );
@@ -172,7 +181,6 @@ export function useWebStorage<T>(
     if (typeof window === "undefined") {
       return;
     }
-
     const storage = getStorage();
     if (!storage) {
       return;
@@ -185,15 +193,13 @@ export function useWebStorage<T>(
       if (event.key !== key && event.key !== null) {
         return;
       }
-
       if (event.key === null || event.newValue === null) {
-        setStoredValue(resolveInitial(initialValueRef.current));
+        commitValue(resolveInitial(initialValueRef.current));
         return;
       }
-
       try {
         // oxlint-disable-next-line typescript/no-unsafe-argument -- the default deserializer is JSON.parse, which returns any; T describes the stored shape
-        setStoredValue(deserializerRef.current(event.newValue));
+        commitValue(deserializerRef.current(event.newValue));
       } catch (error) {
         onErrorRef.current?.(error);
       }
@@ -206,15 +212,18 @@ export function useWebStorage<T>(
       if (!detail || detail.storageArea !== storage || detail.key !== key) {
         return;
       }
-
-      if (detail.newValue === null) {
-        setStoredValue(resolveInitial(initialValueRef.current));
+      // The writer already holds the exact value; re-reading the serialized form would lose
+      // anything JSON cannot represent (Date, Map, undefined).
+      if (detail.source === sourceId) {
         return;
       }
-
+      if (detail.newValue === null) {
+        commitValue(resolveInitial(initialValueRef.current));
+        return;
+      }
       try {
         // oxlint-disable-next-line typescript/no-unsafe-argument -- the default deserializer is JSON.parse, which returns any; T describes the stored shape
-        setStoredValue(deserializerRef.current(detail.newValue));
+        commitValue(deserializerRef.current(detail.newValue));
       } catch (error) {
         onErrorRef.current?.(error);
       }
@@ -222,12 +231,11 @@ export function useWebStorage<T>(
 
     window.addEventListener("storage", handleStorageEvent);
     window.addEventListener(CUSTOM_STORAGE_EVENT, handleCustomEvent);
-
     return () => {
       window.removeEventListener("storage", handleStorageEvent);
       window.removeEventListener(CUSTOM_STORAGE_EVENT, handleCustomEvent);
     };
-  }, [key, getStorage, initialValueRef, deserializerRef, onErrorRef]);
+  }, [key, getStorage, initialValueRef, deserializerRef, onErrorRef, commitValue, sourceId]);
 
   return [storedValue, setValue, removeValue];
 }

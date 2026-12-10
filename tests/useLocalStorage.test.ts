@@ -114,4 +114,24 @@ describe("useLocalStorage", () => {
     expect(window.localStorage.getItem("custom-num")).toBe("num:25");
     expect(customResult.current[0]).toBe(25);
   });
+
+  it("lets consecutive functional updates compose within a single batch", async () => {
+    const { result, act } = await renderHook(() => useLocalStorage("counter-key", 0));
+    await act(async () => {
+      result.current[1]((previous) => previous + 1);
+      result.current[1]((previous) => previous + 1);
+    });
+    expect(result.current[0]).toBe(2);
+    expect(window.localStorage.getItem("counter-key")).toBe("2");
+  });
+
+  it("keeps non-JSON values in the writing hook instead of re-reading them from storage", async () => {
+    const { result, act } = await renderHook(() => useLocalStorage("date-key", new Date(0)));
+    const next = new Date(86_400_000);
+    await act(async () => {
+      result.current[1](next);
+    });
+    expect(result.current[0]).toBeInstanceOf(Date);
+    expect(result.current[0]).toBe(next);
+  });
 });
