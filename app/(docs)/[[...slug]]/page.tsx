@@ -28,7 +28,9 @@ export default async function Page(props: PageProps<"/[[...slug]]">) {
       <header className="flex flex-col gap-3 pb-10">
         <h1 className="text-xl font-bold wrap-break-word">{page.data.title}</h1>
         {page.data.description && (
-          <p className="max-w-(--doc-measure) text-muted-foreground">{page.data.description}</p>
+          <p className="max-w-(--doc-prose-measure) text-muted-foreground">
+            {page.data.description}
+          </p>
         )}
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
           <a href={githubUrl} target="_blank" rel="noreferrer" className={pageLinkClass}>

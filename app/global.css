@@ -107,7 +107,8 @@
   --squircle-radius: 0.625rem;
   /* ch resolves against the font of the element that uses the variable, so the grid follows the text size. */
   --doc-gutter: 2ch;
-  --doc-measure: 54ch;
+  --doc-measure: 100ch;
+  --doc-prose-measure: 80ch;
   --doc-label-column: 18ch;
   --doc-section-gap: 4ch;
   --doc-page-top: 4rem;
@@ -714,5 +715,12 @@ html {
       border: 0;
       border-top: 1px solid var(--border-default);
     }
+  }
+}
+
+@layer components {
+  /* The wide column is for code and tables; running text keeps a readable line length. */
+  .doc-prose :is(p, ul, ol, blockquote):not(:where(.not-prose, .not-prose *)) {
+    max-width: var(--doc-prose-measure);
   }
 }
