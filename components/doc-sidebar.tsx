@@ -38,6 +38,18 @@ function centerInList(node: HTMLElement | null) {
   list.scrollTop = node.offsetTop - (list.clientHeight - node.offsetHeight) / 2;
 }
 
+const subscribeNothing = () => () => {};
+
+// False during server render and hydration, true on every client render after that. A layout
+// effect keyed on it therefore runs only once the stored sidebar state has been applied.
+function useHydrated() {
+  return React.useSyncExternalStore(
+    subscribeNothing,
+    () => true,
+    () => false,
+  );
+}
+
 const COLLAPSED_KEY = "ohooks:nav-collapsed";
 // The storage event does not fire in the document that wrote the value, so the desktop sidebar
 // and the drawer are kept in sync through an event of our own.
@@ -122,7 +134,6 @@ function GroupSection({
           <li key={hook.url}>
             <Link
               href={hook.url}
-              ref={active ? centerInList : undefined}
               aria-current={active ? "page" : undefined}
               data-active={active ? "" : undefined}
               onClick={onNavigate}
@@ -185,6 +196,16 @@ interface SidebarPanelProps {
 function SidebarPanel({ groups, guide, onNavigate }: SidebarPanelProps) {
   const pathname = usePathname();
   const { collapsed, toggle } = useCollapsedGroups();
+  const hydrated = useHydrated();
+  const navRef = React.useRef<HTMLElement>(null);
+
+  // The first render shows every group expanded, so the active row's offset is final only after
+  // the stored collapsed state is applied. Keyed on navigation, not on toggles: collapsing a
+  // group must not move the list under the pointer.
+  React.useLayoutEffect(() => {
+    if (!hydrated) return;
+    centerInList(navRef.current?.querySelector<HTMLElement>('[aria-current="page"]') ?? null);
+  }, [hydrated, pathname]);
   const total = React.useMemo(
     () => groups.reduce((sum, group) => sum + group.hooks.length, 0),
     [groups],
@@ -205,6 +226,7 @@ function SidebarPanel({ groups, guide, onNavigate }: SidebarPanelProps) {
 
       <nav
         aria-label="documentation"
+        ref={navRef}
         data-nav-scroll=""
         className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain"
       >
