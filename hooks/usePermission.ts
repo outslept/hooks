@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useLatest } from "./useLatest";
 
 export type ExtendedPermissionName =
@@ -20,6 +20,14 @@ export interface ExtendedPermissionDescriptor {
 }
 
 export type UsePermissionState = PermissionState | "loading" | "unsupported";
+
+function subscribeNever(): () => void {
+  return () => {};
+}
+
+function getServerSnapshot(): boolean {
+  return true;
+}
 
 function isPermissionsSupported(): boolean {
   return (
@@ -44,11 +52,12 @@ function isPermissionsSupported(): boolean {
 export function usePermission(
   permission: ExtendedPermissionName | ExtendedPermissionDescriptor,
 ): UsePermissionState {
-  const isSupported = isPermissionsSupported();
-
-  const [state, setState] = useState<UsePermissionState>(() =>
-    isSupported ? "loading" : "unsupported",
+  const isSupported = useSyncExternalStore(
+    subscribeNever,
+    isPermissionsSupported,
+    getServerSnapshot,
   );
+  const [state, setState] = useState<UsePermissionState>("loading");
 
   const permissionRef = useLatest(permission);
 
@@ -57,7 +66,7 @@ export function usePermission(
   const [prevDescriptorKey, setPrevDescriptorKey] = useState(descriptorKey);
   if (prevDescriptorKey !== descriptorKey) {
     setPrevDescriptorKey(descriptorKey);
-    setState(isSupported ? "loading" : "unsupported");
+    setState("loading");
   }
 
   useEffect(() => {
@@ -110,5 +119,5 @@ export function usePermission(
     };
   }, [descriptorKey, permissionRef]);
 
-  return state;
+  return isSupported ? state : "unsupported";
 }

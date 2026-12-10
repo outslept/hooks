@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useLatest } from "./useLatest";
 
 /** Configuration options for `useWakeLock`. */
@@ -33,6 +33,14 @@ type NavigatorWithWakeLock = Omit<Navigator, "wakeLock"> & {
     | undefined;
 };
 
+function subscribeNever(): () => void {
+  return () => {};
+}
+
+function getServerSnapshot(): boolean {
+  return false;
+}
+
 function isWakeLockSupported(): boolean {
   return (
     typeof navigator !== "undefined" &&
@@ -57,6 +65,7 @@ function isWakeLockSupported(): boolean {
 export function useWakeLock(enabled = true, options: UseWakeLockOptions = {}): UseWakeLockReturn {
   const { reacquireOnVisible = true, onError } = options;
 
+  const isSupported = useSyncExternalStore(subscribeNever, isWakeLockSupported, getServerSnapshot);
   const [isLocked, setIsLocked] = useState<boolean>(false);
   const [error, setError] = useState<Error | null>(null);
   const [prevEnabled, setPrevEnabled] = useState<boolean>(enabled);
@@ -76,6 +85,8 @@ export function useWakeLock(enabled = true, options: UseWakeLockOptions = {}): U
 
     let isCancelled = false;
     let sentinel: WakeLockSentinelLike | null = null;
+    // A visibilitychange during a pending request must not start a second one.
+    let isAcquiring = false;
 
     const handleRelease = (): void => {
       sentinel = null;
@@ -85,7 +96,12 @@ export function useWakeLock(enabled = true, options: UseWakeLockOptions = {}): U
     };
 
     const acquire = async (): Promise<void> => {
-      if (isCancelled || sentinel !== null || document.visibilityState !== "visible") {
+      if (
+        isCancelled ||
+        isAcquiring ||
+        sentinel !== null ||
+        document.visibilityState !== "visible"
+      ) {
         return;
       }
 
@@ -95,7 +111,9 @@ export function useWakeLock(enabled = true, options: UseWakeLockOptions = {}): U
       }
 
       try {
+        isAcquiring = true;
         const acquired = await wakeLockApi.request("screen");
+        isAcquiring = false;
         if (isCancelled) {
           await acquired.release();
           return;
@@ -105,6 +123,7 @@ export function useWakeLock(enabled = true, options: UseWakeLockOptions = {}): U
         setError(null);
         setIsLocked(!acquired.released);
       } catch (error_) {
+        isAcquiring = false;
         if (!isCancelled) {
           const normalized = error_ instanceof Error ? error_ : new Error(String(error_));
           setError(normalized);
@@ -140,7 +159,7 @@ export function useWakeLock(enabled = true, options: UseWakeLockOptions = {}): U
   }, [enabled, reacquireOnVisible, onErrorRef]);
 
   return {
-    isSupported: isWakeLockSupported(),
+    isSupported,
     isLocked: enabled ? isLocked : false,
     error,
   };
