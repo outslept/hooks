@@ -59,6 +59,7 @@ export function useInfiniteScroll(
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<Error | null>(null);
+  const [loadCycle, setLoadCycle] = useState<number>(0);
   const isLoadingRef: { current: boolean } = useRef(false);
   const isMountedRef: { current: boolean } = useRef(true);
   const onLoadMoreRef = useLatest(onLoadMore);
@@ -92,16 +93,15 @@ export function useInfiniteScroll(
       isLoadingRef.current = false;
       if (isMountedRef.current) {
         setIsLoading(false);
+        setLoadCycle((cycle) => cycle + 1);
       }
     }
   }, [hasMore, enabled, onLoadMoreRef, onErrorRef]);
 
   const thresholdKey = Array.isArray(threshold) ? threshold.join(",") : String(threshold);
-  // An observer only reports changes, so one that lives across loads stays silent while the sentinel
-  // remains in view. A fresh observer reports the current state right away, which keeps pages coming
-  // until the sentinel leaves the viewport. After a failure the same retry would loop forever, so
-  // observation stays off until the caller retries through `loadMore`.
-  const isPaused = isLoading || error !== null;
+  // After a failure the same retry would loop forever while the sentinel is visible, so observation
+  // stays off until the caller retries through `loadMore`.
+  const isPaused = error !== null;
 
   useEffect(() => {
     if (
@@ -118,6 +118,10 @@ export function useInfiniteScroll(
       return;
     }
     const rootElement = resolveTargetElement(root);
+    // An observer only reports changes, so one that outlives a load stays silent while the sentinel
+    // remains in view. `loadCycle` changes after every finished load to recreate it, and a fresh
+    // observer reports the current intersection right away. `isLoading` cannot serve as that signal:
+    // a load that settles before React renders batches true -> false into no change at all.
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
@@ -144,6 +148,7 @@ export function useInfiniteScroll(
     hasMore,
     enabled,
     isPaused,
+    loadCycle,
     loadMore,
   ]);
 
