@@ -85,7 +85,7 @@ export const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(func
       <BaseScrollArea.Viewport
         data-slot="scroll-area-viewport"
         className={cn(
-          "size-full overscroll-contain rounded-[inherit] outline-none",
+          "size-full overscroll-contain rounded-[inherit] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
           "scrollbar-none [&::-webkit-scrollbar]:hidden",
           viewportClassName,
         )}

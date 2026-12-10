@@ -166,7 +166,12 @@ export function HookInstallationCli({
             $
           </span>
 
-          <div className="flex min-w-0 flex-1 items-center overflow-x-auto pr-3 whitespace-nowrap scrollbar-none [mask-image:linear-gradient(to_right,black_calc(100%-16px),transparent)] [&::-webkit-scrollbar]:hidden">
+          <div
+            tabIndex={0}
+            role="group"
+            aria-label="Install command"
+            className="flex min-w-0 flex-1 items-center overflow-x-auto pr-3 whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring scrollbar-none [mask-image:linear-gradient(to_right,black_calc(100%-16px),transparent)] [&::-webkit-scrollbar]:hidden"
+          >
             <span className="text-muted-foreground select-all">
               {prefix}
               {target ? (
