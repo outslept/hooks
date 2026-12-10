@@ -1,19 +1,27 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/cn";
 import { Clock, Plus } from "lucide-react";
+import {
+  DemoMeter,
+  DemoPanel,
+  DemoSegmented,
+  DemoStats,
+  useMeterAnimation,
+  usePulse,
+  type DemoSegmentedOption,
+} from "@/components/demo-kit";
 import { useLatest } from "@/hooks/useLatest";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
-const DELAYS = [
-  { ms: 1000, label: "1s" },
-  { ms: 2000, label: "2s" },
-  { ms: 3000, label: "3s" },
-] as const;
+type DelayMs = 1000 | 2000 | 3000;
 
-type DelayMs = (typeof DELAYS)[number]["ms"];
+const DELAY_OPTIONS: DemoSegmentedOption<DelayMs>[] = [
+  { id: "1000", label: "1s", value: 1000 },
+  { id: "2000", label: "2s", value: 2000 },
+  { id: "3000", label: "3s", value: 3000 },
+];
 
 export default function UseLatestDemo() {
   const [count, setCount] = useState(0);
@@ -27,6 +35,9 @@ export default function UseLatestDemo() {
   const latestCountRef = useLatest(count);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
+  const { fillRef, play } = useMeterAnimation();
+
+  usePulse(frameRef, result);
 
   const clearPendingTimer = () => {
     if (timerRef.current !== null) {
@@ -47,6 +58,7 @@ export default function UseLatestDemo() {
     clearPendingTimer();
     const closureSnapshot = count;
     setWaiting(true);
+    play(0, 1, delayMs);
 
     timerRef.current = setTimeout(() => {
       timerRef.current = null;
@@ -55,90 +67,43 @@ export default function UseLatestDemo() {
         latest: latestCountRef.current,
       });
       setWaiting(false);
-
-      if (
-        typeof window !== "undefined" &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ) {
-        frameRef.current?.animate(
-          [
-            { transform: "scale3d(0.97, 0.97, 1)", opacity: 0.75 },
-            { transform: "scale3d(1, 1, 1)", opacity: 1 },
-          ],
-          { duration: 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
-        );
-      }
     }, delayMs);
   };
 
+  const hint = waiting
+    ? `reading the count in ${delayMs / 1000}s, keep clicking`
+    : result !== null
+      ? "the closure kept the old value, the ref has the latest"
+      : "add a few, schedule a read, then keep adding";
+
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <div
-            role="group"
-            aria-label="Read delay duration"
-            className="flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {DELAYS.map((item) => {
-              const isSelected = delayMs === item.ms;
-              return (
-                <button
-                  key={item.ms}
-                  type="button"
-                  disabled={waiting}
-                  onClick={() => setDelayMs(item.ms)}
-                  className={cn(
-                    "rounded-[3px] px-1.5 py-0.5 font-mono text-2xs tabular-nums transition-all disabled:pointer-events-none disabled:opacity-50",
-                    isSelected
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="Read delay"
+          options={DELAY_OPTIONS}
+          value={delayMs}
+          onChange={setDelayMs}
+          disabled={waiting}
+        />
 
-        <div
-          ref={frameRef}
-          className="flex flex-col gap-2.5 rounded-md border border-border-subtle bg-subtle/35 px-3 py-3"
-        >
-          <div className="grid w-full grid-cols-3 divide-x divide-border-subtle text-center font-mono tabular-nums">
-            <div className="flex flex-col gap-0.5 px-1">
-              <span className="text-2xs text-muted-foreground">live</span>
-              <span className="text-lg font-semibold text-foreground">{count}</span>
+        <div ref={frameRef}>
+          <DemoPanel>
+            <div className="flex flex-col gap-2">
+              <DemoMeter value={0} fillRef={fillRef} />
+              <p className="font-mono text-2xs text-muted-foreground">{hint}</p>
             </div>
-            <div className="flex flex-col gap-0.5 px-1">
-              <span className="text-2xs text-muted-foreground">closure</span>
-              <span className="text-lg font-semibold text-muted-foreground">
-                {result !== null ? result.stale : "—"}
-              </span>
-            </div>
-            <div className="flex flex-col gap-0.5 px-1">
-              <span className="text-2xs text-primary">latestRef</span>
-              <span className="text-lg font-semibold text-primary">
-                {result !== null ? result.latest : "—"}
-              </span>
-            </div>
-          </div>
-
-          <div className="h-1 w-full overflow-hidden rounded-full bg-subtle">
-            <div
-              className={cn(
-                "h-full w-full origin-left bg-primary motion-reduce:transition-none",
-                waiting ? "transition-transform ease-linear" : "transition-none",
-              )}
-              style={{
-                transform: `scale3d(${waiting ? 1 : 0}, 1, 1)`,
-                transitionDuration: waiting ? `${delayMs}ms` : "0ms",
-              }}
-            />
-          </div>
+          </DemoPanel>
         </div>
       </CardContent>
+
+      <DemoStats
+        items={[
+          { label: "live", value: String(count) },
+          { label: "closure", value: result !== null ? String(result.stale) : "—" },
+          { label: "latest ref", value: result !== null ? String(result.latest) : "—" },
+        ]}
+      />
 
       <CardFooter className="gap-2 border-t">
         <Button
@@ -146,9 +111,9 @@ export default function UseLatestDemo() {
           size="compact"
           onClick={() => setCount((c) => c + 1)}
           leadingIcon={Plus}
-          className="flex-1 font-mono tabular-nums"
+          className="flex-1 tabular-nums"
         >
-          1 ({count})
+          Add 1 ({count})
         </Button>
         <Button
           variant="secondary"

@@ -1,8 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
-import { cn } from "@/lib/cn";
+import { useRef, useSyncExternalStore } from "react";
 import { Trash2 } from "lucide-react";
+import {
+  DemoLabel,
+  DemoPanel,
+  DemoSegmented,
+  DemoStats,
+  usePulse,
+  type DemoSegmentedOption,
+} from "@/components/demo-kit";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,11 +18,11 @@ import { Input } from "@/components/ui/input";
 
 const STORAGE_KEY = "demo-local-username";
 
-const PRESETS = [
-  { id: "Ada Lovelace", label: "Ada" },
-  { id: "Grace Hopper", label: "Grace" },
-  { id: "Alan Turing", label: "Alan" },
-] as const;
+const PRESET_OPTIONS: DemoSegmentedOption<string>[] = [
+  { label: "Ada", value: "Ada Lovelace" },
+  { label: "Grace", value: "Grace Hopper" },
+  { label: "Alan", value: "Alan Turing" },
+];
 
 function subscribeToLocalStorage(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -41,9 +48,7 @@ function MirroredSubscriber() {
   });
 
   return (
-    <span className="truncate font-mono text-2xs text-foreground">
-      mirror: &quot;{mirrored}&quot;
-    </span>
+    <span className="truncate font-mono text-2xs text-foreground">&quot;{mirrored}&quot;</span>
   );
 }
 
@@ -51,125 +56,69 @@ export default function UseLocalStorageDemo() {
   const [username, setUsername, removeUsername] = useLocalStorage(STORAGE_KEY, "Ada Lovelace", {
     initializeWithValue: false,
   });
+
   const rawBytes = useSyncExternalStore(
     subscribeToLocalStorage,
     getRawBytesSnapshot,
     getServerRawBytesSnapshot,
   );
+
   const frameRef = useRef<HTMLDivElement>(null);
-  const isFirstRender = useRef(true);
-
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-
-    if (
-      typeof window !== "undefined" &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      frameRef.current?.animate(
-        [
-          { transform: "scale3d(0.98, 0.98, 1)", opacity: 0.8 },
-          { transform: "scale3d(1, 1, 1)", opacity: 1 },
-        ],
-        { duration: 180, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
-      );
-    }
-  }, [username]);
-
-  const handleRemove = () => {
-    removeUsername();
-
-    if (
-      typeof window !== "undefined" &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      frameRef.current?.animate(
-        [
-          { transform: "scale3d(0.97, 0.97, 1)", opacity: 0.75 },
-          { transform: "scale3d(1, 1, 1)", opacity: 1 },
-        ],
-        { duration: 180, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
-      );
-    }
-  };
+  usePulse(frameRef, `${username}|${rawBytes}`);
 
   const isPersisted = rawBytes !== null;
 
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <div
-            role="group"
-            aria-label="Preset storage values"
-            className="flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {PRESETS.map((preset) => {
-              const isSelected = username === preset.id;
-              return (
-                <button
-                  key={preset.id}
-                  type="button"
-                  onClick={() => setUsername(preset.id)}
-                  className={cn(
-                    "rounded-[3px] px-1.5 py-0.5 font-mono text-2xs transition-all",
-                    isSelected
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {preset.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="Preset storage values"
+          options={PRESET_OPTIONS}
+          value={username}
+          onChange={setUsername}
+        />
 
-        <div
-          ref={frameRef}
-          className="flex flex-col gap-2.5 rounded-md border border-border-subtle bg-subtle/35 p-3"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <Badge variant="code" size="compact">
-              {STORAGE_KEY.slice(5)}
-            </Badge>
-            <Badge
-              variant={isPersisted ? "accent" : "warning"}
-              size="compact"
-              className="tabular-nums"
-            >
-              {isPersisted ? `${rawBytes} B` : "null"}
-            </Badge>
-          </div>
+        <div ref={frameRef}>
+          <DemoPanel>
+            <div className="flex flex-col gap-2.5">
+              <Badge variant="code" size="compact" className="self-start">
+                {STORAGE_KEY}
+              </Badge>
 
-          <Input
-            type="text"
-            value={username}
-            onChange={(event) => setUsername(event.target.value)}
-            aria-label="localStorage value"
-            className="h-7 font-mono text-xs"
-          />
+              <Input
+                type="text"
+                value={username}
+                onChange={(event) => setUsername(event.target.value)}
+                aria-label="localStorage value"
+                className="h-7 font-mono text-xs"
+              />
 
-          <div className="flex items-center justify-between gap-2 border-t border-border-subtle pt-2">
-            <span className="font-mono text-2xs text-muted-foreground">subscriber</span>
-            <MirroredSubscriber />
-          </div>
+              <div className="flex items-center justify-between gap-2 border-t border-border pt-2">
+                <DemoLabel>second subscriber</DemoLabel>
+                <MirroredSubscriber />
+              </div>
+            </div>
+          </DemoPanel>
         </div>
       </CardContent>
+
+      <DemoStats
+        items={[
+          { label: "raw size", value: isPersisted ? `${rawBytes} B` : "—" },
+          { label: "in storage", value: isPersisted ? "yes" : "no" },
+        ]}
+      />
 
       <CardFooter className="border-t">
         <Button
           variant="secondary"
           size="compact"
-          onClick={handleRemove}
+          onClick={() => removeUsername()}
           disabled={!isPersisted}
           leadingIcon={Trash2}
-          className="w-full font-mono"
+          className="w-full"
         >
-          removeValue()
+          Remove value
         </Button>
       </CardFooter>
     </Card>

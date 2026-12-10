@@ -2,17 +2,25 @@
 
 import { useRef, useState } from "react";
 import { cn } from "@/lib/cn";
+import {
+  DemoMeter,
+  DemoSegmented,
+  DemoStats,
+  getScrollBehavior,
+  type DemoSegmentedOption,
+} from "@/components/demo-kit";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
+// 21 steps make the ratio update in 5% increments while scrolling.
 const THRESHOLDS = Array.from({ length: 21 }, (_, i) => Number((i / 20).toFixed(2)));
 
-const MODE_OPTIONS = [
-  { label: "live", freeze: false },
-  { label: "freeze", freeze: true },
-] as const;
+const MODE_OPTIONS: DemoSegmentedOption<boolean>[] = [
+  { id: "live", label: "live", value: false },
+  { id: "freeze", label: "freeze", value: true },
+];
 
 export default function UseIntersectionObserverDemo() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -35,10 +43,7 @@ export default function UseIntersectionObserverDemo() {
     const target = targetRef.current;
     if (!root || !target) return;
 
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const behavior: ScrollBehavior = prefersReduced ? "auto" : "smooth";
+    const behavior = getScrollBehavior();
 
     if (isVisible && !isFrozen) {
       root.scrollTo({ top: 0, behavior });
@@ -53,41 +58,24 @@ export default function UseIntersectionObserverDemo() {
 
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <div
-            role="group"
-            aria-label="Observer freeze mode"
-            className="flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {MODE_OPTIONS.map((option) => {
-              const active = freezeOnceVisible === option.freeze;
-              return (
-                <button
-                  key={option.label}
-                  type="button"
-                  onClick={() => setFreezeOnceVisible(option.freeze)}
-                  className={cn(
-                    "rounded-[3px] px-1.5 py-0.5 font-mono text-2xs transition-all",
-                    active
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {option.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="Observer mode"
+          options={MODE_OPTIONS}
+          value={freezeOnceVisible}
+          onChange={setFreezeOnceVisible}
+        />
 
         <div
           ref={rootRef}
-          className="relative h-36 w-full overflow-y-auto rounded-md border border-border-subtle bg-subtle/35 px-3"
+          role="region"
+          tabIndex={0}
+          aria-label="Scrollable viewport observed by the hook"
+          className="relative h-36 w-full overflow-y-auto border border-border bg-subtle px-3 outline-none focus-visible:border-border-focus focus-visible:ring-2 focus-visible:ring-ring"
         >
           <div className="flex h-28 items-center justify-center">
             <span className="font-mono text-2xs text-muted-foreground tabular-nums">
-              ↓ scroll viewport ({percent}%)
+              ↓ scroll the viewport
             </span>
           </div>
 
@@ -95,33 +83,23 @@ export default function UseIntersectionObserverDemo() {
             <div
               ref={targetRef}
               className={cn(
-                "flex w-full flex-col gap-2 rounded-md border px-3 py-2.5 transition-colors duration-150",
-                isVisible
-                  ? "border-primary/40 bg-card shadow-control"
-                  : "border-border-subtle bg-card/60",
+                "flex w-full flex-col gap-2 border bg-card px-3 py-2.5 transition-colors duration-150 motion-reduce:transition-none",
+                isVisible ? "border-link" : "border-border",
               )}
             >
               <div className="flex w-full items-center justify-between gap-2">
                 <Badge
-                  variant={isFrozen ? "warning" : isVisible ? "accent" : "secondary"}
+                  variant={isFrozen ? "warning" : isVisible ? "default" : "secondary"}
                   size="compact"
-                  className="font-mono uppercase"
+                  className="font-mono"
                 >
                   {isFrozen ? "frozen" : isVisible ? "visible" : "hidden"}
                 </Badge>
-                <span className="font-mono text-xs font-semibold text-foreground tabular-nums">
+                <span className="font-mono text-xs font-bold text-foreground tabular-nums">
                   {percent}%
                 </span>
               </div>
-
-              <div className="h-1 w-full overflow-hidden rounded-full bg-subtle">
-                <div
-                  className="h-full w-full origin-left bg-primary"
-                  style={{
-                    transform: `scale3d(${ratio}, 1, 1)`,
-                  }}
-                />
-              </div>
+              <DemoMeter value={ratio} />
             </div>
           </div>
 
@@ -129,24 +107,12 @@ export default function UseIntersectionObserverDemo() {
         </div>
       </CardContent>
 
-      <div className="grid grid-cols-2 divide-x divide-border-subtle border-t border-border-subtle bg-subtle/20">
-        <div className="flex flex-col gap-0.5 px-3 py-2">
-          <span className="text-2xs font-medium tracking-wider text-muted-foreground uppercase">
-            Intersecting
-          </span>
-          <span className="font-mono text-xs font-semibold text-foreground tabular-nums">
-            {String(isVisible)}
-          </span>
-        </div>
-        <div className="flex flex-col gap-0.5 px-3 py-2">
-          <span className="text-2xs font-medium tracking-wider text-muted-foreground uppercase">
-            Ratio
-          </span>
-          <span className="font-mono text-xs font-semibold text-foreground tabular-nums">
-            {percent}%
-          </span>
-        </div>
-      </div>
+      <DemoStats
+        items={[
+          { label: "intersecting", value: String(isVisible) },
+          { label: "ratio", value: `${percent}%` },
+        ]}
+      />
 
       <CardFooter className="border-t">
         <Button

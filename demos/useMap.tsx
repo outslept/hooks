@@ -1,15 +1,28 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { cn } from "@/lib/cn";
 import { Plus, RotateCcw, Trash2 } from "lucide-react";
+import { cn } from "@/lib/cn";
+import {
+  DemoLabel,
+  DemoPanel,
+  DemoSegmented,
+  usePulse,
+  type DemoSegmentedOption,
+} from "@/components/demo-kit";
 import { useMap } from "@/hooks/useMap";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 const KEYS = ["cache", "retry", "timeout", "workers"] as const;
+
 type ConfigKey = (typeof KEYS)[number];
+
+const KEY_OPTIONS: DemoSegmentedOption<ConfigKey>[] = KEYS.map((key) => ({
+  label: key,
+  value: key,
+}));
 
 const INITIAL_ENTRIES: ReadonlyArray<readonly [ConfigKey, number]> = [
   ["cache", 12],
@@ -17,31 +30,20 @@ const INITIAL_ENTRIES: ReadonlyArray<readonly [ConfigKey, number]> = [
   ["workers", 4],
 ];
 
+const cellButtonClass =
+  "outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring pointer-hover:hover:bg-accent";
+
 export default function UseMapDemo() {
   const [map, { set, remove, clear, reset, get, has }] = useMap<ConfigKey, number>(INITIAL_ENTRIES);
   const [activeKey, setActiveKey] = useState<ConfigKey>("cache");
   const frameRef = useRef<HTMLDivElement>(null);
 
-  const pulseFrame = () => {
-    if (
-      typeof window !== "undefined" &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      frameRef.current?.animate(
-        [
-          { transform: "scale3d(0.98, 0.98, 1)", opacity: 0.8 },
-          { transform: "scale3d(1, 1, 1)", opacity: 1 },
-        ],
-        { duration: 180, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
-      );
-    }
-  };
+  usePulse(frameRef, KEYS.map((key) => `${key}=${get(key) ?? ""}`).join("|"));
 
   const incrementKey = (key: ConfigKey) => {
     const current = get(key) ?? 0;
     set(key, current + 1);
     setActiveKey(key);
-    pulseFrame();
   };
 
   const toggleKeyPresence = (key: ConfigKey) => {
@@ -51,97 +53,79 @@ export default function UseMapDemo() {
       set(key, 1);
     }
     setActiveKey(key);
-    pulseFrame();
   };
 
   const activeVal = get(activeKey);
 
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <div
-            role="group"
-            aria-label="Active map key"
-            className="flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {KEYS.map((key) => {
-              const isSelected = activeKey === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setActiveKey(key)}
-                  className={cn(
-                    "rounded-[3px] px-1.5 py-0.5 font-mono text-2xs transition-all",
-                    isSelected
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="Active map key"
+          options={KEY_OPTIONS}
+          value={activeKey}
+          onChange={setActiveKey}
+        />
+
+        <div ref={frameRef}>
+          <DemoPanel>
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2 border-b border-border pb-2">
+                <DemoLabel>get(&quot;{activeKey}&quot;)</DemoLabel>
+                <Badge
+                  variant={activeVal !== undefined ? "default" : "secondary"}
+                  size="compact"
+                  className="font-mono tabular-nums"
                 >
-                  {key}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+                  {activeVal !== undefined ? activeVal : "undefined"}
+                </Badge>
+              </div>
 
-        <div
-          ref={frameRef}
-          className="flex flex-col gap-2 rounded-md border border-border-subtle bg-subtle/35 p-2.5"
-        >
-          <div className="flex items-center justify-between gap-2 border-b border-border-subtle pb-1.5 font-mono text-2xs">
-            <span className="text-muted-foreground">get(&quot;{activeKey}&quot;)</span>
-            <Badge
-              variant={activeVal !== undefined ? "accent" : "secondary"}
-              size="compact"
-              className="tabular-nums"
-            >
-              {activeVal !== undefined ? activeVal : "undefined"}
-            </Badge>
-          </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {KEYS.map((key) => {
+                  const present = has(key);
+                  const val = get(key);
 
-          <div className="grid grid-cols-2 gap-1.5">
-            {KEYS.map((key) => {
-              const present = has(key);
-              const val = get(key);
-              const isFocused = activeKey === key;
-
-              return (
-                <div
-                  key={key}
-                  className={cn(
-                    "flex items-center justify-between rounded-md border px-2 py-1.5 font-mono text-2xs tabular-nums transition-colors",
-                    present
-                      ? isFocused
-                        ? "border-primary/40 bg-primary/10 text-foreground"
-                        : "border-border-subtle bg-card text-foreground shadow-control"
-                      : "border-dashed border-border-subtle bg-subtle/20 text-muted-foreground/60",
-                  )}
-                >
-                  <button
-                    type="button"
-                    onClick={() => incrementKey(key)}
-                    className="truncate text-left transition-transform duration-150 ease-out active:scale-[0.97]"
-                  >
-                    <span>{key}: </span>
-                    <strong className={present ? "text-primary" : "text-muted-foreground/50"}>
-                      {val ?? "—"}
-                    </strong>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => toggleKeyPresence(key)}
-                    aria-label={present ? `Remove ${key}` : `Set ${key}`}
-                    className="ml-1.5 inline-flex size-4 shrink-0 items-center justify-center rounded-xs text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {present ? "×" : "+"}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
+                  return (
+                    <div
+                      key={key}
+                      className={cn(
+                        "flex items-center justify-between border font-mono text-2xs tabular-nums",
+                        present
+                          ? activeKey === key
+                            ? "border-link bg-card text-foreground"
+                            : "border-border bg-card text-foreground"
+                          : "border-dashed border-border text-muted-foreground",
+                      )}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => incrementKey(key)}
+                        className={cn(
+                          "min-w-0 flex-1 truncate px-2 py-1.5 text-left",
+                          cellButtonClass,
+                        )}
+                      >
+                        <span>{key}: </span>
+                        <strong className="font-bold">{val ?? "—"}</strong>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => toggleKeyPresence(key)}
+                        aria-label={present ? `Remove ${key}` : `Set ${key}`}
+                        className={cn(
+                          "inline-flex size-6 shrink-0 items-center justify-center",
+                          cellButtonClass,
+                        )}
+                      >
+                        {present ? "×" : "+"}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </DemoPanel>
         </div>
       </CardContent>
 
@@ -151,19 +135,15 @@ export default function UseMapDemo() {
           size="compact"
           onClick={() => incrementKey(activeKey)}
           leadingIcon={Plus}
-          className="font-mono"
         >
-          {activeKey}
+          Add 1 to {activeKey}
         </Button>
 
         <div className="flex items-center gap-1">
           <Button
             variant="ghost"
             size="icon-compact"
-            onClick={() => {
-              reset();
-              pulseFrame();
-            }}
+            onClick={() => reset()}
             aria-label="Reset map"
           >
             <RotateCcw className="size-3.5" />
@@ -171,10 +151,7 @@ export default function UseMapDemo() {
           <Button
             variant="ghost"
             size="icon-compact"
-            onClick={() => {
-              clear();
-              pulseFrame();
-            }}
+            onClick={() => clear()}
             disabled={map.size === 0}
             aria-label="Clear map"
           >

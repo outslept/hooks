@@ -1,23 +1,23 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { cn } from "@/lib/cn";
 import { Code2, Plus } from "lucide-react";
+import { DemoSegmented, usePulse, type DemoSegmentedOption } from "@/components/demo-kit";
 import { useMutationObserver } from "@/hooks/useMutationObserver";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 const VARIANTS = ["ocean", "amber", "violet"] as const;
+
 type Variant = (typeof VARIANTS)[number];
+type ModeId = "all" | "attr" | "off";
 
-const MODES = [
-  { id: "all", label: "all" },
-  { id: "attr", label: "attr" },
-  { id: "off", label: "off" },
-] as const;
-
-type ModeId = (typeof MODES)[number]["id"];
+const MODE_OPTIONS: DemoSegmentedOption<ModeId>[] = [
+  { label: "all", value: "all" },
+  { label: "attr", value: "attr" },
+  { label: "off", value: "off" },
+];
 
 export default function UseMutationObserverDemo() {
   const targetRef = useRef<HTMLDivElement>(null);
@@ -25,7 +25,7 @@ export default function UseMutationObserverDemo() {
   const [childCount, setChildCount] = useState(2);
   const [mode, setMode] = useState<ModeId>("all");
   const [mutationCount, setMutationCount] = useState(0);
-  const [lastRecord, setLastRecord] = useState("No mutations recorded yet");
+  const [lastRecord, setLastRecord] = useState("no mutations yet");
 
   useMutationObserver(
     targetRef,
@@ -48,19 +48,6 @@ export default function UseMutationObserverDemo() {
             : `childList: -${removed} nodes`,
         );
       }
-
-      if (
-        typeof window !== "undefined" &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ) {
-        targetRef.current?.animate(
-          [
-            { transform: "scale3d(0.97, 0.97, 1)", opacity: 0.75 },
-            { transform: "scale3d(1, 1, 1)", opacity: 1 },
-          ],
-          { duration: 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
-        );
-      }
     },
     {
       enabled: mode !== "off",
@@ -71,6 +58,8 @@ export default function UseMutationObserverDemo() {
       subtree: mode === "all",
     },
   );
+
+  usePulse(targetRef, mutationCount);
 
   const cycleVariant = () => {
     setVariant((prev) => {
@@ -87,47 +76,27 @@ export default function UseMutationObserverDemo() {
 
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <div
-            role="group"
-            aria-label="MutationObserver filter mode"
-            className="flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {MODES.map((item) => {
-              const isSelected = mode === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setMode(item.id)}
-                  className={cn(
-                    "rounded-[3px] px-1.5 py-0.5 font-mono text-2xs transition-all",
-                    isSelected
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="MutationObserver filter mode"
+          options={MODE_OPTIONS}
+          value={mode}
+          onChange={setMode}
+        />
 
         <div
           ref={targetRef}
           data-variant={variant}
-          className="flex flex-col items-center justify-center gap-2.5 rounded-md border border-border-subtle bg-subtle/35 p-3"
+          className="flex flex-col items-center justify-center gap-2.5 border border-border bg-subtle p-3"
         >
           <div className="flex w-full items-center justify-between gap-2">
             <Badge variant="code" size="compact">
               data-variant=&quot;{variant}&quot;
             </Badge>
             <Badge
-              variant={isObserving ? "accent" : "secondary"}
+              variant={isObserving ? "default" : "secondary"}
               size="compact"
-              className="tabular-nums"
+              className="font-mono tabular-nums"
             >
               records: {mutationCount}
             </Badge>
@@ -135,11 +104,11 @@ export default function UseMutationObserverDemo() {
 
           <div className="flex items-center gap-1.5 py-1">
             {Array.from({ length: childCount }, (_, idx) => (
-              <span key={idx} data-child={idx} className="size-2.5 rounded-xs bg-primary/80" />
+              <span key={idx} data-child={idx} className="size-2.5 bg-mark" />
             ))}
           </div>
 
-          <div className="w-full truncate border-t border-border-subtle pt-2 text-center font-mono text-2xs text-muted-foreground tabular-nums">
+          <div className="w-full truncate border-t border-border pt-2 text-center font-mono text-2xs text-muted-foreground tabular-nums">
             {lastRecord}
           </div>
         </div>
@@ -153,7 +122,7 @@ export default function UseMutationObserverDemo() {
           leadingIcon={Code2}
           className="flex-1"
         >
-          Mutate attr
+          Mutate attribute
         </Button>
         <Button
           variant="secondary"

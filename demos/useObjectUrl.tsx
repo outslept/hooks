@@ -1,8 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/cn";
+import { useCallback, useRef, useState } from "react";
 import { Sparkles, Trash2 } from "lucide-react";
+import {
+  DemoPanel,
+  DemoSegmented,
+  DemoStats,
+  usePulse,
+  type DemoSegmentedOption,
+} from "@/components/demo-kit";
 import { useObjectUrl } from "@/hooks/useObjectUrl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -16,6 +22,12 @@ const PATTERNS = [
 
 type PatternId = (typeof PATTERNS)[number]["id"];
 
+const PATTERN_OPTIONS: DemoSegmentedOption<PatternId>[] = PATTERNS.map((item) => ({
+  label: item.label,
+  value: item.id,
+}));
+
+// The SVG is a standalone image and cannot read CSS variables, so its palette is derived from a hue.
 function createSvgMarkup(pattern: PatternId, seed: number): string {
   const baseHue = (PATTERNS.find((item) => item.id === pattern)?.hue ?? 200) + ((seed * 23) % 45);
 
@@ -39,32 +51,13 @@ export default function UseObjectUrlDemo() {
 
   const objectUrl = useObjectUrl(blob);
   const frameRef = useRef<HTMLDivElement>(null);
-  const isFirstRender = useRef(true);
+
+  usePulse(frameRef, objectUrl);
 
   const mintBlob = useCallback((nextPattern: PatternId, nextSeed: number) => {
     const svg = createSvgMarkup(nextPattern, nextSeed);
     setBlob(new Blob([svg], { type: "image/svg+xml" }));
   }, []);
-
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-
-    if (
-      typeof window !== "undefined" &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      frameRef.current?.animate(
-        [
-          { transform: "scale3d(0.97, 0.97, 1)", opacity: 0.75 },
-          { transform: "scale3d(1, 1, 1)", opacity: 1 },
-        ],
-        { duration: 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
-      );
-    }
-  }, [objectUrl]);
 
   const handleGenerate = () => {
     const nextSeed = seed + 1;
@@ -85,57 +78,43 @@ export default function UseObjectUrlDemo() {
 
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <div
-            role="group"
-            aria-label="Blob SVG preset"
-            className="flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {PATTERNS.map((item) => {
-              const isSelected = pattern === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleSelectPattern(item.id)}
-                  className={cn(
-                    "rounded-[3px] px-1.5 py-0.5 font-mono text-2xs transition-all",
-                    isSelected
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="Blob SVG preset"
+          options={PATTERN_OPTIONS}
+          value={pattern}
+          onChange={handleSelectPattern}
+        />
 
-        <div
-          ref={frameRef}
-          className="flex flex-col gap-2.5 rounded-md border border-border-subtle bg-subtle/35 p-2.5"
-        >
-          <div
-            className="flex h-16 w-full items-center justify-center overflow-hidden rounded-sm border border-border-subtle bg-subtle bg-cover bg-center font-mono text-2xs text-muted-foreground"
-            style={{
-              backgroundImage: objectUrl ? `url("${objectUrl}")` : undefined,
-            }}
-          >
-            {!objectUrl && <span>No active Blob</span>}
-          </div>
-
-          <div className="flex items-center justify-between gap-2">
-            <Badge variant={objectUrl ? "code" : "secondary"} size="compact" className="truncate">
-              {shortToken}
-            </Badge>
-            <Badge variant="accent" size="compact" className="tabular-nums">
-              {blob ? `${blob.size} B` : "0 B"}
-            </Badge>
-          </div>
+        <div ref={frameRef}>
+          <DemoPanel>
+            <div className="flex flex-col gap-2.5">
+              <div
+                className="flex h-16 w-full items-center justify-center overflow-hidden border border-border bg-card bg-cover bg-center font-mono text-2xs text-muted-foreground"
+                style={{
+                  backgroundImage: objectUrl ? `url("${objectUrl}")` : undefined,
+                }}
+              >
+                {!objectUrl && <span>no active blob</span>}
+              </div>
+              <Badge
+                variant={objectUrl ? "code" : "secondary"}
+                size="compact"
+                className="self-start truncate"
+              >
+                {shortToken}
+              </Badge>
+            </div>
+          </DemoPanel>
         </div>
       </CardContent>
+
+      <DemoStats
+        items={[
+          { label: "blob size", value: blob ? `${blob.size} B` : "0 B" },
+          { label: "object url", value: objectUrl ? "active" : "revoked" },
+        ]}
+      />
 
       <CardFooter className="gap-2 border-t">
         <Button
@@ -145,7 +124,7 @@ export default function UseObjectUrlDemo() {
           leadingIcon={Sparkles}
           className="flex-1"
         >
-          Mint Blob
+          Mint blob
         </Button>
         <Button
           variant="secondary"

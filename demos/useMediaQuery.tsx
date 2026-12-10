@@ -1,8 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/cn";
+import { useRef, useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
+import {
+  DemoPanel,
+  DemoSegmented,
+  usePulse,
+  type DemoSegmentedOption,
+} from "@/components/demo-kit";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -38,91 +43,57 @@ const CATEGORIES = [
 
 type CategoryId = (typeof CATEGORIES)[number]["id"];
 
+const CATEGORY_OPTIONS: DemoSegmentedOption<CategoryId>[] = CATEGORIES.map((item) => ({
+  label: item.label,
+  value: item.id,
+}));
+
 export default function UseMediaQueryDemo() {
   const [categoryId, setCategoryId] = useState<CategoryId>("width");
   const [variantIndex, setVariantIndex] = useState(1);
   const frameRef = useRef<HTMLDivElement>(null);
-  const isFirstRender = useRef(true);
 
   const activeCategory = CATEGORIES.find((item) => item.id === categoryId) ?? CATEGORIES[0];
-  const query = activeCategory.variants[variantIndex % activeCategory.variants.length];
-
+  const variantCount = activeCategory.variants.length;
+  const position = variantIndex % variantCount;
+  const query = activeCategory.variants[position];
   const matches = useMediaQuery(query);
 
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-
-    if (
-      typeof window !== "undefined" &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      frameRef.current?.animate(
-        [
-          { transform: "scale3d(0.97, 0.97, 1)", opacity: 0.75 },
-          { transform: "scale3d(1, 1, 1)", opacity: 1 },
-        ],
-        { duration: 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
-      );
-    }
-  }, [query, matches]);
+  usePulse(frameRef, `${query}|${matches}`);
 
   const selectCategory = (nextId: CategoryId) => {
     setCategoryId(nextId);
     setVariantIndex(0);
   };
 
-  const cycleVariant = () => {
-    setVariantIndex((idx) => (idx + 1) % activeCategory.variants.length);
-  };
-
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <div
-            role="group"
-            aria-label="Media query category"
-            className="flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {CATEGORIES.map((item) => {
-              const isSelected = categoryId === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => selectCategory(item.id)}
-                  className={cn(
-                    "rounded-[3px] px-1.5 py-0.5 font-mono text-2xs transition-all",
-                    isSelected
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="Media query category"
+          options={CATEGORY_OPTIONS}
+          value={categoryId}
+          onChange={selectCategory}
+        />
 
-        <div
-          ref={frameRef}
-          className="flex flex-col items-center justify-center gap-2.5 rounded-md border border-border-subtle bg-subtle/35 px-3 py-4"
-        >
-          <code className="max-w-full truncate font-mono text-xs font-semibold text-foreground tabular-nums">
-            {query}
-          </code>
-
-          <Badge
-            variant={matches ? "accent" : "secondary"}
-            size="compact"
-            className="font-mono uppercase"
-          >
-            matches: {String(matches)}
-          </Badge>
+        <div ref={frameRef}>
+          <DemoPanel>
+            <div className="flex flex-col items-center gap-2.5 py-1">
+              <code
+                title={query}
+                className="max-w-full truncate font-mono text-xs font-bold text-foreground"
+              >
+                {query}
+              </code>
+              <Badge
+                variant={matches ? "default" : "secondary"}
+                size="compact"
+                className="font-mono"
+              >
+                matches: {String(matches)}
+              </Badge>
+            </div>
+          </DemoPanel>
         </div>
       </CardContent>
 
@@ -130,12 +101,11 @@ export default function UseMediaQueryDemo() {
         <Button
           variant="secondary"
           size="compact"
-          onClick={cycleVariant}
+          onClick={() => setVariantIndex((idx) => (idx + 1) % variantCount)}
           leadingIcon={SlidersHorizontal}
           className="w-full tabular-nums"
         >
-          Cycle query ({(variantIndex % activeCategory.variants.length) + 1}/
-          {activeCategory.variants.length})
+          Cycle query ({position + 1}/{variantCount})
         </Button>
       </CardFooter>
     </Card>

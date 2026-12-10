@@ -2,13 +2,19 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/cn";
+import {
+  DemoPanel,
+  DemoSegmented,
+  DemoStats,
+  type DemoSegmentedOption,
+} from "@/components/demo-kit";
 import { useKeyPress } from "@/hooks/useKeyPress";
 import { Card, CardContent } from "@/components/ui/card";
 
-const PREVENT_OPTIONS = [
-  { label: "preventDefault", value: true },
-  { label: "default", value: false },
-] as const;
+const PREVENT_OPTIONS: DemoSegmentedOption<boolean>[] = [
+  { id: "prevent", label: "preventDefault", value: true },
+  { id: "default", label: "default", value: false },
+];
 
 export default function UseKeyPressDemo() {
   const [preventDefault, setPreventDefault] = useState<boolean>(true);
@@ -18,27 +24,9 @@ export default function UseKeyPressDemo() {
   const isUp = useKeyPress(["ArrowUp", "w"], { preventDefault });
 
   const keys = [
-    {
-      id: "shift",
-      label: "Shift",
-      sub: "shift",
-      eventKey: "Shift",
-      active: isShift,
-    },
-    {
-      id: "enter",
-      label: "Enter ↵",
-      sub: "Enter",
-      eventKey: "Enter",
-      active: isEnter,
-    },
-    {
-      id: "up",
-      label: "↑ / W",
-      sub: "ArrowUp, w",
-      eventKey: "ArrowUp",
-      active: isUp,
-    },
+    { id: "shift", label: "Shift", sub: "shift", eventKey: "Shift", active: isShift },
+    { id: "enter", label: "Enter ↵", sub: "Enter", eventKey: "Enter", active: isEnter },
+    { id: "up", label: "↑ / W", sub: "ArrowUp, w", eventKey: "ArrowUp", active: isUp },
   ];
 
   const activeCount = Number(isShift) + Number(isEnter) + Number(isUp);
@@ -56,89 +44,60 @@ export default function UseKeyPressDemo() {
 
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <div
-            role="group"
-            aria-label="Prevent default behavior"
-            className="flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {PREVENT_OPTIONS.map((option) => {
-              const active = preventDefault === option.value;
-              return (
-                <button
-                  key={option.label}
-                  type="button"
-                  onClick={() => setPreventDefault(option.value)}
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="Prevent default behavior"
+          options={PREVENT_OPTIONS}
+          value={preventDefault}
+          onChange={setPreventDefault}
+        />
+
+        <DemoPanel>
+          <div className="grid grid-cols-3 gap-2">
+            {keys.map((k) => (
+              <button
+                key={k.id}
+                type="button"
+                aria-pressed={k.active}
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  dispatchKey("keydown", k.eventKey);
+                }}
+                onPointerUp={() => dispatchKey("keyup", k.eventKey)}
+                onPointerLeave={() => {
+                  if (k.active) {
+                    dispatchKey("keyup", k.eventKey);
+                  }
+                }}
+                onPointerCancel={() => dispatchKey("keyup", k.eventKey)}
+                className={cn(
+                  "flex flex-col items-center justify-center border px-2 py-3 select-none outline-none transition-colors focus-visible:border-border-focus focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
+                  k.active
+                    ? "border-link bg-mark text-mark-foreground"
+                    : "border-border bg-card text-foreground pointer-hover:hover:bg-accent",
+                )}
+              >
+                <span className="font-mono text-xs font-bold tabular-nums">{k.label}</span>
+                <span
                   className={cn(
-                    "rounded-[3px] px-1.5 py-0.5 font-mono text-2xs transition-all",
-                    active
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
+                    "mt-1 font-mono text-2xs tabular-nums",
+                    k.active ? "text-mark-foreground" : "text-muted-foreground",
                   )}
                 >
-                  {option.label}
-                </button>
-              );
-            })}
+                  {k.active ? "pressed" : k.sub}
+                </span>
+              </button>
+            ))}
           </div>
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 rounded-md border border-border-subtle bg-subtle/35 p-2.5">
-          {keys.map((k) => (
-            <button
-              key={k.id}
-              type="button"
-              onPointerDown={(e) => {
-                e.preventDefault();
-                dispatchKey("keydown", k.eventKey);
-              }}
-              onPointerUp={() => dispatchKey("keyup", k.eventKey)}
-              onPointerLeave={() => {
-                if (k.active) {
-                  dispatchKey("keyup", k.eventKey);
-                }
-              }}
-              onPointerCancel={() => dispatchKey("keyup", k.eventKey)}
-              style={{
-                transform: k.active
-                  ? "translate3d(0, 1.5px, 0) scale3d(0.97, 0.97, 1)"
-                  : "translate3d(0, 0, 0) scale3d(1, 1, 1)",
-              }}
-              className={cn(
-                "flex flex-col items-center justify-center rounded-md border px-2 py-3 select-none transition-[transform,border-color,background-color,color] duration-150 ease-out motion-reduce:transition-none",
-                k.active
-                  ? "border-primary bg-primary/10 text-primary"
-                  : "border-border-subtle bg-card text-foreground shadow-control hover:bg-subtle/80",
-              )}
-            >
-              <span className="font-mono text-xs font-semibold tabular-nums">{k.label}</span>
-              <span className="mt-1 font-mono text-2xs text-muted-foreground tabular-nums">
-                {k.active ? "pressed" : k.sub}
-              </span>
-            </button>
-          ))}
-        </div>
+        </DemoPanel>
       </CardContent>
 
-      <div className="grid grid-cols-2 divide-x divide-border-subtle border-t border-border-subtle bg-subtle/20">
-        <div className="flex flex-col gap-0.5 px-3 py-2">
-          <span className="text-2xs font-medium tracking-wider text-muted-foreground uppercase">
-            Held Keys
-          </span>
-          <span className="font-mono text-xs font-semibold text-foreground tabular-nums">
-            {activeCount} / 3
-          </span>
-        </div>
-        <div className="flex flex-col gap-0.5 px-3 py-2">
-          <span className="text-2xs font-medium tracking-wider text-muted-foreground uppercase">
-            Event Mode
-          </span>
-          <span className="font-mono text-xs font-semibold text-foreground">
-            {preventDefault ? "prevent" : "default"}
-          </span>
-        </div>
-      </div>
+      <DemoStats
+        items={[
+          { label: "held keys", value: `${activeCount} / 3` },
+          { label: "event mode", value: preventDefault ? "prevent" : "default" },
+        ]}
+      />
     </Card>
   );
 }

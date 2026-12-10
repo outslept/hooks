@@ -3,31 +3,33 @@
 import { useRef, useState } from "react";
 import { ShieldAlert } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { DemoLabel, DemoStats } from "@/components/demo-kit";
+import { useOnClickOutside } from "@/hooks/useOnClickOutside";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { useOnClickOutside } from "@/hooks/useOnClickOutside";
 
 export default function UseOnClickOutsideDemo() {
-  const boxRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLButtonElement>(null);
   const ignoreButtonRef = useRef<HTMLButtonElement>(null);
-
   const [outsideCount, setOutsideCount] = useState(0);
   const [insideCount, setInsideCount] = useState(0);
   const [lastEvent, setLastEvent] = useState<"inside" | "outside" | "idle">("idle");
 
-  useOnClickOutside(boxRef, () => {
+  // The second target makes clicks on the ignored button count as inside.
+  useOnClickOutside([boxRef, ignoreButtonRef], () => {
     setOutsideCount((c) => c + 1);
     setLastEvent("outside");
   });
 
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
+      <CardContent className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
+          <DemoLabel>last event</DemoLabel>
           <Badge
             variant={
-              lastEvent === "outside" ? "warning" : lastEvent === "inside" ? "accent" : "secondary"
+              lastEvent === "outside" ? "warning" : lastEvent === "inside" ? "default" : "secondary"
             }
             size="compact"
           >
@@ -35,46 +37,31 @@ export default function UseOnClickOutsideDemo() {
           </Badge>
         </div>
 
-        <div
+        <button
           ref={boxRef}
+          type="button"
           onClick={() => {
             setInsideCount((c) => c + 1);
             setLastEvent("inside");
           }}
           className={cn(
-            "flex h-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-md border border-dashed px-4 text-center transition-colors select-none",
-            lastEvent === "inside"
-              ? "border-primary/60 bg-primary/5"
-              : "border-border-subtle bg-subtle/35 hover:bg-subtle/60",
+            "flex h-28 w-full flex-col items-center justify-center gap-1 border border-dashed bg-subtle px-4 text-center transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
+            lastEvent === "inside" ? "border-link" : "border-border pointer-hover:hover:bg-accent",
           )}
         >
-          <span className="font-mono text-xs font-medium text-foreground">
-            Protected Target Zone
-          </span>
+          <span className="font-mono text-xs font-bold text-foreground">Protected zone</span>
           <span className="text-2xs text-muted-foreground">
-            Click inside vs anywhere outside this box
+            Click here, or anywhere else except the ignored button
           </span>
-        </div>
+        </button>
       </CardContent>
 
-      <div className="grid grid-cols-2 divide-x divide-border-subtle border-t border-border-subtle bg-subtle/20">
-        <div className="flex flex-col gap-0.5 px-3.5 py-2">
-          <span className="text-2xs font-medium tracking-wider text-muted-foreground uppercase">
-            Inside Clicks
-          </span>
-          <span className="font-mono text-xs font-medium text-foreground tabular-nums">
-            {insideCount}
-          </span>
-        </div>
-        <div className="flex flex-col gap-0.5 px-3.5 py-2">
-          <span className="text-2xs font-medium tracking-wider text-muted-foreground uppercase">
-            Outside Clicks
-          </span>
-          <span className="font-mono text-xs font-medium text-foreground tabular-nums">
-            {outsideCount}
-          </span>
-        </div>
-      </div>
+      <DemoStats
+        items={[
+          { label: "inside clicks", value: String(insideCount) },
+          { label: "outside clicks", value: String(outsideCount) },
+        ]}
+      />
 
       <CardFooter className="gap-1.5 border-t">
         <Button
@@ -84,7 +71,7 @@ export default function UseOnClickOutsideDemo() {
           leadingIcon={ShieldAlert}
           className="flex-1"
         >
-          Ignored Button
+          Ignored button
         </Button>
         <Button
           variant="ghost"

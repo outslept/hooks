@@ -1,10 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/cn";
 import { DatabaseZap } from "lucide-react";
+import {
+  DemoReadout,
+  DemoSegmented,
+  DemoStats,
+  usePulse,
+  type DemoSegmentedOption,
+} from "@/components/demo-kit";
 import { useNetworkInformation, type EffectiveConnectionType } from "@/hooks/useNetworkInformation";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
@@ -17,7 +22,7 @@ interface ProfilePreset {
 }
 
 const PROFILES: readonly ProfilePreset[] = [
-  { id: "system", label: "System" },
+  { id: "system", label: "system" },
   { id: "4g", label: "4g", effectiveType: "4g", downlink: 10, rtt: 50 },
   { id: "3g", label: "3g", effectiveType: "3g", downlink: 1.6, rtt: 300 },
   {
@@ -31,10 +36,16 @@ const PROFILES: readonly ProfilePreset[] = [
 
 type ProfileId = (typeof PROFILES)[number]["id"];
 
+const PROFILE_OPTIONS: DemoSegmentedOption<ProfileId>[] = PROFILES.map((item) => ({
+  label: item.label,
+  value: item.id,
+}));
+
 function syncNavigatorConnection(profileId: ProfileId, saveDataOverride: boolean | null) {
   if (typeof window === "undefined") return;
 
   delete (window.navigator as { connection?: unknown }).connection;
+
   const nativeConn = (
     window.navigator as Navigator & {
       connection?: {
@@ -79,7 +90,6 @@ export default function UseNetworkInformationDemo() {
   const [profile, setProfile] = useState<ProfileId>("system");
   const [saveDataOverride, setSaveDataOverride] = useState<boolean | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
-  const isFirstRender = useRef(true);
 
   useEffect(() => {
     return () => {
@@ -90,25 +100,7 @@ export default function UseNetworkInformationDemo() {
     };
   }, []);
 
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-
-    if (
-      typeof window !== "undefined" &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      frameRef.current?.animate(
-        [
-          { transform: "scale3d(0.97, 0.97, 1)", opacity: 0.75 },
-          { transform: "scale3d(1, 1, 1)", opacity: 1 },
-        ],
-        { duration: 200, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
-      );
-    }
-  }, [effectiveType, downlink, rtt, saveData, isOnline]);
+  usePulse(frameRef, `${effectiveType}|${downlink}|${rtt}|${saveData}|${isOnline}`);
 
   const handleSelectProfile = (nextProfile: ProfileId) => {
     const nextSaveData = nextProfile === "system" ? null : saveDataOverride;
@@ -125,86 +117,44 @@ export default function UseNetworkInformationDemo() {
     syncNavigatorConnection(nextProfile, nextSaveData);
   };
 
+  const speed = downlink !== undefined ? `${downlink} Mbps` : "— Mbps";
+
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <div
-            role="group"
-            aria-label="Network profile"
-            className="flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {PROFILES.map((item) => {
-              const isSelected = profile === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleSelectProfile(item.id)}
-                  className={cn(
-                    "rounded-[3px] px-1.5 py-0.5 font-mono text-2xs transition-all",
-                    isSelected
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="Network profile"
+          options={PROFILE_OPTIONS}
+          value={profile}
+          onChange={handleSelectProfile}
+        />
 
-        <div
-          ref={frameRef}
-          className="flex flex-col items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-subtle/35 px-4 py-4"
-        >
-          <span className="font-mono text-2xl font-semibold tracking-tight text-foreground uppercase tabular-nums">
-            {effectiveType ?? "N/A"}
-          </span>
-          <Badge
-            variant={isOnline ? "accent" : "destructive"}
-            size="compact"
-            className="tabular-nums"
-          >
-            {downlink !== undefined ? `${downlink} Mbps` : "— Mbps"}
-          </Badge>
+        <div ref={frameRef}>
+          <DemoReadout
+            live
+            value={effectiveType ?? "n/a"}
+            caption={`${speed} · ${isOnline ? "online" : "offline"}`}
+          />
         </div>
       </CardContent>
 
-      <div className="grid grid-cols-2 divide-x divide-border-subtle border-t border-border-subtle bg-subtle/20">
-        <div className="flex flex-col gap-0.5 px-3 py-2">
-          <span className="text-2xs font-medium tracking-wider text-muted-foreground uppercase">
-            Latency (RTT)
-          </span>
-          <span className="font-mono text-xs font-semibold text-foreground tabular-nums">
-            {rtt !== undefined ? `${rtt}ms` : "—"}
-          </span>
-        </div>
-        <div className="flex flex-col gap-0.5 px-3 py-2">
-          <span className="text-2xs font-medium tracking-wider text-muted-foreground uppercase">
-            Save-Data
-          </span>
-          <span
-            className={cn(
-              "font-mono text-xs font-semibold",
-              saveData ? "text-primary" : "text-foreground",
-            )}
-          >
-            {saveData !== undefined ? String(saveData) : "—"}
-          </span>
-        </div>
-      </div>
+      <DemoStats
+        items={[
+          { label: "round trip", value: rtt !== undefined ? `${rtt}ms` : "—" },
+          { label: "save data", value: saveData !== undefined ? String(saveData) : "—" },
+        ]}
+      />
 
       <CardFooter className="border-t">
         <Button
-          variant={saveData ? "primary" : "secondary"}
+          variant="secondary"
+          active={Boolean(saveData)}
           size="compact"
           onClick={handleToggleSaveData}
           leadingIcon={DatabaseZap}
           className="w-full"
         >
-          Save-Data: {saveData ? "on" : "off"}
+          Save data: {saveData ? "on" : "off"}
         </Button>
       </CardFooter>
     </Card>

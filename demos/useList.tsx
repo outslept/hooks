@@ -1,8 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { cn } from "@/lib/cn";
 import { ArrowUpDown, Plus, RotateCcw, Trash2 } from "lucide-react";
+import {
+  DemoLabel,
+  DemoPanel,
+  DemoSegmented,
+  usePulse,
+  type DemoSegmentedOption,
+} from "@/components/demo-kit";
 import { useList } from "@/hooks/useList";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -21,40 +27,32 @@ const INITIAL_ITEMS: ListNode[] = [
   { id: 3, label: "B-02", rev: 1 },
 ];
 
-const INSERT_MODES = [
-  { id: "push", label: "push()" },
-  { id: "prepend", label: "insertAt(0)" },
-] as const;
+type InsertMode = "push" | "prepend";
 
-type InsertMode = (typeof INSERT_MODES)[number]["id"];
+const INSERT_OPTIONS: DemoSegmentedOption<InsertMode>[] = [
+  { label: "push()", value: "push" },
+  { label: "insertAt(0)", value: "prepend" },
+];
 
 const LETTERS = ["D", "E", "F", "G", "H", "J", "K", "L"];
+
+const slotButtonClass =
+  "outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring pointer-hover:hover:bg-accent";
 
 export default function UseListDemo() {
   const [items, { push, insertAt, updateAt, removeAt, sort, reset, clear }] =
     useList<ListNode>(INITIAL_ITEMS);
   const [insertMode, setInsertMode] = useState<InsertMode>("push");
-  const [sortAsc, setSortAsc] = useState(true);
+  // Direction of the next sort, so the first click sorts ascending.
+  const [nextAsc, setNextAsc] = useState(true);
   const seqRef = useRef(4);
   const frameRef = useRef<HTMLDivElement>(null);
 
-  const pulseFrame = () => {
-    if (
-      typeof window !== "undefined" &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      frameRef.current?.animate(
-        [
-          { transform: "scale3d(0.98, 0.98, 1)", opacity: 0.8 },
-          { transform: "scale3d(1, 1, 1)", opacity: 1 },
-        ],
-        { duration: 180, easing: "cubic-bezier(0.23, 1, 0.32, 1)" },
-      );
-    }
-  };
+  usePulse(frameRef, items);
 
   const handleAdd = () => {
     if (items.length >= MAX_SLOTS) return;
+
     const nextId = seqRef.current++;
     const prefix = LETTERS[(nextId - 4) % LETTERS.length] ?? "N";
     const nextItem: ListNode = {
@@ -68,108 +66,82 @@ export default function UseListDemo() {
     } else {
       insertAt(0, nextItem);
     }
-    pulseFrame();
   };
 
   const handleSort = () => {
-    const nextAsc = !sortAsc;
-    setSortAsc(nextAsc);
-    sort((a, b) => (nextAsc ? a.label.localeCompare(b.label) : b.label.localeCompare(a.label)));
-    pulseFrame();
+    const asc = nextAsc;
+    setNextAsc(!asc);
+    sort((a, b) => (asc ? a.label.localeCompare(b.label) : b.label.localeCompare(a.label)));
   };
 
   const handleBumpSlot = (index: number, current: ListNode) => {
     updateAt(index, { ...current, rev: current.rev + 1 });
-    pulseFrame();
   };
 
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between gap-2">
-          <div
-            role="group"
-            aria-label="List insert mode"
-            className="flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {INSERT_MODES.map((mode) => {
-              const isSelected = insertMode === mode.id;
-              return (
-                <button
-                  key={mode.id}
-                  type="button"
-                  onClick={() => setInsertMode(mode.id)}
-                  className={cn(
-                    "rounded-[3px] px-1.5 py-0.5 font-mono text-2xs transition-all",
-                    isSelected
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {mode.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="List insert mode"
+          options={INSERT_OPTIONS}
+          value={insertMode}
+          onChange={setInsertMode}
+        />
 
-        <div
-          ref={frameRef}
-          className="flex flex-col gap-2 rounded-md border border-border-subtle bg-subtle/35 p-2.5"
-        >
-          <div className="flex items-center justify-between font-mono text-2xs text-muted-foreground">
-            <span>slots</span>
-            <span>tap slot → updateAt(i)</span>
-          </div>
+        <div ref={frameRef}>
+          <DemoPanel>
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <DemoLabel>slots</DemoLabel>
+                <DemoLabel>click a slot to bump it</DemoLabel>
+              </div>
 
-          <div className="grid grid-cols-4 gap-1.5">
-            {Array.from({ length: MAX_SLOTS }, (_, idx) => {
-              const entry = items[idx];
+              <div className="grid grid-cols-4 gap-1.5">
+                {Array.from({ length: MAX_SLOTS }, (_, idx) => {
+                  const entry = items[idx];
 
-              if (!entry) {
-                return (
-                  <div
-                    key={`empty-${idx}`}
-                    className="flex h-14 flex-col items-center justify-center rounded-md border border-dashed border-border-subtle bg-subtle/20 font-mono text-2xs text-muted-foreground/50 tabular-nums"
-                  >
-                    <span>[{idx}]</span>
-                    <span>—</span>
-                  </div>
-                );
-              }
+                  if (!entry) {
+                    return (
+                      <div
+                        key={`empty-${idx}`}
+                        className="flex h-14 flex-col items-center justify-center border border-dashed border-border font-mono text-2xs text-muted-foreground tabular-nums"
+                      >
+                        <span>[{idx}]</span>
+                        <span>—</span>
+                      </div>
+                    );
+                  }
 
-              return (
-                <div
-                  key={entry.id}
-                  className="flex h-14 flex-col items-center justify-between rounded-md border border-primary/30 bg-card px-1.5 py-1 font-mono shadow-control tabular-nums"
-                >
-                  <div className="flex w-full items-center justify-between text-2xs text-muted-foreground">
-                    <span>[{idx}]</span>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        removeAt(idx);
-                        pulseFrame();
-                      }}
-                      aria-label={`Remove index ${idx}`}
-                      className="inline-flex size-3.5 items-center justify-center rounded-xs text-muted-foreground transition-colors hover:text-foreground"
+                  return (
+                    <div
+                      key={entry.id}
+                      className="flex h-14 flex-col border border-border bg-card font-mono tabular-nums"
                     >
-                      ×
-                    </button>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => handleBumpSlot(idx, entry)}
-                    className="flex w-full flex-col items-center leading-tight transition-transform duration-150 ease-out active:scale-[0.97]"
-                  >
-                    <span className="text-xs font-semibold text-foreground">{entry.label}</span>
-                    <span className="text-2xs text-primary">v{entry.rev}</span>
-                  </button>
-                </div>
-              );
-            })}
-          </div>
+                      <div className="flex items-center justify-between pl-1.5 text-2xs text-muted-foreground">
+                        <span>[{idx}]</span>
+                        <button
+                          type="button"
+                          onClick={() => removeAt(idx)}
+                          aria-label={`Remove index ${idx}`}
+                          className={`inline-flex size-5 items-center justify-center ${slotButtonClass}`}
+                        >
+                          ×
+                        </button>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleBumpSlot(idx, entry)}
+                        className={`flex w-full flex-1 flex-col items-center justify-center leading-tight ${slotButtonClass}`}
+                      >
+                        <span className="text-xs font-bold text-foreground">{entry.label}</span>
+                        <span className="text-2xs text-muted-foreground">v{entry.rev}</span>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </DemoPanel>
         </div>
       </CardContent>
 
@@ -191,7 +163,7 @@ export default function UseListDemo() {
             disabled={items.length < 2}
             leadingIcon={ArrowUpDown}
           >
-            Sort
+            Sort {nextAsc ? "A→Z" : "Z→A"}
           </Button>
         </div>
 
@@ -199,10 +171,7 @@ export default function UseListDemo() {
           <Button
             variant="ghost"
             size="icon-compact"
-            onClick={() => {
-              reset();
-              pulseFrame();
-            }}
+            onClick={() => reset()}
             aria-label="Reset list"
           >
             <RotateCcw className="size-3.5" />
@@ -210,10 +179,7 @@ export default function UseListDemo() {
           <Button
             variant="ghost"
             size="icon-compact"
-            onClick={() => {
-              clear();
-              pulseFrame();
-            }}
+            onClick={() => clear()}
             disabled={items.length === 0}
             aria-label="Clear list"
           >
