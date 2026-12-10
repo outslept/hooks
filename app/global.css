@@ -32,12 +32,17 @@
   --text-3xs: 0.625rem;
   --text-3xs--line-height: 0.875rem;
 
-  --radius-2xs: 0.21875rem;
-  --radius-xs: 0.25rem;
-  --radius-sm: 0.3125rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
+  /* Square by default: rounded-squircle is the only intentional rounding, rounded-full stays a pill.
+     Values carry a unit so calc() expressions built on these tokens stay valid. */
+  --radius-2xs: 0px;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
   --radius-thumb: 9999px;
 
   --blur-2xs: 1px;
@@ -99,6 +104,13 @@
   --shadow-pill-active: 0 0 #0000;
   --shadow-floating: 0 0 #0000;
   --code-line-number: #8a93a6;
+  --squircle-radius: 0.625rem;
+  /* ch resolves against the font of the element that uses the variable, so the grid follows the text size. */
+  --doc-gutter: 2ch;
+  --doc-measure: 54ch;
+  --doc-label-column: 18ch;
+  --doc-section-gap: 4ch;
+  --doc-page-top: 4rem;
 }
 .dark {
   --surface-subtle: #1c1f26;
@@ -214,6 +226,8 @@
     @apply bg-background text-foreground font-sans antialiased selection:bg-mark selection:text-mark-foreground;
     /* Prose stays literal; ligatures are a code-only feature. */
     font-variant-ligatures: none;
+    font-size: var(--text-ui);
+    line-height: var(--text-ui--line-height);
   }
   pre,
   [data-slot="code-block"] {
@@ -468,4 +482,14 @@ html {
   border: 0;
   border-radius: 0;
   box-shadow: none;
+}
+
+/* corner-shape only exists in recent Chromium; elsewhere the plain radius keeps the surface rounded.
+   A squircle looks squarer than a circular arc of the same radius, so it takes a larger one. */
+@utility rounded-squircle {
+  border-radius: var(--squircle-radius);
+  @supports (corner-shape: squircle) {
+    corner-shape: squircle;
+    border-radius: calc(var(--squircle-radius) * 1.6);
+  }
 }
