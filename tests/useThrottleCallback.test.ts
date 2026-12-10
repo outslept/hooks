@@ -83,4 +83,20 @@ describe("useThrottleCallback", () => {
     expect(trailingFalseFn).toHaveBeenCalledTimes(2);
     expect(trailingFalseFn).toHaveBeenLastCalledWith(3);
   });
+
+  it("waits a full interval before the first call after a pause when leading is false", async () => {
+    const fn = vi.fn((n: number) => n);
+    const { result } = await renderHook(() =>
+      useThrottleCallback(fn, 100, { leading: false, trailing: true }),
+    );
+    result.current(1);
+    vi.advanceTimersByTime(100);
+    expect(fn).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(500);
+    result.current(2);
+    expect(fn).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(100);
+    expect(fn).toHaveBeenCalledTimes(2);
+    expect(fn).toHaveBeenLastCalledWith(2);
+  });
 });
