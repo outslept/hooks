@@ -107,17 +107,17 @@ export function HookInstallation({
 
   return (
     <div className="my-6">
-      <Tabs defaultValue="cli" variant="underline">
+      <Tabs defaultValue="cli">
         <TabsList>
-          <TabsTrigger value="cli">CLI</TabsTrigger>
-          <TabsTrigger value="manual">Manual</TabsTrigger>
+          <TabsTrigger value="cli">cli</TabsTrigger>
+          <TabsTrigger value="manual">manual</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="cli" className="mt-4">
+        <TabsContent value="cli">
           <HookInstallationCli commands={commands} />
         </TabsContent>
 
-        <TabsContent value="manual" className="mt-3">
+        <TabsContent value="manual">
           <Steps>
             {dependencyFiles.length > 0 && (
               <Step

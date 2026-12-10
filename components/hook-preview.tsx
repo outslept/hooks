@@ -15,7 +15,7 @@ export async function HookPreview({ name }: HookPreviewProps) {
   const Demo = demos[name];
   const code = await fs.readFile(path.join(process.cwd(), "demos", `${name}.tsx`), "utf-8");
   return (
-    <Tabs defaultValue="Preview" variant="underline" className="my-6 gap-3">
+    <Tabs defaultValue="Preview" className="my-6">
       <TabsList>
         <TabsTrigger value="Preview">preview</TabsTrigger>
         <TabsTrigger value="Code">code</TabsTrigger>
