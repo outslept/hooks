@@ -68,7 +68,14 @@ export function useMutationObserver(
     const resolvedAttributes = attributes ?? (hasImplicitAttributes ? true : undefined);
     const resolvedCharacterData = characterData ?? (hasImplicitCharacterData ? true : undefined);
 
-    if (!resolvedAttributes && !childList && !resolvedCharacterData) {
+    // observe() throws when no mutation type is selected, so fall back to attributes and child nodes.
+    const isUnconfigured =
+      resolvedAttributes === undefined &&
+      childList === undefined &&
+      resolvedCharacterData === undefined;
+    const observeAttributes = isUnconfigured ? true : resolvedAttributes;
+    const observeChildList = isUnconfigured ? true : childList;
+    if (!observeAttributes && !observeChildList && !resolvedCharacterData) {
       return;
     }
 
@@ -77,8 +84,8 @@ export function useMutationObserver(
     });
 
     const init: MutationObserverInit = {};
-    if (resolvedAttributes !== undefined) {
-      init.attributes = resolvedAttributes;
+    if (observeAttributes !== undefined) {
+      init.attributes = observeAttributes;
     }
     if (currentAttributeFilter !== undefined) {
       init.attributeFilter = currentAttributeFilter;
@@ -92,8 +99,8 @@ export function useMutationObserver(
     if (characterDataOldValue !== undefined) {
       init.characterDataOldValue = characterDataOldValue;
     }
-    if (childList !== undefined) {
-      init.childList = childList;
+    if (observeChildList !== undefined) {
+      init.childList = observeChildList;
     }
     if (subtree !== undefined) {
       init.subtree = subtree;

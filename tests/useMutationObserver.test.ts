@@ -55,4 +55,28 @@ describe("useMutationObserver", () => {
 
     await unmount();
   });
+
+  it("falls back to attributes and child nodes when no mutation type is selected", async () => {
+    let attributeSeen = false;
+    let childListSeen = false;
+    await renderHook(() =>
+      useMutationObserver(
+        el,
+        (records) => {
+          for (const record of records) {
+            if (record.type === "attributes") {
+              attributeSeen = true;
+            }
+            if (record.type === "childList") {
+              childListSeen = true;
+            }
+          }
+        },
+        { subtree: true },
+      ),
+    );
+    el.setAttribute("data-fallback", "1");
+    el.append(document.createElement("span"));
+    await expect.poll(() => attributeSeen && childListSeen).toBe(true);
+  });
 });
