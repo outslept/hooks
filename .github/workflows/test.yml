@@ -9,6 +9,7 @@ on:
       - "vitest.config.*"
       - "package.json"
       - "pnpm-lock.yaml"
+      - ".github/actions/setup/action.yml"
       - ".github/workflows/test.yml"
   pull_request:
     branches: [dev]
@@ -19,6 +20,7 @@ on:
       - "vitest.config.*"
       - "package.json"
       - "pnpm-lock.yaml"
+      - ".github/actions/setup/action.yml"
       - ".github/workflows/test.yml"
 permissions:
   contents: read
@@ -29,6 +31,7 @@ jobs:
   test:
     name: vitest (${{ matrix.browser }})
     runs-on: ubuntu-26.04
+    timeout-minutes: 20
     if: >-
       !contains(github.event.head_commit.message, '[skip ci]') &&
       !contains(github.event.head_commit.message, '[ci skip]') &&
@@ -43,15 +46,8 @@ jobs:
     steps:
       - name: checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - name: setup node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-          cache: "pnpm"
-      - name: install dependencies
-        run: pnpm install --frozen-lockfile
+      - name: setup toolchain
+        uses: ./.github/actions/setup
       - name: cache playwright browser (${{ matrix.browser }})
         id: playwright-cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
