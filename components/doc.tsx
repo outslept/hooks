@@ -15,7 +15,7 @@ function slugify(value: string) {
 interface DocSectionProps extends React.ComponentProps<"section"> {
   label: string;
   /** Decorative section number shown before the label. */
-  index?: number;
+  index?: number | string;
 }
 
 export function DocSection({ label, index, id, className, children, ...props }: DocSectionProps) {

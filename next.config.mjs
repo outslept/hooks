@@ -1,27 +1,6 @@
-import { createHighlights } from "fumadocs-core/highlight/highlights";
-import { rehypeCodeFromHighlighter } from "fumadocs-core/mdx-plugins/rehype-code.core";
 import { createMDX } from "fumadocs-mdx/next";
-import { pierreDark, pierreLight } from "@pierre/highlights/themes";
 
-const highlighter = createHighlights({
-  themes: {
-    light: pierreLight,
-    dark: pierreDark,
-  },
-});
-
-const withMDX = createMDX({
-  mdxOptions: {
-    rehypeCodeOptions: false,
-    rehypePlugins: (v) => [
-      () =>
-        rehypeCodeFromHighlighter(({ transformers }) =>
-          highlighter.override({ shikiTransformers: transformers }),
-        ),
-      ...v,
-    ],
-  },
-});
+const withMDX = createMDX();
 
 /** @type {import('next').NextConfig} */
 const config = {
