@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { EventListenerTarget } from "./useEventListener";
+import type { EventListenerTarget } from "./useEventListener";
 import { useLatest } from "./useLatest";
 import { resolveTargetElement } from "@/lib/event-target";
 

@@ -1,4 +1,5 @@
-import { Dispatch, SetStateAction, useCallback, useEffect, useRef, useState } from "react";
+import type { Dispatch, SetStateAction } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useIsomorphicLayoutEffect } from "./useIsomorphicLayoutEffect";
 import { useLatest } from "./useLatest";
 

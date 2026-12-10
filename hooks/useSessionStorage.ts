@@ -1,4 +1,5 @@
-import { StorageOptions, UseStorageReturn, useWebStorage } from "./useLocalStorage";
+import type { StorageOptions, UseStorageReturn } from "./useLocalStorage";
+import { useWebStorage } from "./useLocalStorage";
 
 /** Configuration options for `useSessionStorage`. */
 export type UseSessionStorageOptions<T> = StorageOptions<T>;

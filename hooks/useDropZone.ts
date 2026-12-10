@@ -1,13 +1,7 @@
-import {
-  DragEvent as ReactDragEvent,
-  HTMLAttributes,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import type { DragEvent as ReactDragEvent, HTMLAttributes } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useEventCallback } from "./useEventCallback";
-import { EventListenerTarget } from "./useEventListener";
+import type { EventListenerTarget } from "./useEventListener";
 import { useLatest } from "./useLatest";
 import { resolveTargetElement } from "@/lib/event-target";
 

@@ -1,5 +1,6 @@
-import { CSSProperties, useCallback, useEffect, useMemo, useState } from "react";
-import { EventListenerTarget } from "./useEventListener";
+import type { CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type { EventListenerTarget } from "./useEventListener";
 import { useLatest } from "./useLatest";
 import { resolveTargetElement } from "@/lib/event-target";
 

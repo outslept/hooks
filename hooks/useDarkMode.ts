@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { EventListenerTarget } from "./useEventListener";
+import type { EventListenerTarget } from "./useEventListener";
 import { useHydrated } from "./useHydrated";
 import { useIsomorphicLayoutEffect } from "./useIsomorphicLayoutEffect";
 import { useLocalStorage } from "./useLocalStorage";

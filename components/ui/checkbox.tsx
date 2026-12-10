@@ -4,7 +4,8 @@ import * as React from "react";
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import { cva } from "class-variance-authority";
 import { cn } from "@/lib/cn";
-import { SizeStep, useSize } from "@/context/size-context";
+import type { SizeStep } from "@/context/size-context";
+import { useSize } from "@/context/size-context";
 
 const checkboxVariants = cva(
   [

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { EventListenerTarget } from "./useEventListener";
+import type { EventListenerTarget } from "./useEventListener";
 import { resolveTargetElement } from "@/lib/event-target";
 
 /** Reactive state representing the user's current DOM text selection. */
