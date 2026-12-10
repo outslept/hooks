@@ -1,7 +1,3 @@
-<a href="https://ohooks.vercel.app">
-  <img width="48" height="48" alt="ohooks" src="./app/icon1.png">
-</a>
-
 <pre>
  <b>ohooks</b>                                                                      88 hooks · mit
 ────────────────────────────────────────────────────────────────────────────────────────────
