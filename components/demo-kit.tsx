@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ComponentProps, ReactNode, RefObject } from "react";
 import { cn } from "@/lib/cn";
 
@@ -324,5 +324,53 @@ export function DemoSegmented<T>({
       <DemoLabel>{label}</DemoLabel>
       {group}
     </div>
+  );
+}
+
+/** True for `duration` ms after `trigger` last changed; never true on mount. */
+export function useRecentChange(trigger: unknown, duration = 160): boolean {
+  const [recent, setRecent] = useState(false);
+  const previous = useRef(trigger);
+  useEffect(() => {
+    // Same comparison as `usePulse`: robust against the StrictMode double effect run.
+    if (Object.is(previous.current, trigger)) return;
+    previous.current = trigger;
+    setRecent(true);
+    const id = window.setTimeout(() => setRecent(false), duration);
+    return () => window.clearTimeout(id);
+  }, [trigger, duration]);
+  return recent;
+}
+
+export function DemoRange({ className, ...props }: Omit<ComponentProps<"input">, "type">) {
+  return (
+    <input
+      type="range"
+      className={cn(
+        "h-7 w-full cursor-pointer appearance-none bg-transparent outline-none",
+        "focus-visible:ring-2 focus-visible:ring-ring",
+        "disabled:pointer-events-none disabled:opacity-50",
+        "[&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:bg-border",
+        "[&::-webkit-slider-thumb]:-mt-1 [&::-webkit-slider-thumb]:size-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-none [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-foreground [&::-webkit-slider-thumb]:bg-mark",
+        "[&::-moz-range-track]:h-1.5 [&::-moz-range-track]:bg-border",
+        "[&::-moz-range-thumb]:size-3.5 [&::-moz-range-thumb]:rounded-none [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-foreground [&::-moz-range-thumb]:bg-mark",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export function DemoTextarea({ className, ...props }: ComponentProps<"textarea">) {
+  return (
+    <textarea
+      className={cn(
+        "block w-full resize-none border border-border bg-control px-2.5 py-1.5 font-mono text-xs leading-relaxed text-foreground outline-none",
+        "placeholder:text-muted-foreground",
+        "focus-visible:border-border-focus focus-visible:ring-2 focus-visible:ring-ring",
+        className,
+      )}
+      {...props}
+    />
   );
 }

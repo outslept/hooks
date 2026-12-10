@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/cn";
 import { Plus, RotateCcw } from "lucide-react";
-
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { DemoPanel, DemoReadout, DemoSegmented, DemoStats, usePulse } from "@/components/demo-kit";
 import { useUnmount } from "@/hooks/useUnmount";
 
 interface UnmountSnapshot {
@@ -18,7 +17,7 @@ interface UnmountSnapshot {
 const MOUNT_OPTIONS = [
   { label: "mounted", value: true },
   { label: "unmounted", value: false },
-] as const;
+];
 
 function UnmountProbe({
   step,
@@ -42,7 +41,9 @@ function UnmountProbe({
       minute: "2-digit",
       second: "2-digit",
     });
-
+    // StrictMode runs this cleanup during its simulated unmount and then re-runs the effect
+    // above. Deferring one microtask lets that re-run flip `activeRef` back, so only a real
+    // unmount reports.
     queueMicrotask(() => {
       if (!activeRef.current) {
         onFlushed(capturedStep, time);
@@ -54,11 +55,12 @@ function UnmountProbe({
 }
 
 export default function UseUnmountDemo() {
-  const [mountIdx, setMountIdx] = useState(0);
-  const isMounted = MOUNT_OPTIONS[mountIdx].value;
-
+  const [isMounted, setIsMounted] = useState(true);
   const [step, setStep] = useState(0);
   const [snapshot, setSnapshot] = useState<UnmountSnapshot | null>(null);
+  const readoutRef = useRef<HTMLDivElement>(null);
+
+  usePulse(readoutRef, `${isMounted}-${snapshot?.runs ?? 0}`);
 
   const handleFlushed = (capturedStep: number, time: string) => {
     setSnapshot((prev) => ({
@@ -69,7 +71,7 @@ export default function UseUnmountDemo() {
   };
 
   const handleReset = () => {
-    setMountIdx(0);
+    setIsMounted(true);
     setStep(0);
     setSnapshot(null);
   };
@@ -79,70 +81,53 @@ export default function UseUnmountDemo() {
   return (
     <Card className="w-full max-w-80">
       {isMounted && <UnmountProbe step={step} onFlushed={handleFlushed} />}
-
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex items-center justify-between">
-          <div
-            role="group"
-            aria-label="Component mount state"
-            className="inline-flex items-center rounded-sm border border-border-subtle bg-subtle/60 p-0.5"
-          >
-            {MOUNT_OPTIONS.map((opt, idx) => {
-              const active = idx === mountIdx;
-              return (
-                <button
-                  key={opt.label}
-                  type="button"
-                  onClick={() => setMountIdx(idx)}
-                  className={cn(
-                    "rounded-[3px] px-2 py-0.5 font-mono text-2xs font-medium transition-all",
-                    active
-                      ? "bg-control text-foreground shadow-control"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="flex flex-col items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-subtle/35 py-4 font-mono tabular-nums">
-          <div
-            key={`${isMounted}-${snapshot?.runs ?? 0}`}
-            className="flex flex-col items-center gap-1 animate-in fade-in zoom-in-95 duration-150 motion-reduce:animate-none"
-          >
-            <div className="flex items-center gap-2">
-              <span className="text-base font-semibold tracking-tight text-foreground">
-                {isMounted ? "mounted" : "unmounted"}
-              </span>
-              <Badge variant={isMounted ? "code" : "accent"} size="compact">
-                {isMounted ? `state: ${step}` : `flushed #${snapshot?.runs ?? 1}`}
-              </Badge>
-            </div>
-            <span className="text-2xs text-muted-foreground">
-              {snapshot
+      <CardContent className="flex flex-col gap-3">
+        <DemoSegmented
+          label="component"
+          showLabel
+          options={MOUNT_OPTIONS}
+          value={isMounted}
+          onChange={setIsMounted}
+        />
+        <DemoPanel>
+          <DemoReadout
+            ref={readoutRef}
+            live
+            value={isMounted ? "mounted" : "unmounted"}
+            badge={
+              isMounted ? undefined : (
+                <Badge variant="default" size="compact">
+                  flushed #{snapshot?.runs ?? 1}
+                </Badge>
+              )
+            }
+            caption={
+              snapshot
                 ? `captured state ${snapshot.step} at ${snapshot.time}`
-                : "awaiting first unmount cleanup"}
-            </span>
-          </div>
-        </div>
+                : "awaiting first unmount cleanup"
+            }
+          />
+        </DemoPanel>
       </CardContent>
-
+      <DemoStats
+        items={[
+          { label: "state", value: step },
+          { label: "flushes", value: snapshot?.runs ?? 0 },
+        ]}
+      />
       <CardFooter className="border-t">
         <Button
           variant="primary"
           size="compact"
-          leadingIcon={<Plus />}
+          leadingIcon={Plus}
           disabled={!isMounted}
-          onClick={() => setStep((s) => s + 1)}
-          className="flex-1 font-mono tabular-nums"
+          onClick={() => setStep((current) => current + 1)}
+          className="flex-1"
         >
-          State ({step})
+          Bump state
         </Button>
         <Button
-          variant="tertiary"
+          variant="secondary"
           size="icon-compact"
           disabled={!canReset}
           onClick={handleReset}

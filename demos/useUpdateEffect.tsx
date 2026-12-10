@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Plus, RefreshCw, RotateCcw } from "lucide-react";
-
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { DemoPanel, DemoReadout, DemoStats } from "@/components/demo-kit";
 import { useUpdateEffect } from "@/hooks/useUpdateEffect";
 
 function UpdateEffectStage({ onRemount }: { onRemount: () => void }) {
@@ -15,25 +15,21 @@ function UpdateEffectStage({ onRemount }: { onRemount: () => void }) {
 
   useUpdateEffect(() => {
     runsRef.current += 1;
-
-    if (runsNodeRef.current) {
-      runsNodeRef.current.textContent = String(runsRef.current);
-    }
-    if (statusNodeRef.current) {
-      statusNodeRef.current.textContent =
-        runsRef.current === 1 ? "run · effect fired" : "runs · effect fired";
-    }
   }, [state.dep]);
 
+  // The counter is written straight to the DOM: routing it through state would add a render of
+  // its own and distort the "total renders" stat this demo is comparing it against. Declared
+  // after the hook so it runs after the increment within the same commit.
   useEffect(() => {
+    const runs = runsRef.current;
     if (runsNodeRef.current) {
-      runsNodeRef.current.textContent = String(runsRef.current);
+      runsNodeRef.current.textContent = String(runs);
     }
     if (statusNodeRef.current) {
       statusNodeRef.current.textContent =
-        runsRef.current === 0
+        runs === 0
           ? "runs · mount skipped"
-          : runsRef.current === 1
+          : runs === 1
             ? "run · effect fired"
             : "runs · effect fired";
     }
@@ -41,43 +37,25 @@ function UpdateEffectStage({ onRemount }: { onRemount: () => void }) {
 
   return (
     <Card className="w-full max-w-80">
-      <CardContent className="flex flex-col gap-3 pt-4 pb-4">
-        <div className="flex flex-col items-center justify-center gap-1 rounded-md border border-border-subtle bg-subtle/35 py-5 font-mono tabular-nums">
-          <div className="flex items-baseline gap-1.5">
-            <span ref={runsNodeRef} className="text-2xl font-bold tracking-tight text-primary">
-              0
-            </span>
-            <span ref={statusNodeRef} className="text-xs text-muted-foreground">
-              runs · mount skipped
-            </span>
-          </div>
-        </div>
+      <CardContent className="flex flex-col gap-3">
+        <DemoPanel>
+          <DemoReadout
+            value={<span ref={runsNodeRef}>0</span>}
+            caption={<span ref={statusNodeRef}>runs · mount skipped</span>}
+          />
+        </DemoPanel>
       </CardContent>
-
-      <div className="grid grid-cols-2 divide-x divide-border-subtle border-t border-border-subtle bg-subtle/20">
-        <div className="flex flex-col gap-0.5 px-4 py-2.5">
-          <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-            Dependency
-          </span>
-          <span className="font-mono text-xs font-semibold text-foreground tabular-nums">
-            dep = {state.dep}
-          </span>
-        </div>
-        <div className="flex flex-col gap-0.5 px-4 py-2.5">
-          <span className="font-mono text-3xs tracking-wider text-muted-foreground uppercase">
-            Total Renders
-          </span>
-          <span className="font-mono text-xs font-semibold text-primary tabular-nums">
-            {state.renders}
-          </span>
-        </div>
-      </div>
-
+      <DemoStats
+        items={[
+          { label: "dependency", value: `dep = ${state.dep}` },
+          { label: "total renders", value: state.renders },
+        ]}
+      />
       <CardFooter className="border-t">
         <Button
           variant="primary"
           size="compact"
-          leadingIcon={<Plus />}
+          leadingIcon={Plus}
           onClick={() => setState((s) => ({ dep: s.dep + 1, renders: s.renders + 1 }))}
           className="flex-1"
         >
@@ -86,13 +64,13 @@ function UpdateEffectStage({ onRemount }: { onRemount: () => void }) {
         <Button
           variant="secondary"
           size="compact"
-          leadingIcon={<RefreshCw />}
+          leadingIcon={RefreshCw}
           onClick={() => setState((s) => ({ ...s, renders: s.renders + 1 }))}
         >
           Re-render
         </Button>
         <Button
-          variant="tertiary"
+          variant="secondary"
           size="icon-compact"
           onClick={onRemount}
           aria-label="Remount component"
@@ -106,6 +84,5 @@ function UpdateEffectStage({ onRemount }: { onRemount: () => void }) {
 
 export default function UseUpdateEffectDemo() {
   const [mountKey, setMountKey] = useState(0);
-
-  return <UpdateEffectStage key={mountKey} onRemount={() => setMountKey((k) => k + 1)} />;
+  return <UpdateEffectStage key={mountKey} onRemount={() => setMountKey((key) => key + 1)} />;
 }
