@@ -207,6 +207,10 @@ export function useRovingTabIndex(options: UseRovingTabIndexOptions = {}): UseRo
 
   const handleKeyNavigation = useEventCallback(
     (index: number, event: ReactKeyboardEvent<HTMLElement>) => {
+      // Modified keys belong to the browser or the item (Alt+Left is history navigation).
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+        return;
+      }
       const isHorizontal = orientation === "horizontal" || orientation === "both";
       const isVertical = orientation === "vertical" || orientation === "both";
 
