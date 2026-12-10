@@ -85,11 +85,11 @@ const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
         className={cn(
           "relative inline-flex w-fit items-center select-none",
           variant === "pill" && [
-            "rounded-lg bg-subtle border border-border-subtle p-0.5",
+            "border border-border bg-subtle p-0.5",
             isCompact ? "h-7 gap-0.5" : "h-9 gap-0.5",
           ],
           variant === "underline" && [
-            "w-full border-b border-border-subtle gap-5",
+            "w-full border-b border-border gap-5",
             isCompact ? "h-8" : "h-9",
           ],
           className,
@@ -102,9 +102,8 @@ const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
           className={cn(
             "pointer-events-none absolute left-0 transition-all duration-200 ease-out-expo",
             "translate-x-(--active-tab-left) w-(--active-tab-width)",
-            variant === "pill" &&
-              "top-0.5 bottom-0.5 z-0 rounded-[calc(var(--radius-lg)-2px)] bg-control shadow-2xs ring-1 ring-border-subtle/80",
-            variant === "underline" && "-bottom-px z-10 h-0.5 bg-foreground",
+            variant === "pill" && "top-0.5 bottom-0.5 z-0 bg-mark",
+            variant === "underline" && "-bottom-px z-10 h-0.5 bg-link",
           )}
         />
       </BaseTabs.List>
@@ -134,11 +133,12 @@ const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
           "relative z-10 inline-flex items-center justify-center whitespace-nowrap font-sans font-medium transition-colors duration-150 ease-out-cubic select-none outline-none",
           "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background",
           "data-disabled:pointer-events-none data-disabled:opacity-40",
-          "text-muted-foreground pointer-hover:hover:text-foreground data-active:text-foreground",
-          variant === "pill" && [
-            "h-full rounded-[calc(var(--radius-lg)-2px)]",
-            isCompact ? "px-2.5 text-xs" : "px-3 text-compact",
-          ],
+          "text-muted-foreground data-active:font-semibold",
+          variant === "pill" &&
+            "data-active:text-mark-foreground not-data-active:pointer-hover:hover:bg-accent not-data-active:pointer-hover:hover:text-foreground",
+          variant === "underline" &&
+            "pointer-hover:hover:text-foreground data-active:text-foreground",
+          variant === "pill" && ["h-full", isCompact ? "px-2.5 text-xs" : "px-3 text-compact"],
           variant === "underline" && ["h-full px-0.5", isCompact ? "text-xs" : "text-compact"],
           className,
         )}
