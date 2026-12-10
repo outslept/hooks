@@ -69,7 +69,6 @@ const topSentinelRef = useRef<HTMLDivElement>(null);
 const { isLoading } = useInfiniteScroll(topSentinelRef, loadOlderMessages, {
   root: chatContainerRef,
   direction: "top",
-  distance: 120,
   hasMore: hasOlderMessages,
 });
 ```
