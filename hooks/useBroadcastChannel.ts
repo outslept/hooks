@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useEventCallback } from "./useEventCallback";
 import { useLatest } from "./useLatest";
 
@@ -20,6 +20,14 @@ export interface UseBroadcastChannelReturn<T> {
   error: Event | null;
   /** Sends a message to all browsing contexts listening on the channel */
   postMessage: (message: T) => boolean;
+}
+
+function subscribeNever(): () => void {
+  return () => {};
+}
+
+function getServerSupported(): boolean {
+  return false;
 }
 
 function isBroadcastChannelSupported(): boolean {
@@ -45,6 +53,11 @@ export function useBroadcastChannel<T = unknown>(
 ): UseBroadcastChannelReturn<T> {
   const { enabled = true, onMessage, onMessageError } = options;
 
+  const isSupported = useSyncExternalStore(
+    subscribeNever,
+    isBroadcastChannelSupported,
+    getServerSupported,
+  );
   const [lastMessage, setLastMessage] = useState<T | undefined>(undefined);
   const [error, setError] = useState<Event | null>(null);
 
@@ -96,7 +109,7 @@ export function useBroadcastChannel<T = unknown>(
   });
 
   return {
-    isSupported: isBroadcastChannelSupported(),
+    isSupported,
     lastMessage,
     error,
     postMessage,

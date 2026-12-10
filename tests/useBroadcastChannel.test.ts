@@ -2,6 +2,13 @@ import { useBroadcastChannel } from "@/hooks/useBroadcastChannel";
 import type { UseBroadcastChannelOptions } from "@/hooks/useBroadcastChannel";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "vitest-browser-react";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
+
+function SupportProbe() {
+  const { isSupported } = useBroadcastChannel<string>("bc-core-ssr");
+  return createElement("span", null, String(isSupported));
+}
 
 describe("useBroadcastChannel", () => {
   afterEach(() => {
@@ -119,5 +126,9 @@ describe("useBroadcastChannel", () => {
     await unmount();
     expect(closeSpy).toHaveBeenCalledTimes(2);
     expect(result.current.postMessage("after-unmount")).toBe(false);
+  });
+
+  it("reports isSupported as false while rendering on the server", () => {
+    expect(renderToString(createElement(SupportProbe))).toContain("false");
   });
 });
