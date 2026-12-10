@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Dialog } from "@base-ui/react/dialog";
 import { ArrowUpRight, ChevronRight, Menu, X } from "lucide-react";
 import { DocSidebarTools } from "@/components/doc-sidebar-tools";
+import { Logo } from "@/components/logo";
 import type { HookGroup } from "@/lib/hook-index";
 
 export interface GuideLink {
@@ -226,8 +227,9 @@ function SidebarPanel({ groups, guide, onNavigate }: SidebarPanelProps) {
         <Link
           href="/"
           onClick={onNavigate}
-          className="font-bold lowercase outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex items-center gap-2 font-bold lowercase outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
+          <Logo className="size-4 shrink-0" />
           ohooks
         </Link>
         <span className="text-xs text-muted-foreground">{total}</span>
@@ -328,8 +330,9 @@ export function DocSidebar({ groups, guide }: DocSidebarProps) {
       >
         <Link
           href="/"
-          className="font-bold lowercase outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex items-center gap-2 font-bold lowercase outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
+          <Logo className="size-4 shrink-0" />
           ohooks
         </Link>
         <Dialog.Root open={open} onOpenChange={setOpen}>
